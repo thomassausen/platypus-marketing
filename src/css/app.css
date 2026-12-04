@@ -10,7 +10,7 @@
 
 @theme {
     --font-sans: "Inter", system-ui, -apple-system, sans-serif;
-    --font-display: "Reckless Neue", "Newsreader Variable", georgia, serif;
+    --font-display: "Newsreader Variable", georgia, serif;
     --font-open: "Open Sans", "Inter", system-ui, -apple-system, sans-serif;
     --color-navy: #293D7C;
     --color-navy-deep: #1B2754;
@@ -48,6 +48,50 @@
     --color-steel: #9097A6;
     --color-sand: #FAF9F6;
 
+    /* CD v1.1 tones that had no token yet (names as in the CD) */
+    --color-stein-spur: #F9F6F2;
+    --color-stein-tief: #A8946E;
+    --color-koralle-tief: #B0614C;
+    --color-gold-spur: #F8F2E7;
+    --color-gold-hell: #EDDCBE;
+
+    /* Type scale of CD v1.1, chapter 04 (desktop values; ≤ 720 px see below).
+       Consumed by the text-* utilities in the "Typography" section. */
+    --type-statement-xl: 5rem;
+    --type-statement-xl-line-height: 5rem;
+    --type-statement-xl-tracking: .02em;
+    --type-statement: 3.5rem;
+    --type-statement-line-height: 3.75rem;
+    --type-statement-tracking: .01em;
+    --type-zitat: 2rem;
+    --type-zitat-line-height: 2.5rem;
+    --type-h1: 3.5rem;
+    --type-h1-line-height: 4rem;
+    --type-h1-tracking: -.02em;
+    --type-h2: 2.5rem;
+    --type-h2-line-height: 3rem;
+    --type-h2-tracking: -.015em;
+    --type-h3: 1.75rem;
+    --type-h3-line-height: 2.25rem;
+    --type-h3-tracking: -.01em;
+    --type-kennzahl: 3.5rem;
+    --type-kennzahl-line-height: 3.5rem;
+    --type-kennzahl-tracking: -.02em;
+    --type-lead: 1.25rem;
+    --type-lead-line-height: 1.875rem;
+    --type-body: 1.125rem;
+    --type-body-line-height: 1.75rem;
+    --type-small: 1rem;
+    --type-small-line-height: 1.625rem;
+    --type-caption: 1rem;
+    --type-caption-line-height: 1.5rem;
+    --type-label: .875rem;
+    --type-label-line-height: 1.25rem;
+    --type-label-tracking: .14em;
+    --type-label-s: .875rem;
+    --type-label-s-line-height: 1.25rem;
+    --type-label-s-tracking: .16em;
+
     /* Breakpoints of the 2026 design (601 / 901 / 1101 px) */
     --breakpoint-phablet: 37.5625rem;
     --breakpoint-tablet: 56.3125rem;
@@ -64,8 +108,26 @@
     body {
         background-color: var(--color-ground);
         color: var(--color-ink);
-        font: 400 16px/26px var(--font-sans);
+        font: 400 var(--type-body)/var(--type-body-line-height) var(--font-sans);
         -webkit-font-smoothing: antialiased;
+    }
+
+    /* CD v1.1 mobile stage of the type scale (max-width: 720px) */
+    @media (width <= 45rem) {
+        :root {
+            --type-statement-xl: 3rem;
+            --type-statement-xl-line-height: 3rem;
+            --type-statement: 2.25rem;
+            --type-statement-line-height: 2.5rem;
+            --type-h1: 2.25rem;
+            --type-h1-line-height: 2.75rem;
+            --type-h2: 1.75rem;
+            --type-h2-line-height: 2.25rem;
+            --type-h3: 1.375rem;
+            --type-h3-line-height: 1.875rem;
+            --type-kennzahl: 2.75rem;
+            --type-kennzahl-line-height: 2.75rem;
+        }
     }
 
     /* Focus: gold ring (visible on dark areas) plus a dark inner ring
@@ -131,8 +193,8 @@
         display: flex;
         flex-direction: column;
         gap: 24px;
-        font-size: 18px;
-        line-height: 30px;
+        font-size: var(--type-body);
+        line-height: var(--type-body-line-height);
     }
 
     .article-text > * {
@@ -144,9 +206,10 @@
         gap: 16px;
         align-items: baseline;
         margin-top: 32px;
-        font-size: clamp(26px, 2.6vw, 32px);
+        font-size: var(--type-h3);
         font-weight: 300;
-        line-height: 1.25;
+        line-height: var(--type-h3-line-height);
+        letter-spacing: var(--type-h3-tracking);
     }
 
     .article-text h2:first-child {
@@ -155,18 +218,18 @@
 
     .article-text h3 {
         margin-top: 16px;
-        font-size: 22px;
+        font-size: var(--type-lead);
         font-weight: 300;
-        line-height: 30px;
+        line-height: var(--type-lead-line-height);
     }
 
     .article-text .article-number {
         flex: none;
         color: var(--color-petrol-ink);
-        font-size: 14px;
+        font-size: var(--type-label);
         font-weight: 700;
-        letter-spacing: .14em;
-        line-height: 20px;
+        letter-spacing: var(--type-label-tracking);
+        line-height: var(--type-label-line-height);
     }
 
     .article-text ul,
@@ -199,9 +262,9 @@
     }
 
     .article-lead > p:first-child {
-        font-size: 22px;
+        font-size: var(--type-lead);
         font-weight: 300;
-        line-height: 34px;
+        line-height: var(--type-lead-line-height);
     }
 
     .article-lead > p:first-child::first-letter {
@@ -214,80 +277,131 @@
     }
 }
 
-/* Typography */
+/* Typography: one utility per CD v1.1 style (chapter 04).
+   Serif styles carry the display font, labels carry case and tracking. */
+@utility text-statement-xl {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--type-statement-xl);
+    line-height: var(--type-statement-xl-line-height);
+    letter-spacing: var(--type-statement-xl-tracking);
+}
+
 @utility text-statement {
     font-family: var(--font-display);
     font-weight: 400;
-    font-size: clamp(40px, 6vw, 72px);
-    line-height: 1.05;
-    letter-spacing: .01em;
+    font-size: var(--type-statement);
+    line-height: var(--type-statement-line-height);
+    letter-spacing: var(--type-statement-tracking);
 }
 
+@utility text-zitat {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--type-zitat);
+    line-height: var(--type-zitat-line-height);
+}
+
+@utility text-h1 {
+    font-weight: 300;
+    font-size: var(--type-h1);
+    line-height: var(--type-h1-line-height);
+    letter-spacing: var(--type-h1-tracking);
+}
+
+@utility text-h2 {
+    font-weight: 300;
+    font-size: var(--type-h2);
+    line-height: var(--type-h2-line-height);
+    letter-spacing: var(--type-h2-tracking);
+}
+
+@utility text-h3 {
+    font-weight: 300;
+    font-size: var(--type-h3);
+    line-height: var(--type-h3-line-height);
+    letter-spacing: var(--type-h3-tracking);
+}
+
+@utility text-kennzahl {
+    font-weight: 300;
+    font-size: var(--type-kennzahl);
+    line-height: var(--type-kennzahl-line-height);
+    letter-spacing: var(--type-kennzahl-tracking);
+}
+
+@utility text-lead {
+    font-weight: 300;
+    font-size: var(--type-lead);
+    line-height: var(--type-lead-line-height);
+}
+
+@utility text-body {
+    font-size: var(--type-body);
+    line-height: var(--type-body-line-height);
+}
+
+@utility text-small {
+    font-size: var(--type-small);
+    line-height: var(--type-small-line-height);
+}
+
+@utility text-caption {
+    font-size: var(--type-caption);
+    line-height: var(--type-caption-line-height);
+}
+
+@utility text-label {
+    font-weight: 700;
+    font-size: var(--type-label);
+    line-height: var(--type-label-line-height);
+    text-transform: uppercase;
+    letter-spacing: var(--type-label-tracking);
+}
+
+@utility text-label-s {
+    font-weight: 700;
+    font-size: var(--type-label-s);
+    line-height: var(--type-label-s-line-height);
+    text-transform: uppercase;
+    letter-spacing: var(--type-label-s-tracking);
+}
+
+/* Transitional aliases for class names the templates still use; removed
+   once every template uses the CD names above. */
 @utility text-statement-md {
     font-family: var(--font-display);
     font-weight: 400;
-    font-size: clamp(34px, 4.6vw, 56px);
-    line-height: 1.05;
-    letter-spacing: .01em;
+    font-size: var(--type-statement);
+    line-height: var(--type-statement-line-height);
+    letter-spacing: var(--type-statement-tracking);
 }
 
 @utility text-quote {
     font-family: var(--font-display);
     font-weight: 400;
-    font-size: clamp(26px, 3.2vw, 36px);
-    line-height: 1.25;
+    font-size: var(--type-zitat);
+    line-height: var(--type-zitat-line-height);
 }
 
 @utility text-section {
     font-weight: 300;
-    font-size: clamp(30px, 3.4vw, 40px);
-    line-height: 1.2;
-    letter-spacing: -.01em;
-}
-
-@utility text-h2 {
-    font-weight: 300;
-    font-size: clamp(32px, 4.2vw, 44px);
-    line-height: 1.18;
-    letter-spacing: -.015em;
-}
-
-@utility text-h3 {
-    font-weight: 300;
-    font-size: 26px;
-    line-height: 34px;
-}
-
-@utility text-lead {
-    font-weight: 300;
-    font-size: 21px;
-    line-height: 32px;
+    font-size: var(--type-h2);
+    line-height: var(--type-h2-line-height);
+    letter-spacing: var(--type-h2-tracking);
 }
 
 @utility text-copy-sm {
-    font-size: 14px;
-    line-height: 22px;
-}
-
-@utility text-caption {
-    font-size: 12px;
-    line-height: 18px;
-}
-
-@utility text-label {
-    font-weight: 700;
-    font-size: 12px;
-    line-height: 16px;
-    text-transform: uppercase;
-    letter-spacing: .14em;
+    font-size: var(--type-small);
+    line-height: var(--type-small-line-height);
 }
 
 @utility text-label-sm {
     font-weight: 700;
-    font-size: 10px;
-    line-height: 14px;
+    font-size: var(--type-label-s);
+    line-height: var(--type-label-s-line-height);
     text-transform: uppercase;
-    letter-spacing: .16em;
+    letter-spacing: var(--type-label-s-tracking);
 }
 
 
@@ -420,27 +534,27 @@
 }
 
 .content-styles .text-tiny {
-    font-size: 12px !important;
+    font-size: var(--type-caption) !important;
 }
 
 .content-styles .text-small {
-    font-size: 14px !important;
+    font-size: var(--type-small) !important;
 }
 
 .content-styles .text-big {
-    font-size: 21px !important;
+    font-size: var(--type-lead) !important;
 }
 
 .content-styles .text-huge {
-    font-size: 26px !important;
+    font-size: var(--type-h3) !important;
 }
 
 .content-styles h1,
 .content-styles h2 {
     font-weight: 300 !important;
-    font-size: clamp(28px, 3.4vw, 36px) !important;
-    line-height: 1.2 !important;
-    letter-spacing: -.015em !important;
+    font-size: var(--type-h2) !important;
+    line-height: var(--type-h2-line-height) !important;
+    letter-spacing: var(--type-h2-tracking) !important;
     color: inherit !important;
     margin-top: 2.5rem !important;
     margin-bottom: 1.25rem !important;
@@ -448,8 +562,9 @@
 
 .content-styles h3 {
     font-weight: 300 !important;
-    font-size: 26px !important;
-    line-height: 34px !important;
+    font-size: var(--type-h3) !important;
+    line-height: var(--type-h3-line-height) !important;
+    letter-spacing: var(--type-h3-tracking);
     color: inherit !important;
     margin-top: 2rem !important;
     margin-bottom: 1rem !important;
@@ -457,8 +572,8 @@
 
 .content-styles h4 {
     font-weight: 400 !important;
-    font-size: 19px !important;
-    line-height: 26px !important;
+    font-size: var(--type-body) !important;
+    line-height: var(--type-body-line-height) !important;
     color: inherit !important;
     margin-top: 1.5rem !important;
     margin-bottom: .75rem !important;
@@ -467,10 +582,10 @@
 .content-styles h5,
 .content-styles h6 {
     font-weight: 700 !important;
-    font-size: 12px !important;
-    line-height: 16px !important;
+    font-size: var(--type-label) !important;
+    line-height: var(--type-label-line-height) !important;
     text-transform: uppercase;
-    letter-spacing: .14em;
+    letter-spacing: var(--type-label-tracking);
     color: inherit !important;
     margin-top: 1.5rem !important;
     margin-bottom: .75rem !important;
