@@ -47,23 +47,23 @@
             </svg>
             <div class="relative flex min-w-0 flex-[1_1_560px] flex-col gap-7">
                 <div class="flex flex-wrap gap-2">
-                    <span class="inline-flex h-7 items-center rounded-[2px] bg-white px-[10px] text-label-sm text-ink">Fallbeispiel {{ number }}</span>
+                    <span class="inline-flex h-7 items-center rounded-[2px] bg-white px-[10px] text-label-s text-ink">Fallbeispiel {{ number }}</span>
                     {%- if entry.subtitle %}
-                        <span class="inline-flex h-7 items-center rounded-[2px] border border-white/60 px-[10px] text-label-sm">{{ entry.subtitle }}</span>
+                        <span class="inline-flex h-7 items-center rounded-[2px] border border-white/60 px-[10px] text-label-s">{{ entry.subtitle }}</span>
                     {%- endif %}
                 </div>
-                <h1 class="max-w-[760px] font-display text-[clamp(38px,5vw,60px)] leading-[1.07]">{{ entry.title }}</h1>
+                <h1 class="max-w-[760px] text-statement">{{ entry.title }}</h1>
                 {%- if entry.lead %}
-                    <p class="max-w-[680px] text-[20px] leading-[30px] font-light">{{ entry.lead }}</p>
+                    <p class="max-w-[680px] text-lead">{{ entry.lead }}</p>
                 {%- endif %}
             </div>
             {%- if entry.metric %}
                 <div class="relative flex min-w-[min(240px,100%)] flex-[0_1_336px] flex-col gap-2 rounded-[24px] bg-ground/92 p-7 text-ink">
-                    <span class="text-label-sm text-ink-muted">Kernergebnis</span>
-                    <span class="text-[clamp(44px,5vw,56px)] leading-[1.07] font-light tracking-[-.02em]">{{ entry.metric }}</span>
+                    <span class="text-label-s text-ink-muted">Kernergebnis</span>
+                    <span class="text-kennzahl">{{ entry.metric }}</span>
                     {%- set keyLabel = entry.keyLabel ?: entry.metricCaption -%}
                     {%- if keyLabel %}
-                        <span class="text-[15px] leading-[22px]">{{ keyLabel }}</span>
+                        <span class="text-small">{{ keyLabel }}</span>
                     {%- endif %}
                 </div>
             {%- endif %}
@@ -73,15 +73,15 @@
         {%- if entry.before or entry.after %}
             <div class="grid grid-cols-1 items-stretch gap-3 bg-mist p-6 tablet:grid-cols-[minmax(0,1fr)_64px_minmax(0,1fr)] tablet:gap-0">
                 <div class="flex flex-col gap-[6px] rounded-[4px] border-[1.5px] border-dashed border-steel px-6 py-5">
-                    <span class="text-label-sm text-ink-muted">Vorher</span>
-                    <span class="text-[20px] leading-7 font-light text-ink-muted">{{ entry.before }}</span>
+                    <span class="text-label-s text-ink-muted">Vorher</span>
+                    <span class="text-lead text-ink-muted">{{ entry.before }}</span>
                 </div>
                 <div class="flex items-center justify-center" aria-hidden="true">
                     <svg viewBox="0 0 44 22" class="h-[22px] w-11 rotate-90 fill-none stroke-ink [stroke-linecap:round] [stroke-linejoin:round] [stroke-width:3] tablet:rotate-0"><path d="M0 11h34M26 3l8 8-8 8"/></svg>
                 </div>
                 <div class="flex flex-col gap-[6px] rounded-[4px] bg-white px-6 py-5">
-                    <span class="inline-flex items-center gap-2 text-label-sm"><span class="size-2 rounded-full bg-gold"></span>Nachher</span>
-                    <span class="text-[20px] leading-7">{{ entry.after }}</span>
+                    <span class="inline-flex items-center gap-2 text-label-s"><span class="size-2 rounded-full bg-gold"></span>Nachher</span>
+                    <span class="text-lead font-normal">{{ entry.after }}</span>
                 </div>
             </div>
         {%- endif %}
@@ -100,19 +100,19 @@
                 {%- if glance|length %}
                     <div class="flex min-w-0 flex-[1_1_504px] flex-col gap-2 bg-white p-6 phablet:p-8">
                         <p class="text-label text-ink-muted">Auf einen Blick</p>
-                        <dl class="grid grid-cols-[minmax(0,1fr)] phablet:grid-cols-[140px_minmax(0,1fr)]">
+                        <dl class="grid grid-cols-[minmax(0,1fr)] phablet:grid-cols-[max-content_minmax(0,1fr)]">
                             {%- for row in glance %}
-                                <dt class="pt-3 pr-3 text-label-sm leading-[22px] text-ink-muted phablet:border-b phablet:border-line phablet:pb-3">{{ row.title }}</dt>
-                                <dd class="border-b border-line pb-3 text-[15px] leading-[22px] phablet:pt-3">{{ row.text }}</dd>
+                                <dt class="pt-3 pr-3 text-label-s text-ink-muted phablet:border-b phablet:border-line phablet:pb-3">{{ row.title }}</dt>
+                                <dd class="border-b border-line pb-3 text-small phablet:pt-3">{{ row.text }}</dd>
                             {%- endfor %}
                         </dl>
                     </div>
                 {%- elseif stats|length %}
-                    <ul class="grid min-w-0 flex-[1_1_440px] grid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-3">
+                    <ul class="grid min-w-0 flex-[1_1_440px] grid-cols-[repeat(auto-fit,minmax(180px,1fr))] gap-3">
                         {%- for stat in stats %}
                             <li class="flex flex-col gap-[10px] border-t-[6px] border-petrol bg-white p-6">
-                                <span class="text-[40px] leading-11 font-light tracking-[-.02em]">{{ stat.title }}</span>
-                                <span class="text-copy-sm">{{ stat.text }}</span>
+                                <span class="text-kennzahl">{{ stat.title }}</span>
+                                <span class="text-small">{{ stat.text }}</span>
                             </li>
                         {%- endfor %}
                     </ul>
@@ -134,7 +134,7 @@
                     <div class="flex flex-wrap items-end justify-between gap-x-12 gap-y-4">
                         <div class="flex max-w-[640px] flex-col gap-3">
                             <p class="text-label">{{ sectionNumber }} · {{ section.subtitle }}</p>
-                            <h2 class="text-[clamp(28px,3vw,36px)] leading-[1.22] font-light tracking-[-.01em]">{{ section.heading }}</h2>
+                            <h2 class="text-h2">{{ section.heading }}</h2>
                         </div>
                         {%- if paragraphs %}
                             <div class="prose-plain max-w-[420px] [&_p]:m-0">{{ section.text }}</div>
@@ -143,11 +143,11 @@
                     {%- if items|length %}
                         <ol class="grid grid-cols-[repeat(auto-fit,minmax(min(200px,100%),1fr))] gap-3">
                             {%- for item in items %}
-                                <li class="flex flex-col gap-[10px] bg-petrol-trace px-5 py-6">
-                                    <span class="text-[40px] leading-11 font-light text-petrol-ink" aria-hidden="true">{{ '%02d'|format(loop.index) }}</span>
-                                    <span class="text-[17px] leading-6">{{ item.title }}</span>
+                                <li class="flex flex-col gap-[10px] bg-petrol-trace px-5 py-6 hyphens-auto">
+                                    <span class="text-h2 text-petrol-ink" aria-hidden="true">{{ '%02d'|format(loop.index) }}</span>
+                                    <span class="text-body">{{ item.title }}</span>
                                     {%- if item.text ?? false %}
-                                        <span class="text-copy-sm text-slate">{{ item.text|nl2br }}</span>
+                                        <span class="text-small text-slate">{{ item.text|nl2br }}</span>
                                     {%- endif %}
                                 </li>
                             {%- endfor %}
@@ -161,7 +161,7 @@
                     <div class="flex flex-wrap items-end gap-x-16 gap-y-4">
                         <div class="flex min-w-0 flex-[1_1_420px] flex-col gap-3">
                             <p class="text-label text-coral-deep">{{ sectionNumber }} · {{ section.subtitle }}</p>
-                            <h2 class="font-display text-[clamp(30px,3.4vw,40px)] leading-[1.2]">{{ section.heading }}</h2>
+                            <h2 class="text-zitat">{{ section.heading }}</h2>
                         </div>
                         {%- if paragraphs %}
                             <div class="prose-plain flex min-w-0 flex-[1_1_420px] flex-col gap-3 [&_p]:m-0">{{ section.text }}</div>
@@ -171,9 +171,9 @@
                         <ul class="grid grid-cols-[repeat(auto-fit,minmax(min(220px,100%),1fr))] gap-3">
                             {%- for item in items %}
                                 <li class="flex flex-col gap-2 border-t-[6px] border-coral bg-white p-6">
-                                    <span class="{{ item.title|length <= 4 ? 'text-[56px]' : 'text-[22px]' }} leading-[1.15] font-light">{{ item.title }}</span>
+                                    <span class="{{ item.title|length <= 4 ? 'text-kennzahl' : 'text-h3' }}">{{ item.title }}</span>
                                     {%- if item.text ?? false %}
-                                        <span class="text-copy-sm text-slate">{{ item.text|nl2br }}</span>
+                                        <span class="text-small text-slate">{{ item.text|nl2br }}</span>
                                     {%- endif %}
                                 </li>
                             {%- endfor %}
@@ -187,19 +187,19 @@
                     <div class="flex min-w-0 flex-[1_1_300px] flex-col gap-3">
                         <span class="text-[72px] leading-[72px] font-light tracking-[-.02em] text-line" aria-hidden="true">{{ sectionNumber }}</span>
                         <p class="text-label text-ink-muted">{{ section.subtitle }}</p>
-                        <h2 class="text-[clamp(26px,2.8vw,32px)] leading-[1.25] font-light tracking-[-.01em]">{{ section.heading }}</h2>
+                        <h2 class="text-h3">{{ section.heading }}</h2>
                     </div>
                     <div class="flex min-w-0 flex-[2_1_560px] flex-col gap-4 tablet:pt-3">
                         {%- if paragraphs %}
-                            <div class="prose-plain flex flex-col gap-4 text-[17px] leading-7 [&_p]:m-0">{{ section.text }}</div>
+                            <div class="prose-plain flex flex-col gap-4 text-body [&_p]:m-0">{{ section.text }}</div>
                         {%- endif %}
                         {%- if items|length %}
                             <ul class="mt-2 grid grid-cols-[repeat(auto-fit,minmax(min(240px,100%),1fr))] gap-3">
                                 {%- for item in items %}
                                     <li class="flex flex-col gap-[6px] border-l-4 border-plum-light bg-white p-5">
-                                        <span class="text-[17px] leading-6">{{ item.title }}</span>
+                                        <span class="text-body">{{ item.title }}</span>
                                         {%- if item.text ?? false %}
-                                            <span class="text-copy-sm text-slate">{{ item.text|nl2br }}</span>
+                                            <span class="text-small text-slate">{{ item.text|nl2br }}</span>
                                         {%- endif %}
                                     </li>
                                 {%- endfor %}
@@ -217,7 +217,7 @@
             <figure class="grid grid-cols-[48px_minmax(0,1fr)] items-start gap-4 tablet:grid-cols-[120px_minmax(0,1fr)] tablet:gap-6">
                 <span class="font-display text-[80px] leading-[60px] text-coral tablet:text-[160px] tablet:leading-[120px]" aria-hidden="true">„</span>
                 <div class="flex flex-col gap-5 border-t border-line pt-7">
-                    <blockquote class="max-w-[900px] font-display text-[clamp(24px,2.6vw,32px)] leading-[1.31]">{{ entry.quote }}“</blockquote>
+                    <blockquote class="max-w-[900px] text-zitat">{{ entry.quote }}“</blockquote>
                     {%- if entry.quoteBy %}
                         <figcaption class="text-label text-ink-muted">{{ entry.quoteBy }}</figcaption>
                     {%- endif %}
@@ -234,9 +234,9 @@
                     {%- if entry.endLabel %}
                         <p class="text-label text-ink-light">{{ entry.endLabel }}</p>
                     {%- endif %}
-                    <p class="font-display text-[clamp(28px,3vw,36px)] leading-[1.22]">{{ entry.endHeading }}</p>
+                    <p class="text-zitat">{{ entry.endHeading }}</p>
                     {%- if entry.endText %}
-                        <p class="text-[17px] leading-7 font-light">{{ entry.endText }}</p>
+                        <p class="text-lead">{{ entry.endText }}</p>
                     {%- endif %}
                 </div>
                 {%- if lessons|length %}

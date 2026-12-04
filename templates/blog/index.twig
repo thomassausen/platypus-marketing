@@ -23,8 +23,8 @@
     <section class="container-wrap pt-10 tablet:pt-16">
         <div class="flex max-w-[680px] flex-col gap-6">
             <p class="text-label text-ink-muted">News · Schon gewusst?</p>
-            <h1 class="text-[clamp(38px,4.6vw,56px)] leading-[1.14] font-light tracking-[-.02em]">Sichtbar werden im Dschungel der Angebote.</h1>
-            <p class="text-[20px] leading-[30px] font-light">Analysen, Branchendaten und Gedankenspiele zur Positionierung im KI-Zeitalter – wertvoller Input für Personalberatungen und Executive-Search-Boutiquen, jeder Beitrag mit belegter Herkunft.</p>
+            <h1 class="text-h1">Sichtbar werden im Dschungel der Angebote.</h1>
+            <p class="text-lead">Analysen, Branchendaten und Gedankenspiele zur Positionierung im KI-Zeitalter – wertvoller Input für Personalberatungen und Executive-Search-Boutiquen, jeder Beitrag mit belegter Herkunft.</p>
         </div>
 
         {%- if topics|length %}
@@ -47,16 +47,16 @@
                     {%- set number = (pageInfo.currentPage - 1) * 8 + loop.index -%}
                     <article class="group relative flex flex-wrap bg-white">
                         <div class="flex min-h-[200px] min-w-[min(240px,100%)] flex-[0_1_300px] flex-col justify-between gap-8 p-8 tablet:min-h-[240px] {{ theme.topicClass(topic, 'panel') }}">
-                            <span class="text-label-sm">Beitrag {{ number }}</span>
+                            <span class="text-label-s">Beitrag {{ number }}</span>
                             {%- if topic %}
-                                <p class="text-[28px] leading-9 font-light">{{ topic.title }}</p>
+                                <p class="text-h3">{{ topic.title }}</p>
                             {%- endif %}
                         </div>
                         <div class="flex min-w-0 flex-[1_1_480px] flex-col gap-4 p-8">
                             <p class="text-caption text-ink-muted">
                                 <time datetime="{{ post.postDate|date('Y-m-d') }}">{{ post.postDate|date('d. F Y') }}</time> · {{ theme.readingTime(post) }} Min. Lesezeit
                             </p>
-                            <h2 class="text-[28px] leading-9 font-light">
+                            <h2 class="text-h3">
                                 <a href="{{ post.url }}" class="text-ink no-underline after:absolute after:inset-0 after:content-[''] hover:text-ink group-hover:underline">{{ post.title }}</a>
                             </h2>
                             {%- if post.blogSummary %}

@@ -34,12 +34,12 @@
                 {%- else %}
                     <p class="text-label text-ink-muted">{{ kicker }}</p>
                 {%- endif %}
-                <h1 class="text-[clamp(48px,7vw,80px)] leading-[1.05] font-light tracking-[.06em]">{{ entry.title }}</h1>
+                <h1 class="text-h1 tracking-[.06em]">{{ entry.title }}</h1>
                 {%- if entry.heroClaim %}
-                    <p class="max-w-[680px] font-display text-[clamp(28px,3.4vw,40px)] leading-[1.2]">{{ entry.heroClaim }}</p>
+                    <p class="max-w-[680px] text-zitat">{{ entry.heroClaim }}</p>
                 {%- endif %}
                 {%- if entry.lead %}
-                    <p class="max-w-[640px] text-[20px] leading-[30px] font-light">{{ entry.lead }}</p>
+                    <p class="max-w-[640px] text-lead">{{ entry.lead }}</p>
                 {%- endif %}
                 {%- include '_partials/redesign/button' with {
                     text: 'Erstgespräch vereinbaren',
@@ -51,17 +51,17 @@
             </div>
 
             <figure class="flex min-w-[min(260px,100%)] flex-[0_1_388px] flex-col gap-[10px] bg-white p-6">
-                <figcaption class="text-label-sm text-ink-muted">Was {{ entry.title }} umfasst</figcaption>
+                <figcaption class="text-label-s text-ink-muted">Was {{ entry.title }} umfasst</figcaption>
                 {%- for package in packages %}
                     {%- set included = loop.index <= number -%}
-                    <div class="flex min-h-12 items-center justify-between gap-3 rounded-[4px] border-[1.5px] px-4 text-[15px] leading-[22px] {{ included ? 'border-petrol-deep bg-petrol text-ink' : 'border-dashed border-steel bg-white text-ink-muted' }}">
+                    <div class="flex min-h-12 items-center justify-between gap-3 rounded-[4px] border-[1.5px] px-4 text-small {{ included ? 'border-petrol-deep bg-petrol text-ink' : 'border-dashed border-steel bg-white text-ink-muted' }}">
                         <span>{{ package.stageName ?: package.title }}</span>
-                        <span class="text-label-sm">{{ included ? 'Mit Platypus' : 'Ihr Team' }}</span>
+                        <span class="text-label-s">{{ included ? 'Mit Platypus' : 'Ihr Team' }}</span>
                     </div>
                 {%- endfor %}
-                <div class="flex min-h-12 items-center justify-between gap-3 rounded-[4px] border-[1.5px] border-dashed border-steel bg-white px-4 text-[15px] leading-[22px] text-ink-muted">
+                <div class="flex min-h-12 items-center justify-between gap-3 rounded-[4px] border-[1.5px] border-dashed border-steel bg-white px-4 text-small text-ink-muted">
                     <span>Umsetzung</span>
-                    <span class="text-label-sm">Ihr Team</span>
+                    <span class="text-label-s">Ihr Team</span>
                 </div>
             </figure>
         </div>
@@ -76,7 +76,7 @@
                         <p class="text-label text-ink-muted">Für wen {{ entry.title }} passt</p>
                         <ul>
                             {%- for row in forWhom %}
-                                <li class="flex gap-[14px] border-b border-line py-[14px] text-[18px] leading-7 font-light">
+                                <li class="flex gap-[14px] border-b border-line py-[14px] text-lead">
                                     {%- include '_partials/redesign/icon' with { name: 'check', utilities: 'mt-1 size-5 text-petrol-deep [stroke-width:2]' } only -%}
                                     <span>{{ row.text }}</span>
                                 </li>
@@ -86,8 +86,8 @@
                 {%- endif %}
                 {%- if entry.result %}
                     <div class="flex flex-col justify-between gap-8 bg-navy p-8 text-white tablet:p-10">
-                        <span class="inline-flex h-7 items-center self-start rounded-[2px] bg-gold px-[10px] text-label-sm text-ink">Ihr Ergebnis</span>
-                        <p class="text-[clamp(24px,2.6vw,32px)] leading-[1.25] font-light">{{ entry.result }}</p>
+                        <span class="inline-flex h-7 items-center self-start rounded-[2px] bg-gold px-[10px] text-label-s text-ink">Ihr Ergebnis</span>
+                        <p class="text-h3">{{ entry.result }}</p>
                     </div>
                 {%- endif %}
             </div>
@@ -101,10 +101,10 @@
                 <div class="flex max-w-[720px] flex-col gap-4">
                     <p class="text-label text-ink-muted">Die Leistungen im Einzelnen</p>
                     {%- if entry.stageTitle %}
-                        <h2 class="text-section">{{ entry.stageTitle }}</h2>
+                        <h2 class="text-h2">{{ entry.stageTitle }}</h2>
                     {%- endif %}
                     {%- if entry.stageIntro %}
-                        <p class="text-[20px] leading-[30px] font-light">{{ entry.stageIntro }}</p>
+                        <p class="text-lead">{{ entry.stageIntro }}</p>
                     {%- endif %}
                 </div>
                 {%- if previous %}
@@ -121,15 +121,15 @@
             <div class="grid grid-cols-[repeat(auto-fit,minmax(min(340px,100%),1fr))] gap-4">
                 {%- for service in services %}
                     <article class="flex flex-col gap-3 border-t-[3px] bg-white px-6 py-7 {{ edge }}">
-                        <h3 class="text-[22px] leading-[30px] font-light">{{ service.title }}</h3>
+                        <h3 class="text-h3">{{ service.title }}</h3>
                         {%- if service.description %}
-                            <p class="text-[15px] leading-6">{{ service.description }}</p>
+                            <p class="text-small">{{ service.description }}</p>
                         {%- endif %}
                         {%- if service.result %}
-                            <p class="text-[15px] leading-6"><span class="text-label-sm text-ink-muted">Ihr Ergebnis · </span>{{ service.result }}</p>
+                            <p class="text-small"><span class="text-label-s text-ink-muted">Ihr Ergebnis · </span>{{ service.result }}</p>
                         {%- endif %}
                         {%- if service.format %}
-                            <p class="text-copy-sm text-ink-muted"><span class="text-label-sm">Sie erhalten · </span>{{ service.format }}</p>
+                            <p class="text-small text-ink-muted"><span class="text-label-s">Sie erhalten · </span>{{ service.format }}</p>
                         {%- endif %}
                     </article>
                 {%- endfor %}
@@ -143,7 +143,7 @@
             <div class="flex flex-wrap items-center justify-between gap-6 rounded-[4px] border-[1.5px] border-dashed border-steel p-8 tablet:p-10">
                 <div class="flex min-w-0 flex-[1_1_520px] flex-col gap-[10px]">
                     <p class="text-label text-ink-muted">Danach</p>
-                    <p class="text-[28px] leading-9 font-light">{{ entry.afterTitle }}</p>
+                    <p class="text-h3">{{ entry.afterTitle }}</p>
                     {%- if entry.afterText %}
                         <p>{{ entry.afterText }}</p>
                     {%- endif %}

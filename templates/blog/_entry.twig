@@ -63,16 +63,16 @@
                 <div class="flex min-w-0 flex-[1_1_560px] flex-col gap-6">
                     <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
                         {%- if topic %}
-                            <span class="inline-flex h-7 items-center rounded-[2px] bg-white px-[10px] text-label-sm">{{ topic.shortLabel ?: topic.title }}</span>
+                            <span class="inline-flex h-7 items-center rounded-[2px] bg-white px-[10px] text-label-s">{{ topic.shortLabel ?: topic.title }}</span>
                         {%- endif %}
-                        <span class="text-[13px] leading-5 text-slate">
+                        <span class="text-caption text-slate">
                             {%- if entry.series %}Reihe: {{ entry.series }} · {% endif -%}
                             <time datetime="{{ entry.postDate|date('Y-m-d') }}">{{ entry.postDate|date('d. F Y') }}</time> · {{ theme.readingTime(entry) }} Min. Lesezeit
                         </span>
                     </div>
-                    <h1 class="font-display text-[clamp(38px,5vw,60px)] leading-[1.07]">{{ entry.title }}</h1>
+                    <h1 class="text-statement">{{ entry.title }}</h1>
                     {%- if entry.blogSummary %}
-                        <p class="max-w-[680px] text-[clamp(19px,2vw,22px)] leading-[1.45] font-light">{{ entry.blogSummary }}</p>
+                        <p class="max-w-[680px] text-lead">{{ entry.blogSummary }}</p>
                     {%- endif %}
                 </div>
                 {%- if image %}
@@ -95,7 +95,7 @@
                     {%- for point in keyPoints %}
                         <div class="flex flex-col gap-2 border-t-[3px] border-petrol pt-[14px]">
                             <span class="text-label text-petrol-ink">{{ '%02d'|format(loop.index) }}</span>
-                            <span class="text-[15px] leading-[23px]">{{ point.text }}</span>
+                            <span class="text-small">{{ point.text }}</span>
                         </div>
                     {%- endfor %}
                 </div>
@@ -113,7 +113,7 @@
                         <blockquote class="grid grid-cols-[48px_minmax(0,1fr)] gap-4 bg-navy px-6 py-10 text-white tablet:grid-cols-[100px_minmax(0,1fr)] tablet:gap-6 tablet:px-12 tablet:py-14">
                             <span class="font-display text-[80px] leading-[60px] text-petrol tablet:text-[140px] tablet:leading-[100px]" aria-hidden="true">„</span>
                             <div class="flex flex-col gap-4">
-                                <p class="max-w-[860px] font-display text-[clamp(28px,3.2vw,38px)] leading-[1.26]">{{ block.text|striptags|trim }}“</p>
+                                <p class="max-w-[860px] text-zitat">{{ block.text|striptags|trim }}“</p>
                                 {%- if block.creator ?? false %}
                                     <footer class="text-label text-ink-light">{{ block.creator }}</footer>
                                 {%- endif %}
@@ -133,9 +133,9 @@
                     <aside class="flex min-w-[min(260px,100%)] flex-[0_1_300px] flex-col gap-4 self-start tablet:sticky tablet:top-[170px]">
                         {%- if toc|length > 1 %}
                             <nav aria-label="Inhalt" class="flex flex-col gap-1 bg-white p-6">
-                                <p class="mb-2 text-label-sm text-ink-muted">In diesem Beitrag</p>
+                                <p class="mb-2 text-label-s text-ink-muted">In diesem Beitrag</p>
                                 {%- for item in toc %}
-                                    <a href="#{{ item.id }}" class="py-2 text-copy-sm text-ink no-underline hover:text-navy hover:underline {{ not loop.last ? 'border-b border-line' }}">{{ item.number }} · {{ item.title }}</a>
+                                    <a href="#{{ item.id }}" class="py-2 text-small text-ink no-underline hover:text-navy hover:underline {{ not loop.last ? 'border-b border-line' }}">{{ item.number }} · {{ item.title }}</a>
                                 {%- endfor %}
                             </nav>
                         {%- endif %}
@@ -153,12 +153,12 @@
                                         }) }}
                                     {%- endif %}
                                     <div>
-                                        <span class="block text-label-sm text-ink-muted">{{ author.authorLabel ?? null ?: 'Autorin' }}</span>
-                                        <span class="text-[18px] leading-[26px] font-light">{{ author.fullName ?: author.username }}</span>
+                                        <span class="block text-label-s text-ink-muted">{{ author.authorLabel ?? null ?: 'Autorin' }}</span>
+                                        <span class="text-lead">{{ author.fullName ?: author.username }}</span>
                                     </div>
                                 </div>
                                 {%- if author.bio ?? false %}
-                                    <p class="text-copy-sm text-slate">{{ author.bio }}</p>
+                                    <p class="text-small text-slate">{{ author.bio }}</p>
                                 {%- endif %}
                                 {%- if author.profileLink.url ?? false %}
                                     {%- include '_partials/redesign/text-link' with { link: author.profileLink, utilities: 'self-start' } only -%}
@@ -179,7 +179,7 @@
     {%- if others|length %}
         <section class="container-wrap pt-16 tablet:pt-24">
             <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
-                <h2 class="text-[28px] leading-9 font-light">Weitere Beiträge</h2>
+                <h2 class="text-h3">Weitere Beiträge</h2>
                 {%- include '_partials/redesign/text-link' with { url: url('blog'), text: 'Alle Beiträge' } only -%}
             </div>
             <ul class="grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-4">
@@ -188,9 +188,9 @@
                     <li>
                         <a href="{{ post.url }}" class="group flex h-full min-h-[200px] flex-col gap-[14px] bg-white p-6 text-ink no-underline hover:text-ink">
                             {%- if postTopic %}
-                                <span class="inline-flex h-7 items-center self-start rounded-[2px] px-[10px] text-label-sm {{ theme.topicClass(postTopic, 'chip') }}">{{ postTopic.shortLabel ?: postTopic.title }}</span>
+                                <span class="inline-flex h-7 items-center self-start rounded-[2px] px-[10px] text-label-s {{ theme.topicClass(postTopic, 'chip') }}">{{ postTopic.shortLabel ?: postTopic.title }}</span>
                             {%- endif %}
-                            <span class="text-[22px] leading-[30px] font-light group-hover:underline">{{ post.title }}</span>
+                            <span class="text-h3 group-hover:underline">{{ post.title }}</span>
                         </a>
                     </li>
                 {%- endfor %}

@@ -21,8 +21,8 @@
 
             <div>
                 <p class="text-label text-petrol">Fehler 404</p>
-                <h1 class="mt-5 text-statement-md">Seite nicht gefunden</h1>
-                <p class="mt-6 max-w-[46ch] text-[clamp(19px,2vw,22px)] leading-[1.5] font-light text-ink-soft">
+                <h1 class="mt-5 text-statement">Seite nicht gefunden</h1>
+                <p class="mt-6 max-w-[46ch] text-lead text-ink-soft">
                     Die gesuchte Seite existiert leider nicht (mehr).
                     Vielleicht finden Sie auf unserer Startseite, was Sie suchen.
                 </p>
@@ -38,20 +38,20 @@
 
                 {%- if pages|length %}
                     <nav class="mt-14 border-t border-white/14 pt-6" aria-label="Weitere Seiten">
-                        <p class="text-label-sm text-ink-light">Oder direkt weiter zu</p>
+                        <p class="text-label-s text-ink-light">Oder direkt weiter zu</p>
                         <ul class="mt-4 flex flex-wrap gap-2">
                             {%- for page in pages %}
                                 {%- for item in [page]|merge(page.children.all()) %}
                                     {%- set link = item.customLink -%}
                                     {%- if link and link.url %}
                                         <li>
-                                            <a href="{{ link.url }}" class="inline-flex h-[34px] items-center rounded-[3px] bg-petrol/18 px-[14px] text-[11px] font-bold tracking-[.14em] text-petrol uppercase no-underline transition-colors hover:bg-petrol hover:text-ink">{{ link.label }}</a>
+                                            <a href="{{ link.url }}" class="inline-flex h-[34px] items-center rounded-[3px] bg-petrol/18 px-[14px] text-label-s text-petrol no-underline transition-colors hover:bg-petrol hover:text-ink">{{ link.label }}</a>
                                         </li>
                                     {%- endif %}
                                 {%- endfor %}
                             {%- endfor %}
                             <li>
-                                <a href="{{ url('blog') }}" class="inline-flex h-[34px] items-center rounded-[3px] bg-petrol/18 px-[14px] text-[11px] font-bold tracking-[.14em] text-petrol uppercase no-underline transition-colors hover:bg-petrol hover:text-ink">Blog</a>
+                                <a href="{{ url('blog') }}" class="inline-flex h-[34px] items-center rounded-[3px] bg-petrol/18 px-[14px] text-label-s text-petrol no-underline transition-colors hover:bg-petrol hover:text-ink">Blog</a>
                             </li>
                         </ul>
                     </nav>
