@@ -40,7 +40,7 @@
                         {%- if footer.ctaLabel %}
                             <p class="text-label">{{ footer.ctaLabel }}</p>
                         {%- endif %}
-                        <h2 class="max-w-[720px] text-[clamp(30px,3.4vw,40px)] leading-[1.2] font-light tracking-[-.01em]">{{ footer.ctaHeading }}</h2>
+                        <h2 class="max-w-[720px] text-h2">{{ footer.ctaHeading }}</h2>
                         {%- if footer.ctaText %}
                             <div class="prose-plain max-w-[600px]">{{ footer.ctaText }}</div>
                         {%- endif %}
@@ -64,9 +64,9 @@
         <section aria-label="Datenbasis" class="border-y border-line bg-white">
             <div class="container-wrap flex flex-wrap items-center justify-between gap-x-10 gap-y-4 py-7">
                 {%- if footer.sourcesLabel %}
-                    <p class="text-label-sm text-ink-muted">{{ footer.sourcesLabel }}</p>
+                    <p class="text-label-s text-ink-muted">{{ footer.sourcesLabel }}</p>
                 {%- endif %}
-                <ul class="flex flex-wrap items-center gap-x-11 gap-y-3 text-[20px] leading-[30px] font-light text-ink-muted">
+                <ul class="flex flex-wrap items-center gap-x-11 gap-y-3 text-lead text-ink-muted">
                     {%- for source in sources %}
                         <li>{{ source.text }}</li>
                     {%- endfor %}
@@ -82,11 +82,11 @@
                 <div class="flex flex-[0_0_200px] flex-col items-center gap-[19px]">
                     {%- include '_partials/redesign/logo' with { utilities: 'block h-auto w-[200px] text-white' } only -%}
                     {%- if footer.footerClaim ?? false %}
-                        <p class="text-center text-[18px] leading-6 font-light whitespace-nowrap">{{ footer.footerClaim }}</p>
+                        <p class="text-center text-body font-light whitespace-nowrap">{{ footer.footerClaim }}</p>
                     {%- endif %}
                 </div>
 
-                <div class="grid min-w-0 flex-[1_1_640px] grid-cols-[repeat(auto-fit,minmax(170px,1fr))] gap-x-8 gap-y-10 text-copy-sm">
+                <div class="grid min-w-0 flex-[1_1_640px] grid-cols-[repeat(auto-fit,minmax(170px,1fr))] gap-x-8 gap-y-10 text-small">
                     <div class="flex flex-col gap-[14px]">
                         <h2 class="text-label text-ink-light">Kontakt</h2>
                         {%- if addressLines|length %}
@@ -129,15 +129,15 @@
                             {%- if footer.newsletterText %}
                                 <p>{{ footer.newsletterText }}</p>
                             {%- endif %}
-                            <label for="newsletter-email" class="text-caption text-ink-light">E-Mail-Adresse</label>
-                            <input id="newsletter-email" name="email" type="email" required autocomplete="email" placeholder="name@beratung.de" class="h-11 w-full rounded-[4px] border border-ink-light bg-navy-field px-[14px] text-copy-sm text-white placeholder:text-ink-light/70">
+                            <label for="newsletter-email" class="text-small text-ink-light">E-Mail-Adresse</label>
+                            <input id="newsletter-email" name="email" type="email" required autocomplete="email" placeholder="name@beratung.de" class="h-11 w-full rounded-[4px] border border-ink-light bg-navy-field px-[14px] text-small text-white placeholder:text-ink-light/70">
                             <button type="submit" class="h-11 cursor-pointer rounded-[4px] bg-white px-[18px] text-label text-navy transition-colors hover:bg-ink-soft">Anmelden</button>
                         </form>
                     {%- endif %}
                 </div>
             </div>
 
-            <div class="flex flex-wrap justify-between gap-x-8 gap-y-3 border-t border-navy-border pt-6 text-caption text-ink-light">
+            <div class="flex flex-wrap justify-between gap-x-8 gap-y-3 border-t border-navy-border pt-6 text-small text-ink-light">
                 <span>&copy; {{ now|date('Y') }} {{ footer.copyrightText ?? '' }}</span>
                 <ul class="flex gap-6">
                     <li><a href="{{ url('impressum') }}" class="text-white no-underline hover:text-white hover:underline">Impressum</a></li>

@@ -24,7 +24,7 @@
         {%- if label ?? false %}
             <p class="text-label text-ink-muted">{{ label }}</p>
         {%- endif %}
-        <h2{{ attr({ id: headingId ?? false }) }} class="text-section">
+        <h2{{ attr({ id: headingId ?? false }) }} class="text-h2">
             {%- include '_partials/redesign/highlight' with { text: heading, utilities: accentClass } only -%}
         </h2>
     </div>

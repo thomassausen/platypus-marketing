@@ -12,7 +12,7 @@
             {%- if label ?? false %}
                 <p class="text-label text-ink-muted">{{ label }}</p>
             {%- endif %}
-            <h2 class="text-section">
+            <h2 class="text-h2">
                 {%- include '_partials/redesign/highlight' with { text: heading, utilities: 'text-plum' } only -%}
             </h2>
             {%- if text ?? false %}
@@ -24,9 +24,9 @@
             <div class="flex min-w-0 flex-[2_1_560px] flex-col gap-2">
                 {%- for item in items %}
                     <details class="group bg-white px-6"{% if loop.first and (openFirst ?? false) %} open{% endif %}>
-                        <summary class="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 text-[20px] leading-[30px] font-light [&::-webkit-details-marker]:hidden">
+                        <summary class="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 text-lead [&::-webkit-details-marker]:hidden">
                             <span>{{ item.question }}</span>
-                            <span class="flex-none text-[28px] leading-none font-light transition-transform duration-200 group-open:rotate-45" aria-hidden="true">+</span>
+                            <span class="flex-none text-h3 leading-none transition-transform duration-200 group-open:rotate-45" aria-hidden="true">+</span>
                         </summary>
                         <div class="prose-plain content-styles max-w-[640px] pb-6">{{ item.answer }}</div>
                     </details>

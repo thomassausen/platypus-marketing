@@ -25,21 +25,21 @@
 <header class="sticky top-0 z-30" data-site-header>
     {# Topbar #}
     <div class="bg-mist">
-        <div class="container-wrap flex min-h-11 flex-wrap items-center justify-end gap-x-6 gap-y-2 tablet:justify-between">
+        <div class="container-wrap flex min-h-11 flex-wrap items-center justify-end gap-x-6 gap-y-2 min-[90rem]:justify-between">
             {%- if settings.topbarText ?? false %}
-                <p class="hidden text-caption text-ink-muted tablet:block">{{ settings.topbarText }}</p>
+                <p class="hidden text-[12px] leading-[18px] text-ink-muted min-[90rem]:block">{{ settings.topbarText }}</p>
             {%- endif %}
             <div class="flex flex-wrap items-center gap-x-5 gap-y-1">
                 {%- if phone and phone.url %}
-                    <a href="{{ phone.url }}" class="inline-flex min-h-11 items-center gap-2 text-copy-sm text-ink no-underline hover:text-navy">
+                    <a href="{{ phone.url }}" class="inline-flex min-h-11 items-center gap-2 text-small text-ink no-underline hover:text-navy">
                         {%- include '_partials/redesign/icon' with { name: 'phone', utilities: 'size-4' } only -%}
                         {{ phone.label }}
                     </a>
                 {%- endif %}
                 {%- if mail and mail.url %}
-                    <a href="{{ mail.url }}" class="inline-flex min-h-11 items-center gap-2 text-copy-sm text-ink no-underline hover:text-navy" aria-label="E-Mail an {{ mail.label }}">
+                    <a href="{{ mail.url }}" class="inline-flex min-h-11 items-center gap-2 text-small text-ink no-underline hover:text-navy" aria-label="E-Mail an {{ mail.label }}">
                         {%- include '_partials/redesign/icon' with { name: 'mail', utilities: 'size-4' } only -%}
-                        <span class="hidden phablet:inline">{{ mail.label }}</span>
+                        <span class="hidden min-[40rem]:inline">{{ mail.label }}</span>
                     </a>
                 {%- endif %}
                 {%- if socials|length %}
@@ -90,9 +90,9 @@
                                                    class="flex min-h-11 flex-col justify-center gap-[2px] rounded-[4px] px-[14px] py-[10px] text-ink no-underline hover:bg-ground hover:text-ink {{ childUrl and requestUrl starts with childUrl ? 'bg-ground' }}"
                                                    {%- if childUrl and requestUrl == childUrl %} aria-current="page"{% endif %}
                                                    {%- if childLink.target %} target="{{ childLink.target }}"{% endif %}>
-                                                    <span class="text-[14px] leading-5">{{ childLink.label }}</span>
+                                                    <span class="text-small">{{ childLink.label }}</span>
                                                     {%- if child.navDescription ?? false %}
-                                                        <span class="text-caption text-ink-muted">{{ child.navDescription }}</span>
+                                                        <span class="text-small text-ink-muted">{{ child.navDescription }}</span>
                                                     {%- endif %}
                                                 </a>
                                             </li>
