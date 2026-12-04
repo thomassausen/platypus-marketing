@@ -14,10 +14,10 @@
                 {%- if entry.subtitle %}
                     <p class="text-label text-ink-muted">{{ entry.subtitle }}</p>
                 {%- endif %}
-                <h1 class="font-display text-[clamp(48px,7vw,80px)] leading-none tracking-[.02em]">{{ entry.heading|nl2br }}</h1>
+                <h1 class="text-statement-xl">{{ entry.heading|nl2br }}</h1>
             </div>
             {%- if entry.lead %}
-                <p class="max-w-[620px] text-[clamp(28px,3.4vw,40px)] leading-[1.2] font-light">{{ entry.lead }}</p>
+                <p class="max-w-[620px] text-h2">{{ entry.lead }}</p>
             {%- endif %}
         </div>
 

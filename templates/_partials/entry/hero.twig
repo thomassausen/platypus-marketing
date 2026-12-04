@@ -17,12 +17,12 @@
                 <p class="text-label text-ink-muted">{{ entry.subtitle }}</p>
             {%- endif %}
 
-            <h1 class="text-statement">
+            <h1 class="text-statement-xl">
                 {%- include '_partials/redesign/highlight' with { text: entry.heading, utilities: 'text-plum' } only -%}
             </h1>
 
             {%- if entry.lead ?? false %}
-                <p class="max-w-[620px] text-[clamp(19px,2vw,22px)] leading-[1.4545] font-light">{{ entry.lead }}</p>
+                <p class="max-w-[620px] text-lead">{{ entry.lead }}</p>
             {%- endif %}
 
             {%- if entry.text %}
@@ -50,7 +50,7 @@
                     {%- for item in items %}
                         <li class="flex items-baseline gap-4 py-[14px] {{ not loop.last ? 'border-b border-navy-border' }}">
                             <span class="flex-none text-label text-petrol">{{ '%02d'|format(loop.index) }}</span>
-                            <span class="text-[17px] leading-[26px] font-light">{{ item.title }}</span>
+                            <span class="text-lead">{{ item.title }}</span>
                         </li>
                     {%- endfor %}
                 </ol>

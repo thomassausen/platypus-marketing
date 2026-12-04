@@ -19,11 +19,11 @@
                 {%- if entry.subtitle %}
                     <p class="text-label text-ink-muted">{{ entry.subtitle }}</p>
                 {%- endif %}
-                <h2 class="text-section">
+                <h2 class="text-h2">
                     {%- include '_partials/redesign/highlight' with { text: entry.heading, utilities: 'text-plum' } only -%}
                 </h2>
                 {%- if entry.lead %}
-                    <p class="text-[20px] leading-[30px] font-light">{{ entry.lead }}</p>
+                    <p class="text-lead">{{ entry.lead }}</p>
                 {%- endif %}
             </div>
             {%- if link and link.url %}
@@ -60,7 +60,7 @@
                         {%- endif %}
                         <ul class="bg-white">
                             {%- for point in points %}
-                                <li class="border-l-[3px] border-petrol px-5 py-[14px] text-[15px] leading-[23px] {{ not loop.last ? 'border-b border-b-line' }}">{{ point.text }}</li>
+                                <li class="border-l-[3px] border-petrol px-5 py-[14px] text-small {{ not loop.last ? 'border-b border-b-line' }}">{{ point.text }}</li>
                             {%- endfor %}
                         </ul>
                     </div>

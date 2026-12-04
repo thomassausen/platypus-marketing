@@ -33,10 +33,10 @@
                 <p class="text-label text-navy">{{ entry.graphicLabel }}</p>
             {%- endif %}
             {%- if entry.graphicTitle %}
-                <p class="text-[clamp(36px,4vw,48px)] leading-[1.125] font-light text-coral-deep">{{ entry.graphicTitle }}</p>
+                <p class="text-h2 text-coral-deep">{{ entry.graphicTitle }}</p>
             {%- endif %}
             {%- if entry.graphicText %}
-                <p class="text-[18px] leading-7 font-light">{{ entry.graphicText }}</p>
+                <p class="text-lead">{{ entry.graphicText }}</p>
             {%- endif %}
         </div>
 
@@ -56,8 +56,8 @@
                 {%- for column in columns %}
                     {%- set style = columnStyles[loop.index0] -%}
                     <div class="border-l-4 bg-sand p-6 {{ style.edge }}">
-                        <p class="mb-3 text-label-sm {{ style.label }}">{{ column.title }}</p>
-                        <ul class="flex flex-col gap-1 text-copy-sm">
+                        <p class="mb-3 text-label-s hyphens-auto {{ style.label }}">{{ column.title }}</p>
+                        <ul class="flex flex-col gap-1 text-small">
                             {%- for line in (column.text ?? '')|split("\n")|map(line => line|trim)|filter(line => line) %}
                                 <li>{{ line }}</li>
                             {%- endfor %}
@@ -70,7 +70,7 @@
         {%- if entry.graphicResult %}
             <figcaption class="flex items-center justify-end gap-4">
                 <svg viewBox="0 0 36 20" class="h-5 w-9 flex-none fill-none stroke-ink [stroke-linecap:round] [stroke-linejoin:round] [stroke-width:2]" aria-hidden="true"><path d="M0 10h28M20 3l8 7-8 7"/></svg>
-                <span class="text-[18px] leading-6">{{ entry.graphicResult }}</span>
+                <span class="text-body">{{ entry.graphicResult }}</span>
             </figcaption>
         {%- endif %}
     </figure>

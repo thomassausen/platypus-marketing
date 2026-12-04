@@ -25,12 +25,12 @@
                         {%- if package.subtitle %}
                             <span class="text-label text-petrol-ink">{{ package.subtitle }}</span>
                         {%- endif %}
-                        <span class="text-[clamp(36px,4vw,44px)] leading-[48px] font-light tracking-[.04em]">{{ package.title }}</span>
+                        <span class="text-h2 tracking-[.04em]">{{ package.title }}</span>
                         {%- if package.claim %}
-                            <span class="text-[20px] leading-7 font-light">{{ package.claim }}</span>
+                            <span class="text-lead">{{ package.claim }}</span>
                         {%- endif %}
                         {%- if package.teaser %}
-                            <p class="grow text-[15px] leading-6 text-slate">{{ package.teaser }}</p>
+                            <p class="grow text-small text-slate">{{ package.teaser }}</p>
                         {%- endif %}
                         <span class="text-label group-hover:underline">Zum Paket ↗</span>
                     </a>

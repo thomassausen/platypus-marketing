@@ -18,9 +18,9 @@
             {%- if entry.subtitle %}
                 <p class="text-label text-ink-muted">{{ entry.subtitle }}</p>
             {%- endif %}
-            <h2 class="text-section">{{ entry.heading }}</h2>
+            <h2 class="text-h2">{{ entry.heading }}</h2>
             {%- if entry.lead %}
-                <p class="text-[18px] leading-7 font-light">{{ entry.lead }}</p>
+                <p class="text-lead">{{ entry.lead }}</p>
             {%- endif %}
             <div class="mt-2 flex flex-wrap items-center gap-3">
                 {%- if link and link.url %}
@@ -33,10 +33,10 @@
                     } only -%}
                 {%- endif %}
                 {%- if phone and phone.url %}
-                    <a href="{{ phone.url }}" class="inline-flex min-h-12 items-center px-2 text-[18px] leading-[26px] font-light text-ink no-underline hover:text-navy hover:underline">{{ phone.label }}</a>
+                    <a href="{{ phone.url }}" class="inline-flex min-h-12 items-center px-2 text-lead text-ink no-underline hover:text-navy hover:underline">{{ phone.label }}</a>
                 {%- endif %}
                 {%- if mail and mail.url %}
-                    <a href="{{ mail.url }}" class="inline-flex min-h-12 items-center px-2 text-[18px] leading-[26px] font-light text-ink [overflow-wrap:anywhere] underline hover:text-navy">{{ mail.label }}</a>
+                    <a href="{{ mail.url }}" class="inline-flex min-h-12 items-center px-2 text-lead text-ink [overflow-wrap:anywhere] underline hover:text-navy">{{ mail.label }}</a>
                 {%- endif %}
             </div>
         </div>
@@ -47,11 +47,11 @@
                     <p class="text-label text-plum">{{ entry.cardTitle }}</p>
                 {%- endif %}
                 {%- if entry.cardIntro %}
-                    <p class="text-[15px] leading-[23px]">{{ entry.cardIntro }}</p>
+                    <p class="text-small">{{ entry.cardIntro }}</p>
                 {%- endif %}
                 <ul>
                     {%- for point in points %}
-                        <li class="py-[10px] leading-6 {{ not loop.last ? 'border-b border-line' }}">{{ point.text }}</li>
+                        <li class="py-[10px] {{ not loop.last ? 'border-b border-line' }}">{{ point.text }}</li>
                     {%- endfor %}
                 </ul>
             </div>

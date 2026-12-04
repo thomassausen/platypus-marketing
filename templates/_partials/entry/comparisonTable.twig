@@ -11,15 +11,15 @@
 <section class="container-wrap pt-16 pb-8 tablet:pt-24">
     <div class="flex flex-wrap gap-4">
         <div class="flex min-w-0 flex-[2_1_664px] flex-col gap-6 bg-white p-6 tablet:p-8">
-            <h2 class="text-[28px] leading-9 font-light">{{ entry.heading }}</h2>
+            <h2 class="text-h3">{{ entry.heading }}</h2>
             {%- if rows|length %}
                 <div class="overflow-x-auto">
-                    <table class="w-full min-w-[520px] border-collapse text-left text-copy-sm">
+                    <table class="w-full min-w-[520px] border-collapse text-left text-small">
                         <thead>
                             <tr>
                                 <th scope="col" class="w-[22%] border-b border-ink pr-4 pb-3"></th>
-                                <th scope="col" class="border-b border-ink pr-4 pb-3 text-label-sm text-ink-muted">{{ entry.columnLeft }}</th>
-                                <th scope="col" class="border-b border-ink pb-3 text-label-sm">{{ entry.columnRight }}</th>
+                                <th scope="col" class="border-b border-ink pr-4 pb-3 text-label-s text-ink-muted">{{ entry.columnLeft }}</th>
+                                <th scope="col" class="border-b border-ink pb-3 text-label-s">{{ entry.columnRight }}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -42,9 +42,9 @@
                 {%- if entry.asideLabel %}
                     <p class="text-label text-ink-light">{{ entry.asideLabel }}</p>
                 {%- endif %}
-                <p class="text-[clamp(26px,2.6vw,32px)] leading-[1.25] font-light">{{ entry.asideHeading }}</p>
+                <p class="text-h3">{{ entry.asideHeading }}</p>
                 {%- if entry.asideText %}
-                    <p class="text-copy-sm">{{ entry.asideText }}</p>
+                    <p class="text-small">{{ entry.asideText }}</p>
                 {%- endif %}
             </div>
         {%- endif %}

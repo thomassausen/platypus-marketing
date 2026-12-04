@@ -15,7 +15,7 @@
     <div class="{{ container }}">
         <figure class="flex flex-col gap-7 border-l-4 py-2 pl-8 tablet:pl-12 {{ vars.accentBorderClass }} {{ centered ? 'mx-auto max-w-[860px]' : 'max-w-[860px]' }}">
             {%- if entry.text %}
-                <blockquote class="prose-plain text-quote {{ vars.titleColorClass }}">{{ entry.text }}</blockquote>
+                <blockquote class="prose-plain text-zitat {{ vars.titleColorClass }}">{{ entry.text }}</blockquote>
             {%- endif %}
             {%- if entry.creator %}
                 <figcaption class="text-label {{ vars.subtitleBgClass }}">{{ entry.creator }}</figcaption>

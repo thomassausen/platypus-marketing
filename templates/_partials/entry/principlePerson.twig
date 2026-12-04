@@ -21,7 +21,7 @@
                     <p class="max-w-[300px] text-[20px] leading-[26px] font-bold tracking-[.08em] text-gold uppercase">{{ entry.kicker }}</p>
                 {%- endif %}
             </div>
-            <p class="font-display text-[clamp(36px,4vw,48px)] leading-[1.125]">{{ entry.heading }}</p>
+            <p class="text-statement hyphens-auto">{{ entry.heading }}</p>
             {%- if entry.text %}
                 <div class="prose-plain [&_p]:m-0">{{ entry.text }}</div>
             {%- endif %}
@@ -42,10 +42,10 @@
                     {%- endif %}
                     <div>
                         {%- if entry.personName %}
-                            <p class="text-[20px] leading-[30px] font-light">{{ entry.personName }}</p>
+                            <p class="text-lead">{{ entry.personName }}</p>
                         {%- endif %}
                         {%- if entry.personRole %}
-                            <p class="text-copy-sm text-ink-muted">{{ entry.personRole }}</p>
+                            <p class="text-small text-ink-muted">{{ entry.personRole }}</p>
                         {%- endif %}
                     </div>
                 </div>

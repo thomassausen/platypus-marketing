@@ -15,7 +15,7 @@
         {%- if entry.subtitle %}
             <p class="text-label text-ink-muted">{{ entry.subtitle }}</p>
         {%- endif %}
-        <h2 class="text-section">{{ entry.heading }}</h2>
+        <h2 class="text-h2">{{ entry.heading }}</h2>
         {%- if entry.lead %}
             <p>{{ entry.lead }}</p>
         {%- endif %}
@@ -27,21 +27,21 @@
         <article class="mb-4 flex flex-wrap gap-8 bg-mist p-6 tablet:p-12">
             <div class="flex min-w-0 max-w-[860px] flex-[1_1_440px] flex-col gap-5">
                 <div class="flex flex-wrap gap-2">
-                    <span class="inline-flex h-7 items-center rounded-[2px] bg-coral px-[10px] text-label-sm text-ink">Fallbeispiel</span>
+                    <span class="inline-flex h-7 items-center rounded-[2px] bg-coral px-[10px] text-label-s text-ink">Fallbeispiel</span>
                     {%- if tags|last %}
-                        <span class="inline-flex h-7 items-center rounded-[2px] bg-white px-[10px] text-label-sm text-ink">{{ tags|last }}</span>
+                        <span class="inline-flex h-7 items-center rounded-[2px] bg-white px-[10px] text-label-s text-ink">{{ tags|last }}</span>
                     {%- endif %}
                 </div>
-                <h3 class="font-display text-[clamp(30px,3.4vw,40px)] leading-[1.15]">{{ featured.title }}</h3>
+                <h3 class="text-zitat">{{ featured.title }}</h3>
                 {%- if featured.summary %}
                     <p>{{ featured.summary }}</p>
                 {%- endif %}
                 {%- if facts|length %}
-                    <dl class="grid grid-cols-[minmax(0,1fr)] bg-white phablet:grid-cols-[140px_minmax(0,1fr)]">
+                    <dl class="grid grid-cols-[minmax(0,1fr)] bg-white phablet:grid-cols-[max-content_minmax(0,1fr)]">
                         {%- for row in facts %}
                             {%- set line = not loop.last ? 'border-b border-line' -%}
-                            <dt class="px-4 pt-[14px] text-label-sm leading-[22px] text-ink-muted phablet:pb-[14px] {{ not loop.last ? 'phablet:border-b phablet:border-line' }}">{{ row.title }}</dt>
-                            <dd class="px-4 pb-[14px] text-copy-sm phablet:pt-[14px] {{ line }}">{{ row.text }}</dd>
+                            <dt class="px-4 pt-[14px] text-label-s text-ink-muted phablet:pb-[14px] {{ not loop.last ? 'phablet:border-b phablet:border-line' }}">{{ row.title }}</dt>
+                            <dd class="px-4 pb-[14px] text-small phablet:pt-[14px] {{ line }}">{{ row.text }}</dd>
                         {%- endfor %}
                     </dl>
                 {%- endif %}
@@ -65,13 +65,13 @@
                         {%- if tags|length %}
                             <span class="flex flex-wrap gap-2">
                                 {%- for tag in tags %}
-                                    <span class="inline-flex h-7 items-center rounded-[2px] px-[10px] text-label-sm text-ink {{ loop.first ? chipTones[loop.parent.loop.index0 % 3] : 'bg-ground' }}">{{ tag }}</span>
+                                    <span class="inline-flex h-7 items-center rounded-[2px] px-[10px] text-label-s text-ink {{ loop.first ? chipTones[loop.parent.loop.index0 % 3] : 'bg-ground' }}">{{ tag }}</span>
                                 {%- endfor %}
                             </span>
                         {%- endif %}
-                        <h3 class="text-[22px] leading-[30px] font-light group-hover:underline">{{ case.title }}</h3>
+                        <h3 class="text-h3 group-hover:underline">{{ case.title }}</h3>
                         {%- if case.summary %}
-                            <p class="grow text-copy-sm text-slate">{{ case.summary }}</p>
+                            <p class="grow text-small text-slate">{{ case.summary }}</p>
                         {%- endif %}
                         <span class="mt-auto text-label">Fallbeispiel lesen ↗</span>
                     </a>

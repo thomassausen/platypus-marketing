@@ -17,7 +17,7 @@
         {%- if entry.subtitle %}
             <p class="text-label text-ink-muted">{{ entry.subtitle }}</p>
         {%- endif %}
-        <h2 class="text-section">{{ entry.heading }}</h2>
+        <h2 class="text-h2">{{ entry.heading }}</h2>
     </div>
 
     {%- if cards|length %}
@@ -26,10 +26,10 @@
                 {%- set style = styles[loop.index0] -%}
                 <article class="flex flex-col gap-[14px] px-8 py-9 {{ style.card }}">
                     {%- if card.label ?? false %}
-                        <span class="text-label-sm {{ style.label }}">{{ card.label }}</span>
+                        <span class="text-label-s {{ style.label }}">{{ card.label }}</span>
                     {%- endif %}
                     {%- if card.title ?? false %}
-                        <h3 class="text-[28px] leading-9 font-light">{{ card.title }}</h3>
+                        <h3 class="text-h3">{{ card.title }}</h3>
                         {%- if card.text ?? false %}
                             <p>{{ card.text|nl2br }}</p>
                         {%- endif %}

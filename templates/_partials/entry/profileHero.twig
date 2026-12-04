@@ -25,9 +25,9 @@
                 <p class="text-label text-ink-muted">{{ entry.subtitle }}</p>
             {%- endif %}
             <div class="flex flex-col gap-2">
-                <h1 class="text-[clamp(38px,4.6vw,56px)] leading-[1.14] font-light tracking-[-.02em]">{{ entry.heading }}</h1>
+                <h1 class="text-h1">{{ entry.heading }}</h1>
                 {%- if entry.role %}
-                    <p class="leading-6 text-ink-muted">{{ entry.role }}</p>
+                    <p class="text-ink-muted">{{ entry.role }}</p>
                 {%- endif %}
             </div>
             {%- if entry.lead %}
@@ -37,12 +37,12 @@
                 <div class="prose-plain">{{ entry.text }}</div>
             {%- endif %}
             {%- if stats|length %}
-                <ul class="grid grid-cols-[repeat(auto-fit,minmax(min(140px,100%),1fr))] gap-3">
+                <ul class="grid grid-cols-[repeat(auto-fit,minmax(min(140px,100%),1fr))] gap-3 hyphens-auto">
                     {%- for stat in stats %}
                         <li class="flex flex-col gap-1 bg-white px-[18px] py-4">
-                            <span class="text-[32px] leading-9 font-light">{{ stat.title }}</span>
+                            <span class="text-kennzahl">{{ stat.title }}</span>
                             {%- if stat.text ?? false %}
-                                <span class="text-[13px] leading-[19px] text-slate">{{ stat.text }}</span>
+                                <span class="text-caption text-slate">{{ stat.text }}</span>
                             {%- endif %}
                         </li>
                     {%- endfor %}

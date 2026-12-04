@@ -28,15 +28,15 @@
                 <li>
                     <a href="{{ case.url }}" class="group flex h-full min-h-[280px] flex-col gap-[14px] p-7 no-underline {{ style.card }}">
                         {%- if case.subtitle %}
-                            <span class="text-label-sm {{ style.label }}">{{ case.subtitle }}</span>
+                            <span class="text-label-s {{ style.label }}">{{ case.subtitle }}</span>
                         {%- endif %}
                         {%- if case.metric %}
-                            <span class="text-[48px] leading-[52px] font-light tracking-[-.02em]">{{ case.metric }}</span>
+                            <span class="{{ case.metric|length <= 5 ? 'text-kennzahl' : 'text-h2' }}">{{ case.metric }}</span>
                         {%- endif %}
                         {%- if case.metricCaption %}
-                            <span class="text-[13px] leading-5 {{ style.caption }}">{{ case.metricCaption }}</span>
+                            <span class="text-caption {{ style.caption }}">{{ case.metricCaption }}</span>
                         {%- endif %}
-                        <span class="mt-auto text-[18px] leading-[26px] font-light group-hover:underline">{{ case.teaserTitle ?: case.title }}</span>
+                        <span class="mt-auto text-lead group-hover:underline">{{ case.teaserTitle ?: case.title }}</span>
                     </a>
                 </li>
             {%- endfor %}
