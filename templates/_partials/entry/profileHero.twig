@@ -4,6 +4,9 @@
    Stage with a large 4:5 portrait (radius 48px) next to label, Inter h1
    (*…* = plum sentence accent), role line, serif statement, text and up to
    three key figure tiles. On small screens the portrait comes first.
+   From desktop the portrait is 272px wide (text column 688px in the
+   1008px stage) and the tiles take the width of their content, so every
+   caption stays on one line.
    Fields: image, subtitle, heading, role, lead, text, stats (table:
            title = value, text)
    ========================================================================= #}
@@ -28,7 +31,7 @@
                 alt: portrait.alt ?? heading|replace({ '*': '' }),
                 width: 440,
                 height: 550,
-                class: 'block aspect-[4/5] w-[440px] min-w-[min(260px,100%)] flex-[0_1_440px] rounded-[48px] object-cover',
+                class: 'block aspect-[4/5] w-[440px] min-w-[min(260px,100%)] flex-[0_1_440px] rounded-[48px] object-cover desktop:w-[272px] desktop:min-w-0 desktop:flex-[0_0_272px]',
             }) }}
         {%- endif %}
     {%- endblock %}
@@ -44,9 +47,9 @@
             <div class="prose-plain">{{ text }}</div>
         {%- endif %}
         {%- if stats|length %}
-            <ul class="grid grid-cols-[repeat(auto-fit,minmax(min(140px,100%),1fr))] gap-3 hyphens-auto">
+            <ul class="grid grid-cols-[repeat(auto-fit,minmax(min(140px,100%),1fr))] gap-3 hyphens-auto desktop:flex desktop:flex-wrap">
                 {%- for stat in stats %}
-                    <li class="flex flex-col gap-1 bg-white px-[18px] py-4">
+                    <li class="flex flex-col gap-1 bg-white px-[18px] py-4 desktop:flex-auto">
                         <span class="text-kennzahl">{{ stat.title }}</span>
                         {%- if stat.text ?? false %}
                             <span class="text-caption text-slate">{{ stat.text }}</span>
