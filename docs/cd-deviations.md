@@ -181,7 +181,7 @@ Die Heros laufen über die gemeinsame Komponente `templates/_components/hero.twi
 | Stelle | CD-Regel | Umsetzung | Status |
 |---|---|---|---|
 | Paket-Hero: große Ziffer | höchstens ein Serif-Element pro Ansicht | Ziffer in Inter Light im Stil von `kennzahl` (96 px, mobil 64 px), `aria-hidden`. Serif bleibt nur der Claim. | gelöst (Entscheidung 05.12.2026) |
-| `packageAccent` | Paketfarbe | Seit Teil 4 nur Petrol-Stufen: Automatisch (nach Position), Petrol hell, Petrol, Petrol tief (Werte `light`, `base`, `deep`). Die frühere Auswahl Petrol/Stein/Koralle entfällt. | CD-konform (05.12.2026) |
+| `packageAccent` | Paketfarbe | Seit Teil 4 nur Stufen: Automatisch (nach Position), Stufe 1 (hell), Stufe 2 (mittel), Stufe 3 (dunkel), Werte farbneutral `step1`, `step2`, `step3` (leer = automatisch). Die frühere Auswahl Petrol/Stein/Koralle entfällt. | CD-konform (05.12.2026) |
 | Satz-Akzent in Petrol und Koralle | Petrol ab 40 px in #5F9AA4, Koralle ab 32 px in #D48873 | Akzent-Textfarben über `--hero-accent`: Petrol → `petrol-ink` #37707A, Koralle → `coral-deep` #9C5240. Beide erreichen auf allen hellen Gründen über 4,5 : 1, deshalb ohne Mindestgröße. Flächenfarben bleiben unverändert. | bewusste Abweichung für Barrierefreiheit (Entscheidung 05.12.2026) |
 | Satz-Akzent in Pflaume und Stein | Pflaume ab 24 px, Stein nur auf Navy | Pflaume nach CD (h1 ist auch mobil 36 px). Stein fällt im Hero immer auf die Satzfarbe zurück. | nach CD |
 | Satz-Akzent in Gold | Gold als Akzentfarbe ab 40 px in #B48A3C | Gold ist als Satz-Akzent nicht vorgesehen. Gold bleibt den Ergebnis-Elementen vorbehalten (CD: „Gold markiert ausschließlich das Ergebnis“). Die Hero-Akzentlogik kennt kein Gold. Hinweis: Die `*…*`-Hervorhebung in Inhaltsblöcken außerhalb der Heros (`_partials/redesign/highlight.twig`) nutzt als Standard weiterhin Gold. Im aktuellen Inhalt kommt das nicht vor. | bewusst (Entscheidung 05.12.2026) |
@@ -241,7 +241,7 @@ Jeder Bereich hat im ersten Bildschirm einen eigenen visuellen Anker. Die Farben
 
 **Prinzip „Baustein = Stufe“:** Ergebnis 1 Klarheit = Petrol-Hell #D6E5E8, Ergebnis 2 Leitplanken = Petrol #A3C5CB, Ergebnis 3 Roadmap = Petrol-Dunkel #2B5F68 (Textfassung, siehe unten). Jedes Paket hat die Stufe seines neuesten Bausteins: Origo hell, Compass Petrol, Nexus dunkel.
 
-**Zentrale Zuordnung:** In `src/css/app.css` stehen die Tokens `--color-step-1`, `--color-step-2` und `--color-step-3` sowie `--color-on-step-1|2|3` (Textfarbe: ink, ink, Weiß) und `--color-step-edge` (Kontur, Petrol-Tief). Die Klassen `.step-1|2|3` setzen Fläche, Textfarbe und Kontur in einem. Alle Paketgrafiken nutzen nur diese Klassen und Tokens: Hero (`hero--package-light|base|deep`), Chips, Paketübersicht, Paketkarten und die Paket-Teaser auf der Startseite.
+**Zentrale Zuordnung:** In `src/css/app.css` stehen die Tokens `--color-step-1`, `--color-step-2` und `--color-step-3` sowie `--color-on-step-1|2|3` (Textfarbe: ink, ink, Weiß) und `--color-step-edge` (Kontur, Petrol-Tief). Die Klassen `.step-1|2|3` setzen Fläche, Textfarbe und Kontur in einem. Alle Paketgrafiken nutzen nur diese Klassen und Tokens: Hero (`hero--package-step1|step2|step3`), Chips, Paketübersicht, Paketkarten und die Paket-Teaser auf der Startseite.
 
 | Stelle | Umsetzung |
 |---|---|
@@ -268,7 +268,7 @@ ink-muted erreicht auf Petrol kein AA. Auf Stufe 1 und 2 steht deshalb ink.
 
 **Messung** (05.12.2026, `getComputedStyle`, Vordergrund gegen den tatsächlichen Hintergrund; Startseite, Angebot, drei Paketseiten; 1440 und 375 px): 75 Texte, alle Opacity 1. Stufe 1: ink 12,36 : 1. Stufe 2: ink 8,69 : 1. Stufe 3: Weiß 7,14 : 1 (Hero-Ziffer, Kicker, Titel, Claim, Fließtext, Spaltenkopf Ergebnis 3, Balken „Bis zur Roadmap“, Chip „Roadmap · Mit Platypus“). Fokusring per Tastatur geprüft: im Nexus-Hero weiß, sonst gold.
 
-**Feld `packageAccent`:** Optionen Automatisch (nach Position), Petrol hell, Petrol, Petrol tief (ergibt jetzt Petrol-Dunkel #2B5F68; das Label ist unverändert, eine Umbenennung bräuchte Migration und Project Config). Das Feld war noch nicht ausgerollt. Migration und Project Config sind deshalb neu erzeugt, mit derselben Feld- und Layout-UID. Demo-Ablauf erneut lokal getestet: Elemente, Element-Sites, Einträge und Queue unverändert, nur das Paket-Layout bekommt das Feld.
+**Feld `packageAccent`:** Optionen Automatisch (nach Position), Stufe 1 (hell), Stufe 2 (mittel), Stufe 3 (dunkel); Werte `step1`, `step2`, `step3`, leer = automatisch. Die Werte sind farbneutral, die Farben stehen nur in `app.css`. Das Feld war noch nicht ausgerollt. Migration und Project Config sind deshalb neu erzeugt, mit derselben Feld- und Layout-UID. Demo-Ablauf erneut lokal getestet (05.12.2026): Elemente, Element-Sites, Einträge, Revisionen und Queue unverändert, nur das Paket-Layout bekommt das Feld.
 
 
 ### Redaktionshinweise

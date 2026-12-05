@@ -20,15 +20,15 @@ Die Demo ist der Content-Master. **Keine lokale DB und keine lokalen Assets auf 
     | Label | Wert | Wirkung |
     |---|---|---|
     | Automatisch (nach Position) | leer (Standard) | Paket 1 Petrol-Hell, Paket 2 Petrol, ab Paket 3 Petrol-Dunkel |
-    | Petrol hell | `light` | Fläche Petrol-Hell #D6E5E8 |
-    | Petrol | `base` | Fläche Petrol #A3C5CB |
-    | Petrol tief | `deep` | Fläche Petrol-Dunkel #2B5F68 mit weißer Schrift |
+    | Stufe 1 (hell) | `step1` | Fläche Petrol-Hell #D6E5E8 |
+    | Stufe 2 (mittel) | `step2` | Fläche Petrol #A3C5CB |
+    | Stufe 3 (dunkel) | `step3` | Fläche Petrol-Dunkel #2B5F68 mit weißer Schrift |
 
-    Die früheren Entwurfs-Optionen Petrol/Stein/Koralle gibt es nicht mehr. Sie waren nie auf der Demo.
+    Die Werte sind farbneutral; welche Farbe eine Stufe hat, steht nur in `src/css/app.css`. Frühere Entwurfs-Optionen gab es nie auf der Demo.
   - Das Feld wird an den Tab „Übersicht“ des Entry Types `package` angehängt (Layout-Element `7a84c682-6615-4f94-baff-0dc67e1f5e90`). Andere Entry Types bleiben unberührt.
   - Option `petrol` des Felds `heroColor` heißt „Petrol“ statt „Petrol dunkel“. Der gespeicherte Wert `petrol` bleibt.
 - **Migration** `m261204_233057_add_package_accent_field` (die einzige des Branches): Sie legt dasselbe an, falls die Project Config es nicht schon getan hat. Weil `craft up` die Project Config zuerst einspielt, überspringt sie sich auf der Demo.
-- **Inhalte: keine Änderung.** Lokal getestet am 05.12.2026 auf dem importierten Demo-Stand vom 04.12., zuletzt nach Teil 4 mit den endgültigen Optionen:
+- **Inhalte: keine Änderung.** Lokal getestet am 05.12.2026 auf dem importierten Demo-Stand vom 04.12., zuletzt nach der Umbenennung auf die Stufen-Werte `step1`–`step3`:
   - `dateUpdated` aller 1786 Elemente und Element-Sites ist vorher und nachher gleich.
   - Die Queue bleibt leer, es werden also keine Einträge neu gespeichert.
   - Von 75 Field Layouts ändert sich nur das von `package`, und zwar nur um das eine neue Element.
@@ -107,7 +107,7 @@ Jeweils am Desktop (ab 1280 px) und am Smartphone (375 px), sonst im Browser bei
 | News `/blog` und ein Artikel | Neuester Beitrag als großer Aufmacher unter den Filtern, nicht noch einmal in der Liste; mit Filter der neueste Beitrag des Themas; Schriftgrößen größer, nichts läuft über |
 | Eine unbekannte URL | 404-Seite erscheint |
 
-- [ ] Im CP ein Paket öffnen: Feld „Paket-Farbe“ steht am Ende von „Übersicht“, zeigt „Automatisch (nach Position)“ und bietet Petrol hell, Petrol und Petrol tief an. Nicht speichern, wenn nichts geändert werden soll.
+- [ ] Im CP ein Paket öffnen: Feld „Paket-Farbe“ steht am Ende von „Übersicht“, zeigt „Automatisch (nach Position)“ und bietet Stufe 1 (hell), Stufe 2 (mittel) und Stufe 3 (dunkel) an. Nicht speichern, wenn nichts geändert werden soll.
 - [ ] Im CP einen Case öffnen: Hero-Farbe zeigt die Option „Petrol“.
 - [ ] Browser-Konsole ohne Fehler, CSS und Schriften laden (keine 404 auf `/dist/assets/…`).
 
