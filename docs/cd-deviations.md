@@ -272,3 +272,22 @@ ink-muted erreicht auf Petrol und Petrol-Tief kein AA. Auf allen Stufen-Flächen
 - **Hero-Farbe „Petrol“ auf Case-Detailseiten** bleibt wählbar (Entscheidung 05.12.2026). Sie entspricht optisch der Fläche des Pakets Compass (Petrol #A3C5CB).
 - **Petrol-Kachel in den Cases-Kennzahlen** bleibt (Kennzahl = gemessen, Entscheidung 05.12.2026).
 - **Band „So läuft Ihr Projekt ab.“ auf `/angebot`** (Block processSteps) ist seit Beginn des Branches Petrol #A3C5CB, die CORE.Intelligence-Grafik darüber beige #F0EDE6. Beide sind durch Teil 3 und 4 unverändert (geprüft 05.12.2026 an Ganzseiten-Screenshots: Branch-Beginn, vor Teil 3, heute).
+
+
+### Step 3 in Navy (Nachtrag 05.12.2026)
+
+Dunkler Text auf Petrol-Tief war mit 5,06 : 1 zwar AA, aber kaum lesbar. **Step 3 ist jetzt Navy #293D7C (Marke)** mit weißem Text. Bewusste Abweichung von „Abstufung einer Farbe“ zugunsten der Lesbarkeit: Stufe 1 und 2 bleiben Petrol-Hell und Petrol, die dritte Stufe ist die Markenfarbe.
+
+**Zentral:** `.step-1`, `.step-2`, `.step-3` in `src/css/app.css` setzen Fläche, Textfarbe (`--color-on-step-n`: ink, ink, Weiß) und Kontur in einem. Templates setzen daneben keine Text- oder Konturfarbe. Auf Navy-Flächen wird der Fokusring weiß statt gold (10,23 : 1).
+
+| Stelle auf Step 3 | Umsetzung |
+|---|---|
+| Nexus-Hero | Fläche Navy; Ziffer, Kicker, Titel, Claim, Fließtext weiß; Button invers (neue Variante `inverse`: weiß mit Navy-Text) |
+| Chip „Roadmap · Mit Platypus“ | Navy mit weißem Text, auf der weißen Karte |
+| Spaltenkopf Ergebnis 3 | Navy, Label/Titel/Unterzeile weiß |
+| Nexus-Balken | Navy, Beschriftung weiß. Gold-Übergabepunkt bleibt weiß mit ink-Kontur; ausgewählt Gold auf Navy 4,64 : 1, auf der weißen Hälfte trägt die ink-Kontur |
+| Paketkarte Nexus, Startseiten-Teaser | Strich 3 bzw. Oberkante in Navy |
+
+**Messung** (getComputedStyle, Vordergrund gegen tatsächlichen Hintergrund, Startseite, Angebot und drei Paketseiten, 1440 und 375 px): 75 Texte auf Stufen-Flächen. Step 3: alle Weiß auf Navy, 10,23 : 1. Step 1: ink, mindestens 12,36 : 1. Step 2: ink, mindestens 8,69 : 1. Kein ink-muted, keine Opacity.
+
+**Offen:** Die Option von `packageAccent` heißt noch „Petrol tief“, ergibt aber Navy. Eine Umbenennung des Labels (z. B. „Navy“) bräuchte eine Änderung an Migration und Project Config; noch nicht umgesetzt.
