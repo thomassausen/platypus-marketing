@@ -19,11 +19,13 @@
     {%- set footer = craft.entries.section('footer').one() -%}
     {%- set contactUrl = footer.ctaButton.url ?? null -%}
 
+    {#- heroColor surfaces in CD colours: dark ones carry white text, petrol
+        (CD petrol #A3C5CB) carries ink #}
     {%- set colors = {
-        navy: { background: 'bg-navy', border: 'border-navy' },
-        navyDeep: { background: 'bg-navy-deep', border: 'border-navy-deep' },
-        plum: { background: 'bg-plum', border: 'border-plum' },
-        petrol: { background: 'bg-petrol-ink', border: 'border-petrol-ink' },
+        navy: { background: 'bg-navy text-white', border: 'border-navy' },
+        navyDeep: { background: 'bg-navy-deep text-white', border: 'border-navy-deep' },
+        plum: { background: 'bg-plum text-white', border: 'border-plum' },
+        petrol: { background: 'bg-petrol text-ink', border: 'border-petrol' },
     } -%}
     {%- set color = colors[entry.heroColor.value ?? 'navy'] ?? colors.navy -%}
     {%- set glance = (entry.glance ?? [])|filter(row => row.title ?? false) -%}
@@ -32,60 +34,82 @@
     {%- set sections = entry.caseSections.all() -%}
 
     {# Hero #}
-    <section class="container-wrap pt-6 tablet:pt-10">
-        {%- if overview %}
-            <a href="{{ overview.url }}" class="inline-flex min-h-11 items-center gap-2 text-label text-ink-muted no-underline hover:text-navy">
-                {%- include '_partials/redesign/icon' with { name: 'arrow-left', utilities: 'size-4' } only -%}
-                Alle Cases &amp; Referenzen
-            </a>
-        {%- endif %}
-        <div class="relative mt-3 flex flex-wrap items-end gap-12 overflow-hidden px-6 py-10 text-white phablet:px-14 phablet:py-16 {{ color.background }}">
-            <svg viewBox="0 0 400 400" aria-hidden="true" class="pointer-events-none absolute -top-20 -right-20 size-[420px] fill-none stroke-white opacity-14 [stroke-width:1.5]">
+    {%- embed '_components/hero' with {
+        variant: 'case',
+        surface: color.background,
+        heading: entry.title,
+        number: number,
+        subtitle: entry.subtitle,
+        lead: entry.lead,
+        metric: entry.metric,
+        keyLabel: entry.keyLabel ?: entry.metricCaption,
+        before: entry.before,
+        after: entry.after,
+        overviewUrl: overview.url ?? null,
+    } only -%}
+        {%- block before %}
+            {%- if overviewUrl %}
+                <a href="{{ overviewUrl }}" class="mb-3 inline-flex min-h-11 items-center gap-2 text-label text-ink-muted no-underline hover:text-navy">
+                    {%- include '_partials/redesign/icon' with { name: 'arrow-left', utilities: 'size-4' } only -%}
+                    Alle Cases &amp; Referenzen
+                </a>
+            {%- endif %}
+        {%- endblock %}
+
+        {%- block decoration %}
+            <svg viewBox="0 0 400 400" aria-hidden="true" class="pointer-events-none absolute -top-20 -right-20 size-[420px] fill-none stroke-current opacity-14 [stroke-width:1.5]">
                 <circle cx="150" cy="170" r="120"/>
                 <circle cx="250" cy="170" r="120"/>
                 <circle cx="200" cy="255" r="120"/>
             </svg>
-            <div class="relative flex min-w-0 flex-[1_1_560px] flex-col gap-7">
-                <div class="flex flex-wrap gap-2">
-                    <span class="inline-flex h-7 items-center rounded-[2px] bg-white px-[10px] text-label-s text-ink">Fallbeispiel {{ number }}</span>
-                    {%- if entry.subtitle %}
-                        <span class="inline-flex h-7 items-center rounded-[2px] border border-white/60 px-[10px] text-label-s">{{ entry.subtitle }}</span>
-                    {%- endif %}
-                </div>
-                <h1 class="max-w-[760px] text-statement">{{ entry.title }}</h1>
-                {%- if entry.lead %}
-                    <p class="max-w-[680px] text-lead">{{ entry.lead }}</p>
+        {%- endblock %}
+
+        {%- block kicker %}
+            <div class="flex flex-wrap gap-2">
+                <span class="inline-flex h-7 items-center rounded-[2px] bg-white px-[10px] text-label-s text-ink">Fallbeispiel {{ number }}</span>
+                {%- if subtitle %}
+                    <span class="inline-flex h-7 items-center rounded-[2px] border border-current/60 px-[10px] text-label-s">{{ subtitle }}</span>
                 {%- endif %}
             </div>
-            {%- if entry.metric %}
+        {%- endblock %}
+
+        {%- block body %}
+            {%- if lead %}
+                <p class="max-w-[680px] text-lead">{{ lead }}</p>
+            {%- endif %}
+        {%- endblock %}
+
+        {%- block aside %}
+            {%- if metric %}
                 <div class="relative flex min-w-[min(240px,100%)] flex-[0_1_336px] flex-col gap-2 rounded-[24px] bg-ground/92 p-7 text-ink">
                     <span class="text-label-s text-ink-muted">Kernergebnis</span>
-                    <span class="text-kennzahl">{{ entry.metric }}</span>
-                    {%- set keyLabel = entry.keyLabel ?: entry.metricCaption -%}
+                    <span class="text-kennzahl">{{ metric }}</span>
                     {%- if keyLabel %}
                         <span class="text-small">{{ keyLabel }}</span>
                     {%- endif %}
                 </div>
             {%- endif %}
-        </div>
+        {%- endblock %}
 
         {# Before / after #}
-        {%- if entry.before or entry.after %}
-            <div class="grid grid-cols-1 items-stretch gap-3 bg-mist p-6 tablet:grid-cols-[minmax(0,1fr)_64px_minmax(0,1fr)] tablet:gap-0">
-                <div class="flex flex-col gap-[6px] rounded-[4px] border-[1.5px] border-dashed border-steel px-6 py-5">
-                    <span class="text-label-s text-ink-muted">Vorher</span>
-                    <span class="text-lead text-ink-muted">{{ entry.before }}</span>
+        {%- block after %}
+            {%- if before or after %}
+                <div class="grid grid-cols-1 items-stretch gap-3 bg-mist p-6 tablet:grid-cols-[minmax(0,1fr)_64px_minmax(0,1fr)] tablet:gap-0">
+                    <div class="flex flex-col gap-[6px] rounded-[4px] border-[1.5px] border-dashed border-steel px-6 py-5">
+                        <span class="text-label-s text-ink-muted">Vorher</span>
+                        <span class="text-lead text-ink-muted">{{ before }}</span>
+                    </div>
+                    <div class="flex items-center justify-center" aria-hidden="true">
+                        <svg viewBox="0 0 44 22" class="h-[22px] w-11 rotate-90 fill-none stroke-ink [stroke-linecap:round] [stroke-linejoin:round] [stroke-width:3] tablet:rotate-0"><path d="M0 11h34M26 3l8 8-8 8"/></svg>
+                    </div>
+                    <div class="flex flex-col gap-[6px] rounded-[4px] bg-white px-6 py-5">
+                        <span class="inline-flex items-center gap-2 text-label-s"><span class="size-2 rounded-full bg-gold"></span>Nachher</span>
+                        <span class="text-lead font-normal">{{ after }}</span>
+                    </div>
                 </div>
-                <div class="flex items-center justify-center" aria-hidden="true">
-                    <svg viewBox="0 0 44 22" class="h-[22px] w-11 rotate-90 fill-none stroke-ink [stroke-linecap:round] [stroke-linejoin:round] [stroke-width:3] tablet:rotate-0"><path d="M0 11h34M26 3l8 8-8 8"/></svg>
-                </div>
-                <div class="flex flex-col gap-[6px] rounded-[4px] bg-white px-6 py-5">
-                    <span class="inline-flex items-center gap-2 text-label-s"><span class="size-2 rounded-full bg-gold"></span>Nachher</span>
-                    <span class="text-lead font-normal">{{ entry.after }}</span>
-                </div>
-            </div>
-        {%- endif %}
-    </section>
+            {%- endif %}
+        {%- endblock %}
+    {%- endembed %}
 
     {# Intro + at a glance / key figures #}
     {%- if entry.intro or glance|length or stats|length %}

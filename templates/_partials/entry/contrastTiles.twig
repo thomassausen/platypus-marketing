@@ -20,7 +20,7 @@
             {%- endif %}
         </div>
         {%- if tiles|length %}
-            <ul class="grid min-w-0 flex-[1_1_440px] grid-cols-[repeat(2,minmax(0,1fr))] gap-3">
+            <ul class="grid min-w-0 flex-[1_1_440px] grid-cols-[repeat(2,minmax(0,1fr))] gap-3 hyphens-auto">
                 {%- for tile in tiles %}
                     <li class="flex min-h-[150px] flex-col justify-end gap-[6px] bg-white px-6 py-7">
                         <span class="text-lead">{{ tile.title }}</span>

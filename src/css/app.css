@@ -8,7 +8,9 @@
    Redesign 2026 — design tokens
    ========================================================================= */
 
-@theme {
+/* static: emit every token as a CSS variable, also those only used via
+   var() or set at runtime (e.g. hero surfaces) */
+@theme static {
     --font-sans: "Inter", system-ui, -apple-system, sans-serif;
     --font-display: "Newsreader Variable", georgia, serif;
     --font-open: "Open Sans", "Inter", system-ui, -apple-system, sans-serif;
@@ -145,6 +147,15 @@
         }
     }
 
+    /* Reflow (WCAG 1.4.10) below 360px: long German compounds and
+       unbreakable strings wrap instead of overflowing; type sizes stay. */
+    @media (width < 22.5rem) {
+        body {
+            hyphens: auto;
+            overflow-wrap: break-word;
+        }
+    }
+
     @media (prefers-reduced-motion: reduce) {
         html {
             scroll-behavior: auto;
@@ -172,6 +183,56 @@
         .section-band {
             padding-block: 112px;
         }
+    }
+
+    /* Reflow below 360px: narrower side padding gives text 16px more room */
+    @media (width < 22.5rem) {
+        .container-wrap {
+            padding-inline: 16px;
+        }
+    }
+
+    /* Hero package surfaces (CD v1.1, ch. 03): chapter surface in the
+       meaning colour with ink text, chips on the white card in the same
+       colour. Set by packageAccent, empty = position. Surfaces use the
+       light step (-hell), the chips on the white card the base step. */
+    .hero--package-petrol {
+        --hero-surface: var(--color-petrol-light);
+        --hero-chip: var(--color-petrol);
+        --hero-chip-edge: var(--color-petrol-deep);
+    }
+
+    .hero--package-stein {
+        --hero-surface: var(--color-stone-light);
+        --hero-chip: var(--color-stone);
+        --hero-chip-edge: var(--color-stein-tief);
+    }
+
+    .hero--package-koralle {
+        --hero-surface: var(--color-coral-light);
+        --hero-chip: var(--color-coral-light);
+        --hero-chip-edge: var(--color-koralle-tief);
+    }
+
+    /* Sentence accent (CD v1.1, ch. 04): text colour of *…* in an Inter
+       heading on light ground. Petrol and coral use their accessible text
+       versions; plum follows the CD minimum size (24px). Gold is no sentence
+       accent: it is reserved for result elements. Stone is allowed on navy
+       only and falls back to the sentence colour. */
+    .hero--accent-petrol {
+        --hero-accent: var(--color-petrol-ink);
+    }
+
+    .hero--accent-koralle {
+        --hero-accent: var(--color-coral-deep);
+    }
+
+    .hero--accent-pflaume {
+        --hero-accent: var(--color-plum);
+    }
+
+    .hero--accent-stein {
+        --hero-accent: currentcolor;
     }
 
     /* Rich text inside the new blocks: paragraphs spaced like the design (p + p: 16px) */
@@ -360,43 +421,6 @@
 }
 
 @utility text-label-s {
-    font-weight: 700;
-    font-size: var(--type-label-s);
-    line-height: var(--type-label-s-line-height);
-    text-transform: uppercase;
-    letter-spacing: var(--type-label-s-tracking);
-}
-
-/* Transitional aliases for class names the templates still use; removed
-   once every template uses the CD names above. */
-@utility text-statement-md {
-    font-family: var(--font-display);
-    font-weight: 400;
-    font-size: var(--type-statement);
-    line-height: var(--type-statement-line-height);
-    letter-spacing: var(--type-statement-tracking);
-}
-
-@utility text-quote {
-    font-family: var(--font-display);
-    font-weight: 400;
-    font-size: var(--type-zitat);
-    line-height: var(--type-zitat-line-height);
-}
-
-@utility text-section {
-    font-weight: 300;
-    font-size: var(--type-h2);
-    line-height: var(--type-h2-line-height);
-    letter-spacing: var(--type-h2-tracking);
-}
-
-@utility text-copy-sm {
-    font-size: var(--type-small);
-    line-height: var(--type-small-line-height);
-}
-
-@utility text-label-sm {
     font-weight: 700;
     font-size: var(--type-label-s);
     line-height: var(--type-label-s-line-height);

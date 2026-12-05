@@ -1,0 +1,101 @@
+{# =========================================================================
+   Hero
+   Shared frame of all page heroes: stage (CD "Bühne", rectangular, 48px
+   padding, mobile 32/24px), kicker, h1 per variant and a right-hand aside.
+   Embed it and fill the blocks; markup that only one variant needs stays
+   in the calling template.
+
+   Variants (modifier class hero--{variant}):
+     home, intro  Serif statement-xl h1 with a multi-line lead (lead
+                  token) 40px below, same alignment edge.
+     cases,       Inter h1 with a sentence accent (*…* in the heading).
+     profile
+     package      Chapter surface in the light step of the package's
+                  meaning colour, large number in Inter Light (kennzahl
+                  style).
+     case         Coloured case surface (heroColor), serif h1.
+
+   Props: variant, accent (sentence accent: petrol|koralle|pflaume|stein,
+          sets hero--accent-{accent}; no gold, gold marks results only),
+          packageColor (petrol|stein|koralle, sets
+          hero--package-{packageColor}), kicker, kickerUrl, heading,
+          subline, highlight (bool, render *…* as accent), number,
+          surface (classes of the stage, variant case), utilities.
+   Blocks: before, decoration, kicker, body, aside, after
+   ========================================================================= #}
+
+{%- set variant = variant ?? 'cases' -%}
+{%- set accent = accent ?? null -%}
+{%- set packageColor = packageColor ?? null -%}
+{%- set statement = variant in ['home', 'intro'] -%}
+
+{%- set stages = {
+    home: 'flex-wrap items-stretch bg-mist',
+    intro: 'flex-wrap items-end bg-mist',
+    cases: 'flex-col items-stretch bg-mist',
+    profile: 'flex-wrap items-center bg-mist',
+    package: 'relative flex-wrap items-center overflow-hidden bg-(--hero-surface) text-ink',
+    case: 'relative flex-wrap items-end overflow-hidden ' ~ (surface ?? 'bg-navy text-white'),
+} -%}
+{%- set headings = {
+    home: 'text-statement-xl',
+    intro: 'text-statement-xl',
+    cases: 'max-w-[900px] text-h1',
+    profile: 'text-h1',
+    package: 'text-h1 tracking-[.06em]',
+    case: 'max-w-[760px] text-statement',
+} -%}
+
+<section class="{{ ['hero', 'hero--' ~ variant, accent ? 'hero--accent-' ~ accent, packageColor ? 'hero--package-' ~ packageColor, 'container-wrap pt-6 tablet:pt-8', utilities ?? null]|filter|join(' ') }}">
+    {%- block before %}{% endblock -%}
+
+    <div class="flex gap-12 px-6 py-8 max-[22.5rem]:px-4 phablet:p-12 {{ stages[variant] ?? stages.cases }}">
+        {%- block decoration %}{% endblock -%}
+
+        <div class="relative flex min-w-0 flex-col {{ {cases: '', profile: 'flex-[1_1_440px]'}[variant] ?? 'flex-[1_1_560px]' }} {{ statement ? 'justify-center gap-7' : 'gap-6' }}">
+            {%- if (number ?? null) and variant == 'package' %}
+                <span class="block text-[64px] leading-[.8] font-light tracking-[-.02em] tablet:text-[96px]" aria-hidden="true">{{ '%02d'|format(number) }}</span>
+            {%- endif %}
+
+            {%- block kicker %}
+                {%- if kicker ?? null %}
+                    {%- if kickerUrl ?? null %}
+                        <a href="{{ kickerUrl }}" class="self-start text-label no-underline {{ variant == 'package' ? 'hover:underline' : 'text-ink-muted hover:text-navy' }}">{{ kicker }}</a>
+                    {%- else %}
+                        <p class="text-label {{ variant == 'package' ? '' : 'text-ink-muted' }}">{{ kicker }}</p>
+                    {%- endif %}
+                {%- endif %}
+            {%- endblock %}
+
+            {%- set title -%}
+                {%- if highlight ?? false -%}
+                    {%- include '_partials/redesign/highlight' with { text: heading ?? '', utilities: 'text-(--hero-accent)' } only -%}
+                {%- elseif statement -%}
+                    {#- The serif statement carries no accent: drop *…* markers, keep line breaks #}
+                    {{- (heading ?? '')|replace({ '*': '' })|nl2br -}}
+                {%- else -%}
+                    {{- heading ?? '' -}}
+                {%- endif -%}
+            {%- endset -%}
+
+            {%- if statement %}
+                {#- Statement with a multi-line lead below (lead token), 40px apart,
+                    both on one edge #}
+                <div class="flex flex-col gap-8 phablet:gap-10">
+                    <h1 class="{{ headings[variant] }}">{{ title }}</h1>
+                    {%- if subline ?? null %}
+                        <p class="max-w-[640px] text-lead">{{ subline }}</p>
+                    {%- endif %}
+                </div>
+            {%- else %}
+                <h1 class="{{ headings[variant] ?? headings.cases }}">{{ title }}</h1>
+            {%- endif %}
+
+            {%- block body %}{% endblock -%}
+        </div>
+
+        {%- block aside %}{% endblock -%}
+    </div>
+
+    {%- block after %}{% endblock -%}
+</section>

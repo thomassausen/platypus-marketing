@@ -1,36 +1,43 @@
 {# =========================================================================
    Stat hero
-   Grey box with label, heading and lead; 2 × 2 key figure tiles on the
-   right (navy, petrol, coral light, white) with one rounded outer corner.
+   Stage with label, Inter h1 (*…* = petrol sentence accent) and lead; the
+   key figure tiles (navy, petrol, coral light, white, each with one
+   rounded corner) run full width below the heading: 2 × 2 up to tablet,
+   one row of four above. Values longer than 5 characters ("0 → 350") use
+   h2 size so they stay on one line.
    Fields: subtitle, heading, lead, stats (table: title = value, text)
    ========================================================================= #}
 
 {%- set stats = (entry.stats ?? [])|filter(row => row.title ?? false)|slice(0, 4) -%}
-{%- set tiles = [
-    { tile: 'bg-navy text-white rounded-[24px_4px_4px_4px]', caption: 'text-ink-light' },
-    { tile: 'bg-petrol text-ink rounded-[4px_24px_4px_4px]', caption: 'text-ink' },
-    { tile: 'bg-coral-light text-ink rounded-[4px_4px_4px_24px]', caption: 'text-ink' },
-    { tile: 'bg-white text-ink rounded-[4px_4px_24px_4px]', caption: 'text-ink' },
-] -%}
 
-<section class="container-wrap pt-6 tablet:pt-12">
-    <div class="flex flex-wrap items-center gap-12 bg-mist px-6 py-10 phablet:p-12">
-        <div class="flex min-w-0 flex-[1_1_520px] flex-col gap-6">
-            {%- if entry.subtitle %}
-                <p class="text-label text-ink-muted">{{ entry.subtitle }}</p>
-            {%- endif %}
-            <h1 class="text-h1">{{ entry.heading }}</h1>
-            {%- if entry.lead %}
-                <p class="max-w-[600px] text-lead">{{ entry.lead }}</p>
-            {%- endif %}
-        </div>
+{%- embed '_components/hero' with {
+    variant: 'cases',
+    accent: 'petrol',
+    highlight: true,
+    kicker: entry.subtitle,
+    heading: entry.heading,
+    lead: entry.lead,
+    stats: stats,
+} only -%}
+    {%- block body %}
+        {%- if lead %}
+            <p class="max-w-[680px] text-lead">{{ lead }}</p>
+        {%- endif %}
+    {%- endblock %}
 
+    {%- block aside %}
+        {%- set tiles = [
+            { tile: 'bg-navy text-white rounded-[24px_4px_4px_4px]', caption: 'text-ink-light' },
+            { tile: 'bg-petrol text-ink rounded-[4px_24px_4px_4px]', caption: 'text-ink' },
+            { tile: 'bg-coral-light text-ink rounded-[4px_4px_4px_24px]', caption: 'text-ink' },
+            { tile: 'bg-white text-ink rounded-[4px_4px_24px_4px]', caption: 'text-ink' },
+        ] -%}
         {%- if stats|length %}
-            <ul class="grid min-w-[min(260px,100%)] flex-[0_1_360px] grid-cols-[repeat(2,1fr)] gap-3">
+            <ul class="grid grid-cols-[repeat(2,minmax(0,1fr))] gap-3 hyphens-auto tablet:grid-cols-[repeat(4,minmax(0,1fr))]">
                 {%- for stat in stats %}
                     {%- set style = tiles[loop.index0] -%}
                     <li class="flex flex-col gap-2 px-5 py-6 {{ style.tile }}">
-                        <span class="text-kennzahl">{{ stat.title }}</span>
+                        <span class="{{ stat.title|length <= 5 ? 'text-kennzahl' : 'text-h2' }}">{{ stat.title }}</span>
                         {%- if stat.text ?? false %}
                             <span class="text-caption {{ style.caption }}">{{ stat.text }}</span>
                         {%- endif %}
@@ -38,5 +45,5 @@
                 {%- endfor %}
             </ul>
         {%- endif %}
-    </div>
-</section>
+    {%- endblock %}
+{%- endembed -%}

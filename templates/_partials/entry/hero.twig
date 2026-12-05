@@ -1,60 +1,59 @@
 {# =========================================================================
    Hero
-   Light box with label, statement heading, lead, text and buttons; navy
-   card on the right with a numbered list.
-   Fields: subtitle (label), heading (*…* = plum), lead, text, buttons
-           (primary = navy, secondary = white), cardTitle, facts (table,
-           column "title" = list item).
+   Home hero: label, serif statement, multi-line lead (lead token) 40px
+   below, text and buttons; navy card on the right with a numbered
+   list.
+   Fields: subtitle (label), heading, lead, text, buttons (primary = navy,
+           secondary = white), cardTitle, facts (table, column "title" =
+           list item).
    ========================================================================= #}
 
 {%- set items = (entry.facts ?? [])|filter(row => row.title ?? false) -%}
 {%- set buttons = entry.buttons.all() -%}
 
-<section class="container-wrap scroll-mt-24 pt-6 tablet:pt-12">
-    <div class="flex flex-wrap items-stretch gap-12 bg-mist px-6 py-10 phablet:px-12 phablet:py-14">
-        <div class="flex min-w-0 flex-[1_1_560px] flex-col justify-center gap-7">
-            {%- if entry.subtitle %}
-                <p class="text-label text-ink-muted">{{ entry.subtitle }}</p>
-            {%- endif %}
+{%- embed '_components/hero' with {
+    variant: 'home',
+    kicker: entry.subtitle,
+    heading: entry.heading,
+    subline: entry.lead ?? null,
+    utilities: 'scroll-mt-24',
+    text: entry.text,
+    buttons: buttons,
+    items: items,
+    cardTitle: entry.cardTitle ?? null,
+} only -%}
+    {%- block body %}
+        {%- if text %}
+            <div class="prose-plain max-w-[620px]">{{ text }}</div>
+        {%- endif %}
 
-            <h1 class="text-statement-xl">
-                {%- include '_partials/redesign/highlight' with { text: entry.heading, utilities: 'text-plum' } only -%}
-            </h1>
+        {%- if buttons|length %}
+            <div class="flex flex-wrap gap-3">
+                {%- include '_partials/redesign/buttons' with {
+                    buttons: buttons,
+                    primary: 'navy',
+                    secondary: 'white',
+                    utilities: 'max-phablet:w-full max-phablet:justify-center',
+                } only -%}
+            </div>
+        {%- endif %}
+    {%- endblock %}
 
-            {%- if entry.lead ?? false %}
-                <p class="max-w-[620px] text-lead">{{ entry.lead }}</p>
-            {%- endif %}
-
-            {%- if entry.text %}
-                <div class="prose-plain max-w-[620px]">{{ entry.text }}</div>
-            {%- endif %}
-
-            {%- if buttons|length %}
-                <div class="flex flex-wrap gap-3">
-                    {%- include '_partials/redesign/buttons' with {
-                        buttons: buttons,
-                        primary: 'navy',
-                        secondary: 'white',
-                        utilities: 'max-phablet:w-full max-phablet:justify-center',
-                    } only -%}
-                </div>
-            {%- endif %}
-        </div>
-
+    {%- block aside %}
         {%- if items|length %}
-            <div class="flex min-w-[min(280px,100%)] flex-[0_1_380px] flex-col gap-5 rounded-[24px] bg-navy px-6 py-8 text-white phablet:px-8 phablet:py-9">
-                {%- if entry.cardTitle ?? false %}
-                    <p class="text-label text-ink-light">{{ entry.cardTitle }}</p>
+            <div class="flex min-w-[min(280px,100%)] flex-[0_1_360px] flex-col gap-5 rounded-[24px] bg-navy px-6 py-8 text-white phablet:px-8 phablet:py-9">
+                {%- if cardTitle %}
+                    <p class="text-label text-ink-light">{{ cardTitle }}</p>
                 {%- endif %}
                 <ol>
                     {%- for item in items %}
                         <li class="flex items-baseline gap-4 py-[14px] {{ not loop.last ? 'border-b border-navy-border' }}">
                             <span class="flex-none text-label text-petrol">{{ '%02d'|format(loop.index) }}</span>
-                            <span class="text-lead">{{ item.title }}</span>
+                            <span class="text-small">{{ item.title }}</span>
                         </li>
                     {%- endfor %}
                 </ol>
             </div>
         {%- endif %}
-    </div>
-</section>
+    {%- endblock %}
+{%- endembed -%}

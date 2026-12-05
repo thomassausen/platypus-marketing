@@ -1,30 +1,24 @@
 {# =========================================================================
    Intro hero
-   Grey box with a large serif heading (line breaks kept) and a statement
-   below; text and buttons in a narrow column on the right.
+   Typo-Dekor on the stage: serif statement (line breaks kept) with the
+   lead as Inter Light subline; text and buttons in a narrow column on the
+   right.
    Fields: subtitle, heading, lead, text, buttons
    ========================================================================= #}
 
-{%- set buttons = entry.buttons.all() -%}
-
-<section class="container-wrap pt-6 tablet:pt-12">
-    <div class="flex flex-wrap items-end gap-12 bg-mist px-6 py-10 phablet:px-12 phablet:py-16">
-        <div class="flex min-w-0 flex-[1_1_560px] flex-col gap-10 tablet:gap-16">
-            <div class="flex flex-col gap-6">
-                {%- if entry.subtitle %}
-                    <p class="text-label text-ink-muted">{{ entry.subtitle }}</p>
-                {%- endif %}
-                <h1 class="text-statement-xl">{{ entry.heading|nl2br }}</h1>
-            </div>
-            {%- if entry.lead %}
-                <p class="max-w-[620px] text-h2">{{ entry.lead }}</p>
-            {%- endif %}
-        </div>
-
-        {%- if entry.text or buttons|length %}
+{%- embed '_components/hero' with {
+    variant: 'intro',
+    kicker: entry.subtitle,
+    heading: entry.heading,
+    subline: entry.lead,
+    text: entry.text,
+    buttons: entry.buttons.all(),
+} only -%}
+    {%- block aside %}
+        {%- if text or buttons|length %}
             <div class="flex min-w-[min(260px,100%)] flex-[0_1_360px] flex-col gap-4">
-                {%- if entry.text %}
-                    <div class="prose-plain">{{ entry.text }}</div>
+                {%- if text %}
+                    <div class="prose-plain">{{ text }}</div>
                 {%- endif %}
                 {%- if buttons|length %}
                     <div class="flex flex-wrap gap-3">
@@ -37,5 +31,5 @@
                 {%- endif %}
             </div>
         {%- endif %}
-    </div>
-</section>
+    {%- endblock %}
+{%- endembed -%}
