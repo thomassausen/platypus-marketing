@@ -219,25 +219,19 @@
         --hero-surface: var(--color-plum-mist);
     }
 
-    /* Package heroes: the stage stays light, the petrol step of the
-       package (packageAccent light|base|deep, empty = position) only fills
-       the chapter block with the large number. Step colours carry large
-       numbers and shapes, never reading text (decision 05.12.2026). */
+    /* Hero package surfaces: the petrol step of the package (packageAccent
+       light|base|deep, empty = position). Text stays ink; ink-muted fails
+       on the base and deep steps (3.33 and 1.94 : 1). */
     .hero--package-light {
-        --hero-step: var(--color-step-1);
+        --hero-surface: var(--color-step-1);
     }
 
     .hero--package-base {
-        --hero-step: var(--color-step-2);
+        --hero-surface: var(--color-step-2);
     }
 
     .hero--package-deep {
-        --hero-step: var(--color-step-3);
-    }
-
-    .hero-chapter {
-        background-color: var(--hero-step);
-        color: var(--color-ink);
+        --hero-surface: var(--color-step-3);
     }
 
     /* Sentence accent (CD v1.1, ch. 04): text colour of *…* in an Inter
