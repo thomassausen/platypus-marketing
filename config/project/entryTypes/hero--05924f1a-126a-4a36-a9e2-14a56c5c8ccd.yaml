@@ -115,7 +115,7 @@ fieldLayouts:
             elementEditCondition: null
             fieldUid: f07c1789-14fa-4e7a-a2a7-3ba289fa4027 # Liste mit Titel und Text
             handle: facts
-            instructions: 'Ein Punkt pro Zeile (Spalte Titel). Die Nummerierung entsteht automatisch.'
+            instructions: 'Ein Punkt pro Zeile (Spalte Titel). Die Nummerierung entsteht automatisch. Zeilen ohne Titel werden nicht angezeigt.'
             label: 'Karte: Liste'
             required: false
             tip: null

@@ -35,7 +35,7 @@ fieldLayouts:
             elementEditCondition: null
             fieldUid: 394137d7-b17b-4bf5-9bc2-62dcc5d06808 # Plain Text
             handle: heading
-            instructions: 'Wörter in *Sternchen* werden in der Akzentfarbe hervorgehoben.'
+            instructions: 'Wörter in *Sternchen* werden in der Akzentfarbe hervorgehoben. Die Karten kommen aus den Teaser-Feldern der Pakete, in der Reihenfolge der Struktur.'
             label: Überschrift
             required: true
             tip: null
@@ -51,7 +51,7 @@ fieldLayouts:
             elementEditCondition: null
             fieldUid: 46dc81ec-70cb-496a-98e9-65e6ca50b3d5 # Link
             handle: headLink
-            instructions: 'z. B. „Alle Fallbeispiele ↗“.'
+            instructions: 'z. B. „Pakete im Vergleich“.'
             label: 'Link rechts'
             required: false
             tip: null

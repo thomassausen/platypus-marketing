@@ -50,7 +50,7 @@ fieldLayouts:
             elementEditCondition: null
             fieldUid: 6c6e5e71-06b8-4899-858b-d45ae0b8af82 # Karten mit Label
             handle: cards
-            instructions: 'Bis zu drei. Ohne Titel wird der Text groß in der Schmuckschrift gezeigt.'
+            instructions: 'Bis zu drei. Ohne Titel wird der Text groß in der Schmuckschrift gezeigt. Zeilen ohne Titel und Text werden nicht angezeigt.'
             label: Karten
             required: false
             tip: null

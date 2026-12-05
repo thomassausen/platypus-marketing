@@ -83,7 +83,7 @@ fieldLayouts:
             elementEditCondition: null
             fieldUid: 394137d7-b17b-4bf5-9bc2-62dcc5d06808 # Plain Text
             handle: graphicTitle
-            instructions: null
+            instructions: 'Die Grafik zeigt die ersten drei Pakete in der Reihenfolge der Struktur.'
             label: 'Grafik: Titel'
             required: false
             tip: null

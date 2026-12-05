@@ -34,7 +34,7 @@ fieldLayouts:
             elementEditCondition: null
             fieldUid: 394137d7-b17b-4bf5-9bc2-62dcc5d06808 # Plain Text
             handle: heading
-            instructions: null
+            instructions: 'Ohne Überschrift entfällt auch das Label.'
             label: Überschrift
             required: false
             tip: null
@@ -50,7 +50,7 @@ fieldLayouts:
             elementEditCondition: null
             fieldUid: cf6f65d0-bd0f-4554-884e-8c9db99f52eb # Icon-Karten
             handle: cards
-            instructions: null
+            instructions: 'Zeilen ohne Titel werden nicht angezeigt.'
             label: Karten
             required: false
             tip: null

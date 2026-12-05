@@ -67,7 +67,7 @@ fieldLayouts:
             elementEditCondition: null
             fieldUid: f07c1789-14fa-4e7a-a2a7-3ba289fa4027 # Liste mit Titel und Text
             handle: tiles
-            instructions: 'Titel = erste Zeile, Text = zweite Zeile in Pflaume. Vier Kacheln.'
+            instructions: 'Titel = erste Zeile, Text = zweite Zeile in Pflaume. Vier Kacheln. Zeilen ohne Titel werden nicht angezeigt.'
             label: Kacheln
             required: false
             tip: null
@@ -99,7 +99,7 @@ fieldLayouts:
             elementEditCondition: null
             fieldUid: 394137d7-b17b-4bf5-9bc2-62dcc5d06808 # Plain Text
             handle: bandText
-            instructions: null
+            instructions: 'Leer lassen, um das Navy-Band auszublenden.'
             label: 'Navy-Band: Text'
             required: false
             tip: null

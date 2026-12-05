@@ -17,7 +17,7 @@ fieldLayouts:
             elementEditCondition: null
             fieldUid: f07c1789-14fa-4e7a-a2a7-3ba289fa4027 # Liste mit Titel und Text
             handle: stats
-            instructions: 'Titel = Wert, Text = Erläuterung.'
+            instructions: 'Titel = Wert, Text = Erläuterung. Zeilen ohne Titel werden nicht angezeigt.'
             label: Kennzahlen
             required: false
             tip: null

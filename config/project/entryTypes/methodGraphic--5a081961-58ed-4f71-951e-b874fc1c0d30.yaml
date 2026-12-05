@@ -35,7 +35,7 @@ fieldLayouts:
             elementEditCondition: null
             fieldUid: 394137d7-b17b-4bf5-9bc2-62dcc5d06808 # Plain Text
             handle: heading
-            instructions: 'Wörter in *Sternchen* werden in der Akzentfarbe hervorgehoben.'
+            instructions: 'Wörter in *Sternchen* werden in der Akzentfarbe hervorgehoben. Leer lassen blendet auch Label und Text rechts aus.'
             label: Überschrift
             required: false
             tip: null
@@ -147,7 +147,7 @@ fieldLayouts:
             elementEditCondition: null
             fieldUid: f07c1789-14fa-4e7a-a2a7-3ba289fa4027 # Liste mit Titel und Text
             handle: columns
-            instructions: 'Titel = Spaltenname, Text = ein Stichpunkt pro Zeile. Bis zu drei.'
+            instructions: 'Titel = Spaltenname, Text = ein Stichpunkt pro Zeile. Bis zu drei. Zeilen ohne Titel werden nicht angezeigt.'
             label: Spalten
             required: false
             tip: null

@@ -34,7 +34,7 @@ fieldLayouts:
             elementEditCondition: null
             fieldUid: 394137d7-b17b-4bf5-9bc2-62dcc5d06808 # Plain Text
             handle: heading
-            instructions: 'Optional. *Wörter in Sternchen* erscheinen in Petrol.'
+            instructions: 'Optional. *Wörter in Sternchen* erscheinen in Petrol. Ohne Überschrift entfallen auch Label und Intro.'
             label: Überschrift
             required: false
             tip: null

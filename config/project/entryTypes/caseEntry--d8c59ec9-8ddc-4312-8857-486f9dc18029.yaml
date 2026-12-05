@@ -79,7 +79,7 @@ fieldLayouts:
             elementEditCondition: null
             fieldUid: 394137d7-b17b-4bf5-9bc2-62dcc5d06808 # Plain Text
             handle: metric
-            instructions: 'z. B. „1 Funktion“ oder „0 → 350“'
+            instructions: 'z. B. „1 Funktion“ oder „0 → 350“. Bis 5 Zeichen groß, längere Werte kleiner.'
             label: Kennzahl
             required: false
             tip: null
@@ -111,7 +111,7 @@ fieldLayouts:
             elementEditCondition: null
             fieldUid: a3f58272-44c2-4243-ba06-e56a5d5678fd # Kartenfarbe
             handle: null
-            instructions: null
+            instructions: 'Farbe der Kante auf der Karte (Startseite). Leer = Petrol.'
             label: null
             required: false
             tip: null
@@ -143,7 +143,7 @@ fieldLayouts:
             elementEditCondition: null
             fieldUid: f07c1789-14fa-4e7a-a2a7-3ba289fa4027 # Liste mit Titel und Text
             handle: overviewFacts
-            instructions: 'Nur für das erste Fallbeispiel, das groß gezeigt wird.'
+            instructions: 'Nur für das erste Fallbeispiel, das groß gezeigt wird. Das ist das erste in der Reihenfolge der Struktur; die Startseite zeigt die ersten vier. Zeilen ohne Titel werden nicht angezeigt.'
             label: 'Steckbrief (Cases-Seite)'
             required: false
             tip: null
@@ -165,7 +165,7 @@ fieldLayouts:
             elementEditCondition: null
             fieldUid: e5e53834-ddf4-4860-a52d-43be1adab40c # Hero-Farbe
             handle: null
-            instructions: null
+            instructions: 'Leer = Navy.'
             label: null
             required: false
             tip: null
@@ -267,7 +267,7 @@ fieldLayouts:
             elementEditCondition: null
             fieldUid: f07c1789-14fa-4e7a-a2a7-3ba289fa4027 # Liste mit Titel und Text
             handle: glance
-            instructions: 'Alternativ zu Kennzahlen.'
+            instructions: 'Alternativ zu Kennzahlen. Ist diese Liste gefüllt, werden die Kennzahlen nicht angezeigt. Zeilen ohne Titel werden nicht angezeigt.'
             label: 'Auf einen Blick'
             required: false
             tip: null
@@ -283,7 +283,7 @@ fieldLayouts:
             elementEditCondition: null
             fieldUid: f07c1789-14fa-4e7a-a2a7-3ba289fa4027 # Liste mit Titel und Text
             handle: stats
-            instructions: 'Titel = Wert, Text = Erläuterung.'
+            instructions: 'Titel = Wert, Text = Erläuterung. Nur sichtbar, wenn „Auf einen Blick“ leer ist. Zeilen ohne Titel werden nicht angezeigt.'
             label: Kennzahlen
             required: false
             tip: null
@@ -331,7 +331,7 @@ fieldLayouts:
             elementEditCondition: null
             fieldUid: 394137d7-b17b-4bf5-9bc2-62dcc5d06808 # Plain Text
             handle: quoteBy
-            instructions: null
+            instructions: 'Erscheint nur mit Zitat.'
             label: 'Zitat von'
             required: false
             tip: null
@@ -385,7 +385,7 @@ fieldLayouts:
             elementEditCondition: null
             fieldUid: 394137d7-b17b-4bf5-9bc2-62dcc5d06808 # Plain Text
             handle: endHeading
-            instructions: null
+            instructions: 'Leer lassen, um den Fazit-Bereich auszublenden; Label, Text und „Was wir daraus lernen“ erscheinen nur mit Aussage.'
             label: Aussage
             required: false
             tip: null
@@ -417,7 +417,7 @@ fieldLayouts:
             elementEditCondition: null
             fieldUid: 49f0f201-a75b-4cc8-ad5e-c3d5c33a20a9 # Liste
             handle: lessons
-            instructions: null
+            instructions: 'Leere Zeilen werden nicht angezeigt.'
             label: 'Was wir daraus lernen'
             required: false
             tip: null

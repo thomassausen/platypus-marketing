@@ -99,7 +99,7 @@ fieldLayouts:
             elementEditCondition: null
             fieldUid: f07c1789-14fa-4e7a-a2a7-3ba289fa4027 # Liste mit Titel und Text
             handle: cards
-            instructions: null
+            instructions: 'Zeilen ohne Titel werden nicht angezeigt.'
             label: Karten
             required: false
             tip: null

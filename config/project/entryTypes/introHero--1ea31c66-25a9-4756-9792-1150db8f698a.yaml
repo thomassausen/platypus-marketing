@@ -67,7 +67,7 @@ fieldLayouts:
             elementEditCondition: null
             fieldUid: 983f3c7c-a082-4298-bd61-06d175c7cba8 # Text
             handle: text
-            instructions: null
+            instructions: 'Enthält die Seite einen Block „Projektablauf“, zeigt der Seitenkopf dessen Schritte als Grafik; Text und Buttons stehen dann darunter.'
             label: 'Text rechts'
             required: false
             tip: null

@@ -46,7 +46,7 @@ fieldLayouts:
             elementEditCondition: null
             fieldUid: 394137d7-b17b-4bf5-9bc2-62dcc5d06808 # Plain Text
             handle: subtitle
-            instructions: 'Startseite, z. B. „Paket 1 · Das Fundament“'
+            instructions: 'Startseite, z. B. „Paket 1 · Das Fundament“. Die Paketnummer im Seitenkopf ergibt sich aus der Reihenfolge der Pakete; hier von Hand passend halten.'
             label: 'Teaser: Label'
             required: false
             tip: null
@@ -142,7 +142,7 @@ fieldLayouts:
             elementEditCondition: null
             fieldUid: 49f0f201-a75b-4cc8-ad5e-c3d5c33a20a9 # Liste
             handle: forWhom
-            instructions: null
+            instructions: 'Zusammen mit „Ihr Ergebnis“ leer lassen, um den Abschnitt unter dem Seitenkopf auszublenden.'
             label: 'Für wen das Paket passt'
             required: false
             tip: null
@@ -158,7 +158,7 @@ fieldLayouts:
             elementEditCondition: null
             fieldUid: 394137d7-b17b-4bf5-9bc2-62dcc5d06808 # Plain Text
             handle: result
-            instructions: null
+            instructions: 'Steht auch auf der Paketkarte. Zusammen mit „Für wen das Paket passt“ leer lassen, um den Abschnitt unter dem Seitenkopf auszublenden.'
             label: 'Ihr Ergebnis'
             required: false
             tip: null
@@ -228,7 +228,7 @@ fieldLayouts:
             elementEditCondition: null
             fieldUid: 67ee3cd6-5582-4b3c-bc45-0e3dc11e56b0 # Leistungen
             handle: null
-            instructions: null
+            instructions: 'Ohne Leistungen entfällt der ganze Bereich samt Überschrift und Einleitung.'
             label: null
             required: false
             tip: null
@@ -244,7 +244,7 @@ fieldLayouts:
             elementEditCondition: null
             fieldUid: 394137d7-b17b-4bf5-9bc2-62dcc5d06808 # Plain Text
             handle: afterTitle
-            instructions: 'z. B. „Roadmap und Umsetzung plant Ihr Team selbst.“ Steht auch auf der Paketkarte.'
+            instructions: 'z. B. „Roadmap und Umsetzung plant Ihr Team selbst.“ Steht auch auf der Paketkarte. Leer lassen, um den Abschnitt „Danach“ auszublenden.'
             label: 'Danach: Aussage'
             required: false
             tip: null
@@ -260,7 +260,7 @@ fieldLayouts:
             elementEditCondition: null
             fieldUid: 394137d7-b17b-4bf5-9bc2-62dcc5d06808 # Plain Text
             handle: afterText
-            instructions: null
+            instructions: 'Erscheint nur mit „Danach: Aussage“.'
             label: 'Danach: Text'
             required: false
             tip: null
@@ -282,7 +282,7 @@ fieldLayouts:
             elementEditCondition: null
             fieldUid: 394137d7-b17b-4bf5-9bc2-62dcc5d06808 # Plain Text
             handle: stageName
-            instructions: 'Kurz, z. B. „Leitplanken“. Spalte in der Pakete-Grafik und Zeile „Was … umfasst“.'
+            instructions: 'Kurz, z. B. „Leitplanken“. Spalte in der Pakete-Grafik und Zeile „Was … umfasst“. Leer = Paketname.'
             label: Ergebnis-Name
             required: false
             tip: null
@@ -314,7 +314,7 @@ fieldLayouts:
             elementEditCondition: null
             fieldUid: 49f0f201-a75b-4cc8-ad5e-c3d5c33a20a9 # Liste
             handle: stageHighlights
-            instructions: null
+            instructions: 'Leere Zeilen werden nicht angezeigt.'
             label: Ergebnis-Stichpunkte
             required: false
             tip: null
@@ -352,7 +352,7 @@ fieldLayouts:
             elementEditCondition: null
             fieldUid: 7d5cf96b-6d4e-4c4b-b9c4-02591bfa3bbd # FAQ-Items
             handle: faqItems
-            instructions: null
+            instructions: 'Leer lassen, um den FAQ-Bereich auszublenden.'
             label: Fragen
             required: false
             tip: null
@@ -368,7 +368,7 @@ fieldLayouts:
             elementEditCondition: null
             fieldUid: 394137d7-b17b-4bf5-9bc2-62dcc5d06808 # Plain Text
             handle: ctaTitle
-            instructions: null
+            instructions: 'Leer lassen, um den Kontakt-Kasten auf dieser Seite auszublenden. Der Button führt zum Ziel aus Footer › Nächster Schritt.'
             label: 'Kontakt: Überschrift'
             required: false
             tip: null
@@ -384,7 +384,7 @@ fieldLayouts:
             elementEditCondition: null
             fieldUid: 394137d7-b17b-4bf5-9bc2-62dcc5d06808 # Plain Text
             handle: ctaText
-            instructions: null
+            instructions: 'Erscheint nur mit „Kontakt: Überschrift“.'
             label: 'Kontakt: Text'
             required: false
             tip: null

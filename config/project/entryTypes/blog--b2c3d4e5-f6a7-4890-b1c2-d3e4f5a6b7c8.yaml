@@ -77,7 +77,7 @@ fieldLayouts:
             elementEditCondition: null
             fieldUid: f2a3b4c5-d6e7-4f8a-9b0c-1d2e3f4a5b6c # Blog-Inhalt
             handle: null
-            instructions: null
+            instructions: 'Hauptinhalt des Blog-Beitrags. Zwischenüberschriften (H2) werden nummeriert; ab zwei entsteht ein Inhaltsverzeichnis.'
             label: null
             required: false
             tip: null
@@ -125,7 +125,7 @@ fieldLayouts:
             elementEditCondition: null
             fieldUid: 49f0f201-a75b-4cc8-ad5e-c3d5c33a20a9 # Liste
             handle: keyPoints
-            instructions: 'Drei kurze Kernaussagen unter dem Kopf des Beitrags.'
+            instructions: 'Drei kurze Kernaussagen unter dem Kopf des Beitrags. Weitere und leere Zeilen werden nicht angezeigt.'
             label: 'Kurz gesagt'
             required: false
             tip: null

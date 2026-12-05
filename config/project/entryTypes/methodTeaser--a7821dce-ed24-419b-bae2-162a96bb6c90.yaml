@@ -83,7 +83,7 @@ fieldLayouts:
             elementEditCondition: null
             fieldUid: f961998c-8b66-4b11-a38e-ab6782e44efa # Video
             handle: null
-            instructions: null
+            instructions: 'Der Titel der Videodatei wird als Name des Play-Buttons vorgelesen.'
             label: Video
             required: false
             tip: null
@@ -131,7 +131,7 @@ fieldLayouts:
             elementEditCondition: null
             fieldUid: 394137d7-b17b-4bf5-9bc2-62dcc5d06808 # Plain Text
             handle: listTitle
-            instructions: 'z. B. „Danach wissen Sie,“'
+            instructions: 'z. B. „Danach wissen Sie,“. Erscheint nur mit Liste.'
             label: Listen-Überschrift
             required: false
             tip: null
@@ -147,7 +147,7 @@ fieldLayouts:
             elementEditCondition: null
             fieldUid: 49f0f201-a75b-4cc8-ad5e-c3d5c33a20a9 # Liste
             handle: points
-            instructions: null
+            instructions: 'Leere Zeilen werden nicht angezeigt.'
             label: Liste
             required: false
             tip: null

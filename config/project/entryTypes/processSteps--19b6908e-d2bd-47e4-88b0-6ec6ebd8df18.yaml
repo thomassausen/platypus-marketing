@@ -67,7 +67,7 @@ fieldLayouts:
             elementEditCondition: null
             fieldUid: d5417b6b-19be-4973-9ffd-7f9cfd9286d9 # Schritte
             handle: steps
-            instructions: null
+            instructions: 'Erscheinen zusätzlich als Grafik im „Seitenkopf mit großer Typo“ derselben Seite. Zeilen ohne Titel werden nicht angezeigt.'
             label: Schritte
             required: false
             tip: null

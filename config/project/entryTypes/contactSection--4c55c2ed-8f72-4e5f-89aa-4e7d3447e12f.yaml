@@ -131,7 +131,7 @@ fieldLayouts:
             elementEditCondition: null
             fieldUid: 49f0f201-a75b-4cc8-ad5e-c3d5c33a20a9 # Liste
             handle: points
-            instructions: null
+            instructions: 'Leer lassen, um die Karte auszublenden; Label und Einleitung erscheinen nur mit Liste.'
             label: 'Karte: Liste'
             required: false
             tip: null

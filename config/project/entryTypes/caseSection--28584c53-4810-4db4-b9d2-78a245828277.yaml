@@ -67,7 +67,7 @@ fieldLayouts:
             elementEditCondition: null
             fieldUid: f07c1789-14fa-4e7a-a2a7-3ba289fa4027 # Liste mit Titel und Text
             handle: items
-            instructions: 'Optional. Bei „Ergebnis“ werden kurze Titel (bis 4 Zeichen, z. B. „34“) groß als Kennzahl gezeigt.'
+            instructions: 'Optional. Bei „Ergebnis“ werden kurze Titel (bis 4 Zeichen, z. B. „34“) groß als Kennzahl gezeigt. Zeilen ohne Titel werden nicht angezeigt.'
             label: Kacheln
             required: false
             tip: null

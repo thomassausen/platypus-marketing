@@ -85,7 +85,7 @@ fieldLayouts:
             elementEditCondition: null
             fieldUid: 394137d7-b17b-4bf5-9bc2-62dcc5d06808 # Plain Text
             handle: ctaHeading
-            instructions: null
+            instructions: 'Leer lassen, um den Abschnitt „Nächster Schritt“ auf allen Seiten auszublenden.'
             label: Überschrift
             required: false
             tip: null
@@ -117,7 +117,7 @@ fieldLayouts:
             elementEditCondition: null
             fieldUid: 46dc81ec-70cb-496a-98e9-65e6ca50b3d5 # Link
             handle: ctaButton
-            instructions: null
+            instructions: 'Das Linkziel gilt auch für die Buttons „Erstgespräch vereinbaren“ auf den Paket- und Fallbeispiel-Seiten.'
             label: Button
             required: false
             tip: null
@@ -139,7 +139,7 @@ fieldLayouts:
             elementEditCondition: null
             fieldUid: 394137d7-b17b-4bf5-9bc2-62dcc5d06808 # Plain Text
             handle: newsletterText
-            instructions: null
+            instructions: 'Erscheint nur, wenn ein Formular-Ziel gesetzt ist.'
             label: Text
             required: false
             tip: null
@@ -177,7 +177,7 @@ fieldLayouts:
             elementEditCondition: null
             fieldUid: c3d4e5f6-a7b8-4901-c234-56789abcdef0
             handle: null
-            instructions: null
+            instructions: 'Telefonnummer für den Kontaktbereich. Erscheint auch in der Topbar und im Block „Kontaktbereich“.'
             label: null
             required: false
             tip: null
@@ -193,7 +193,7 @@ fieldLayouts:
             elementEditCondition: null
             fieldUid: d4e5f6a7-b8c9-4012-d345-6789abcdef01
             handle: null
-            instructions: null
+            instructions: 'E-Mail-Adresse für den Kontaktbereich. Erscheint auch in der Topbar und im Block „Kontaktbereich“.'
             label: null
             required: false
             tip: null
@@ -209,7 +209,7 @@ fieldLayouts:
             elementEditCondition: null
             fieldUid: e5f6a7b8-c9d0-4123-e456-789abcdef012
             handle: null
-            instructions: null
+            instructions: 'Adresse für den Kontaktbereich. Eine Adresszeile pro Zeile.'
             label: null
             required: false
             tip: null
@@ -301,7 +301,7 @@ fieldLayouts:
             elementEditCondition: null
             fieldUid: 394137d7-b17b-4bf5-9bc2-62dcc5d06808 # Plain Text
             handle: sourcesLabel
-            instructions: 'z. B. „Datenbasis aus 56 anerkannten Quellen, u. a.“'
+            instructions: 'z. B. „Datenbasis aus 56 anerkannten Quellen, u. a.“ Wird derzeit auf der Website nicht angezeigt.'
             label: 'Datenbasis: Beschriftung'
             required: false
             tip: null
@@ -317,7 +317,7 @@ fieldLayouts:
             elementEditCondition: null
             fieldUid: 49f0f201-a75b-4cc8-ad5e-c3d5c33a20a9 # Liste
             handle: sources
-            instructions: 'Ein Name pro Zeile, z. B. ifo, EZB, Interbrand.'
+            instructions: 'Ein Name pro Zeile, z. B. ifo, EZB, Interbrand. Wird derzeit auf der Website nicht angezeigt.'
             label: 'Datenbasis: Quellen'
             required: false
             tip: null
@@ -333,7 +333,7 @@ fieldLayouts:
             elementEditCondition: null
             fieldUid: 19b6761a-c483-4c45-8b23-fd7bb2578019 # Footer-Logos
             handle: null
-            instructions: null
+            instructions: 'Logos (z. B. Mitgliedschaften, Siegel, Partner), optional verlinkt. Logos ohne Bild werden nicht angezeigt; ohne Logos entfällt die Reihe.'
             label: null
             required: false
             tip: null
@@ -355,7 +355,7 @@ fieldLayouts:
             elementEditCondition: null
             fieldUid: f6a7b8c9-d0e1-4234-f567-89abcdef0123
             handle: null
-            instructions: null
+            instructions: 'Copyright-Text für den Footer. © und Jahr werden automatisch davorgesetzt.'
             label: null
             required: false
             tip: null
