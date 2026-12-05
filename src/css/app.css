@@ -517,6 +517,81 @@
         font-size: 84px;
         line-height: 70px;
     }
+
+    /* Logo wall (block logoWall): equal 3:2 cells, the logo height comes
+       from the template (--logo-h, equal area per aspect ratio).
+       Variant cards: white cards on the ground. Variant lines: hairlines
+       in "linie", drawn as collapsed cell borders (no fill, no shadow). */
+    .logo-wall--cards {
+        gap: 16px;
+    }
+
+    .logo-wall__cell {
+        display: flex;
+        flex: 1;
+        align-items: center;
+        justify-content: center;
+        aspect-ratio: 3 / 2;
+        padding: 16px;
+        border: 1.5px solid transparent;
+        transition: border-color .2s ease;
+    }
+
+    .logo-wall--cards .logo-wall__cell {
+        border-color: var(--color-white);
+        background-color: var(--color-white);
+    }
+
+    .logo-wall--lines > li {
+        margin: 0 -1px -1px 0;
+    }
+
+    .logo-wall--lines .logo-wall__cell {
+        border-width: 1px;
+        border-color: var(--color-line);
+    }
+
+    .logo-wall__cell img {
+        width: auto;
+        max-width: 80%;
+        height: calc(var(--logo-h) * .75);
+        object-fit: contain;
+        transition: filter .2s ease;
+    }
+
+    /* Without a card, white logo backgrounds (JPG) melt into the ground */
+    .logo-wall--lines img {
+        mix-blend-mode: multiply;
+    }
+
+    .logo-wall--mono img {
+        filter: grayscale(1);
+    }
+
+    .logo-wall__cell--link:hover,
+    .logo-wall__cell--link:focus-visible {
+        position: relative;
+        z-index: 1;
+        border-color: var(--color-ink);
+    }
+
+    .logo-wall__cell--link:hover img,
+    .logo-wall__cell--link:focus-visible img {
+        filter: none;
+    }
+
+    @media (width >= 37.5625rem) {
+        .logo-wall__cell img {
+            height: var(--logo-h);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .logo-wall__cell,
+        .logo-wall__cell img {
+            transition: none;
+        }
+    }
 }
 
 /* Typography: one utility per CD v1.1 style (chapter 04).

@@ -1,0 +1,109 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  cf2e8778-c0c2-4684-9c23-180eed7712e4:
+    cardThumbAlignment: end
+    cardView:
+      - 'layoutElement:fd646131-0879-46f1-b55a-f560f208a83e'
+      - 'layoutElement:5455f94f-5d11-430f-8ee5-05dfebcd1702'
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 394137d7-b17b-4bf5-9bc2-62dcc5d06808 # Plain Text
+            handle: subtitle
+            instructions: null
+            label: Label
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: fd646131-0879-46f1-b55a-f560f208a83e
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 394137d7-b17b-4bf5-9bc2-62dcc5d06808 # Plain Text
+            handle: heading
+            instructions: 'Optional. *Wörter in Sternchen* erscheinen in Petrol.'
+            label: Überschrift
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 5455f94f-5d11-430f-8ee5-05dfebcd1702
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 983f3c7c-a082-4298-bd61-06d175c7cba8 # Text
+            handle: text
+            instructions: 'Optional. Steht rechts neben der Überschrift.'
+            label: Intro
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: c545d1af-9f9a-40ad-a1f5-a3ec0438f7b0
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 74a1313c-8b5c-4e2b-b5ba-069c4394e0fb # Logos
+            handle: null
+            instructions: null
+            label: null
+            required: true
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 50b2da4f-fca2-4147-8596-1b0a39b5eef1
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 39ff3615-d3c5-4638-b630-8c1650efdf43 # Originalfarben anzeigen
+            handle: null
+            instructions: null
+            label: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 8867c01e-6b66-4bf3-bee3-535102035005
+            userCondition: null
+            warning: null
+            width: 100
+        name: Inhalt
+        uid: 469b45a8-ba0e-4a9c-8384-881df912d38f
+        userCondition: null
+    thumbFieldKey: null
+handle: logoWall
+hasTitleField: false
+icon: grid
+name: Logowand
+showSlugField: false
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

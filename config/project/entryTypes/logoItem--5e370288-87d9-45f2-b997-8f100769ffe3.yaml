@@ -1,0 +1,76 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  f735fa76-891a-40d9-9917-f10f4899b23f:
+    cardThumbAlignment: end
+    cardView:
+      - 'layoutElement:e0711002-320b-4485-867e-adbd205297a8'
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 08a64353-a710-40de-8755-95927e9ef499 # Logo
+            handle: null
+            instructions: null
+            label: null
+            required: true
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 5c25fb72-33c2-48fa-8b78-adbb5dd5a6de
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 394137d7-b17b-4bf5-9bc2-62dcc5d06808 # Plain Text
+            handle: logoName
+            instructions: 'Name des Unternehmens. Wird als Alternativtext und für Screenreader als Linktext verwendet.'
+            label: Name
+            required: true
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 9281560f-a487-46ed-b430-e7c50868d920
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 8045be83-d2a7-411a-915a-7c183ccb601d # Externer Link
+            handle: logoUrl
+            instructions: 'Optional. Website des Unternehmens, öffnet in einem neuen Tab.'
+            label: URL
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: e0711002-320b-4485-867e-adbd205297a8
+            userCondition: null
+            warning: null
+            width: 100
+        name: Inhalt
+        uid: dfb6bf29-8e35-4e05-be79-6d933042ef6b
+        userCondition: null
+    thumbFieldKey: 'layoutElement:5c25fb72-33c2-48fa-8b78-adbb5dd5a6de'
+handle: logoItem
+hasTitleField: false
+icon: image
+name: Logo
+showSlugField: false
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: '{logoName}'
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'
