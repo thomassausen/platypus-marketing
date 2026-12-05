@@ -1,13 +1,14 @@
 {# =========================================================================
    Footer
-   Global "next step" CTA (petrol), data source strip, navy footer with
+   Global "next step" CTA (petrol), navy footer with
    logo + claim, contact, pages, social, newsletter, partner logos and
    legal line. Partner logos: one row from tablet (optional label left,
    logos spread over the rest), label on top and 2 x 2 tiles on mobile;
    tiles in a light tint (logoTile), logos multiplied onto it so white JPG
    backgrounds disappear; linked if "Externer Link" is set. Logos without
    a valid asset are skipped, the row is left out when none remain.
-   Data: footer single, mainNavigation structure.
+   Data: footer single, mainNavigation structure. The data source strip
+   (fields sourcesLabel, sources) is no longer shown; the fields stay.
    Set `hideNextStep = true` in a page template to omit the CTA.
    ========================================================================= #}
 
@@ -20,7 +21,6 @@
     { name: 'facebook', label: 'Facebook', link: footer.socialFacebook ?? null },
     { name: 'twitter', label: 'X (Twitter)', link: footer.socialTwitter ?? null },
 ]|filter(social => social.link and social.link.url) -%}
-{%- set sources = (footer.sources ?? [])|filter(row => row.text ?? false) -%}
 {%- set ctaButton = footer.ctaButton ?? null -%}
 {%- set newsletterAction = footer.newsletterAction ?? null -%}
 {%- set footerLogos = (footer ? footer.footerLogos.with(['logo']).all() : [])|filter(item => item.logo|length) -%}
@@ -67,22 +67,6 @@
                         } only -%}
                     {%- endif %}
                 </div>
-            </div>
-        </section>
-    {%- endif %}
-
-    {# Data sources #}
-    {%- if sources|length %}
-        <section aria-label="Datenbasis" class="border-y border-line bg-white">
-            <div class="container-wrap flex flex-wrap items-center justify-between gap-x-10 gap-y-4 py-7">
-                {%- if footer.sourcesLabel %}
-                    <p class="text-label-s text-ink-muted">{{ footer.sourcesLabel }}</p>
-                {%- endif %}
-                <ul class="flex flex-wrap items-center gap-x-11 gap-y-3 text-lead text-ink-muted">
-                    {%- for source in sources %}
-                        <li>{{ source.text }}</li>
-                    {%- endfor %}
-                </ul>
             </div>
         </section>
     {%- endif %}
