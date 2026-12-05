@@ -1,0 +1,19 @@
+{# =========================================================================
+   Intro hero text
+   Text and buttons of the intro hero, either in its right column or below
+   the stage (see introHero).
+   Props: text, buttons
+   ========================================================================= #}
+
+{%- if text %}
+    <div class="prose-plain">{{ text }}</div>
+{%- endif %}
+{%- if buttons|length %}
+    <div class="flex flex-wrap gap-3">
+        {%- include '_partials/redesign/buttons' with {
+            buttons: buttons,
+            primary: 'navy',
+            secondary: 'white',
+        } only -%}
+    </div>
+{%- endif %}

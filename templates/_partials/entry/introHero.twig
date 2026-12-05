@@ -1,10 +1,14 @@
 {# =========================================================================
    Intro hero
-   Typo-Dekor on the stage: serif statement (line breaks kept) with the
-   lead as Inter Light subline; text and buttons in a narrow column on the
-   right.
+   Serif statement (line breaks kept) with the lead below. With a process
+   steps block on the same page, the right column shows the simplified
+   process map (_components/hero/processMap) and text plus buttons move
+   below the stage, flush with its text edge. Without one, text and
+   buttons stay in a narrow column on the right.
    Fields: subtitle, heading, lead, text, buttons
    ========================================================================= #}
+
+{%- set process = entry.owner ? craft.entries().owner(entry.owner).type('processSteps').one() : null -%}
 
 {%- embed '_components/hero' with {
     variant: 'intro',
@@ -13,22 +17,27 @@
     subline: entry.lead,
     text: entry.text,
     buttons: entry.buttons.all(),
+    process: process,
 } only -%}
     {%- block aside %}
-        {%- if text or buttons|length %}
+        {%- if process %}
+            <div class="flex min-w-[min(280px,100%)] flex-[0_1_400px] self-center">
+                {%- include '_components/hero/processMap' with {
+                    steps: process.steps ?? [],
+                    heading: process.heading,
+                } only -%}
+            </div>
+        {%- elseif text or buttons|length %}
             <div class="flex min-w-[min(260px,100%)] flex-[0_1_360px] flex-col gap-4">
-                {%- if text %}
-                    <div class="prose-plain">{{ text }}</div>
-                {%- endif %}
-                {%- if buttons|length %}
-                    <div class="flex flex-wrap gap-3">
-                        {%- include '_partials/redesign/buttons' with {
-                            buttons: buttons,
-                            primary: 'navy',
-                            secondary: 'white',
-                        } only -%}
-                    </div>
-                {%- endif %}
+                {%- include '_components/hero/introText' with { text: text, buttons: buttons } only -%}
+            </div>
+        {%- endif %}
+    {%- endblock %}
+
+    {%- block after %}
+        {%- if process and (text or buttons|length) %}
+            <div class="mt-8 flex max-w-[728px] flex-col gap-4 px-6 max-[22.5rem]:px-4 phablet:px-12">
+                {%- include '_components/hero/introText' with { text: text, buttons: buttons } only -%}
             </div>
         {%- endif %}
     {%- endblock %}

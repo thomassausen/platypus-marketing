@@ -1,0 +1,91 @@
+{# =========================================================================
+   Process map
+   Simplified CD process map (CD v1.1, infographics): stations on one line,
+   one shape per station type, the line in petrol steps per phase. Gold
+   marks the decision station only.
+
+   From 720px: inline SVG (role="img", titled) with labels alternating
+   above and below the line; the ordered list stays for screen readers.
+   Below 720px: the same list as a vertical line with the same shapes.
+
+   Props: steps (rows with a title), heading (SVG title), utilities.
+   Station types follow the position of the step (see types/phases below);
+   a station without a type falls back to the circle.
+   ========================================================================= #}
+
+{%- set steps = (steps ?? [])|filter(step => step.title ?? false) -%}
+
+{#- Shape per position: circle = kick-off, square = client input,
+    hexagon = analysis, diamond (gold) = decision, document = report.
+    The double ring (workshop) is supported but has no station yet. #}
+{%- set types = ['start', 'input', 'analysis', 'decision', 'report'] -%}
+{#- Phase per position: 1 = getting to know (petrol), 2 = analysis
+    (petrol deep), 3 = decision and handover (petrol ink) #}
+{%- set phases = [1, 1, 2, 3, 3] -%}
+{%- set phaseColors = { 1: 'petrol', 2: 'petrol-deep', 3: 'petrol-ink' } -%}
+{%- set strokes = { petrol: 'stroke-petrol', 'petrol-deep': 'stroke-petrol-deep', 'petrol-ink': 'stroke-petrol-ink' } -%}
+{%- set fills = { petrol: 'bg-petrol', 'petrol-deep': 'bg-petrol-deep', 'petrol-ink': 'bg-petrol-ink' } -%}
+
+{#- Shape markup around (0,0), about 36px wide #}
+{%- set shapes = {
+    start: '<circle r="16"/>',
+    input: '<rect x="-15" y="-15" width="30" height="30"/>',
+    analysis: '<polygon points="0,-18 15.6,-9 15.6,9 0,18 -15.6,9 -15.6,-9"/>',
+    decision: '<polygon points="0,-20 20,0 0,20 -20,0"/>',
+    workshop: '<circle r="17"/><circle r="10"/>',
+    report: '<path d="M-13-17h17l9 9v25h-26z M4-17v9h9"/>',
+} -%}
+
+{%- set count = steps|length -%}
+
+{%- if count %}
+    {%- set id = 'process-map-' ~ random() -%}
+    <div class="{{ ['w-full', utilities ?? null]|filter|join(' ') }}">
+        {#- Line graphic, from 720px #}
+        {%- set width = 400 -%}
+        {%- set step = width / count -%}
+        <svg viewBox="0 0 {{ width }} 280" class="block h-auto w-full max-w-[440px] overflow-visible max-[45rem]:hidden" role="img" aria-labelledby="{{ id }}">
+            <title id="{{ id }}">{{ heading ?? '' }}</title>
+            {#- Phase bands: each phase runs from half a step before its first
+                station to half a step after its last one #}
+            {%- for phase in phaseColors|keys %}
+                {%- set indexes = [] -%}
+                {%- for index in 0..(count - 1) %}{% if (phases[index] ?? 3) == phase %}{% set indexes = indexes|merge([index]) %}{% endif %}{% endfor -%}
+                {%- if indexes|length %}
+                    <line x1="{{ indexes|first * step }}" x2="{{ (indexes|last + 1) * step }}" y1="140" y2="140" stroke-width="4" class="{{ strokes[phaseColors[phase]] }}"/>
+                {%- endif %}
+            {%- endfor %}
+            {%- for item in steps %}
+                {%- set type = types[loop.index0] ?? 'start' -%}
+                {%- set x = (loop.index0 + 0.5) * step -%}
+                {%- set above = loop.index0 is even -%}
+                <g transform="translate({{ x }} 140)" stroke-width="2" class="stroke-ink {{ type == 'decision' ? 'fill-gold' : 'fill-white' }}">{{ shapes[type]|raw }}</g>
+                {#- Labels: up to two lines, alternating above / below #}
+                {%- set words = item.title|split(' ') -%}
+                {%- set lines = words|length > 1 and item.title|length > 18 ? [words|slice(0, (words|length / 2)|round(0, 'ceil'))|join(' '), words|slice((words|length / 2)|round(0, 'ceil'))|join(' ')] : [item.title] -%}
+                <text x="{{ x }}" text-anchor="middle" class="fill-ink text-[14px] leading-none">
+                    {%- for line in lines %}
+                        {%- set y = above ? 100 - (lines|length - loop.index) * 18 : 190 + loop.index0 * 18 -%}
+                        <tspan x="{{ x }}" y="{{ y }}">{{ line }}</tspan>
+                    {%- endfor %}
+                </text>
+                <text x="{{ x }}" y="{{ above ? 100 - lines|length * 18 - 4 : 190 + lines|length * 18 + 8 }}" text-anchor="middle" class="fill-ink-muted text-[12px] font-bold tracking-[.12em]">{{ '%02d'|format(loop.index) }}</text>
+            {%- endfor %}
+        </svg>
+
+        {#- Station list: visible below 720px, for screen readers above #}
+        <ol class="sr-only flex-col max-[45rem]:not-sr-only max-[45rem]:flex">
+            {%- for item in steps %}
+                {%- set type = types[loop.index0] ?? 'start' -%}
+                {%- set color = phaseColors[phases[loop.index0] ?? 3] -%}
+                <li class="relative flex min-h-14 items-center gap-4">
+                    <span class="absolute left-[16px] w-1 {{ fills[color] }} {{ loop.first ? 'top-1/2' : 'top-0' }} {{ loop.last ? 'bottom-1/2' : 'bottom-0' }}" aria-hidden="true"></span>
+                    <svg viewBox="-22 -22 44 44" width="36" height="36" class="relative flex-none" aria-hidden="true" focusable="false">
+                        <g stroke-width="2" class="stroke-ink {{ type == 'decision' ? 'fill-gold' : 'fill-white' }}">{{ shapes[type]|raw }}</g>
+                    </svg>
+                    <span><span class="text-label-s text-ink-muted">{{ '%02d'|format(loop.index) }}</span> {{ item.title }}</span>
+                </li>
+            {%- endfor %}
+        </ol>
+    </div>
+{%- endif %}
