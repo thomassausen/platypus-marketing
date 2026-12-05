@@ -11,6 +11,14 @@
     "file": "assets/newsreader-vietnamese-opsz-normal-BjhtXyW2.woff2",
     "src": "node_modules/@fontsource-variable/newsreader/files/newsreader-vietnamese-opsz-normal.woff2"
   },
+  "node_modules/@fontsource/inter/files/inter-cyrillic-300-italic.woff": {
+    "file": "assets/inter-cyrillic-300-italic-DXAlEVuE.woff",
+    "src": "node_modules/@fontsource/inter/files/inter-cyrillic-300-italic.woff"
+  },
+  "node_modules/@fontsource/inter/files/inter-cyrillic-300-italic.woff2": {
+    "file": "assets/inter-cyrillic-300-italic-CEPNqMWc.woff2",
+    "src": "node_modules/@fontsource/inter/files/inter-cyrillic-300-italic.woff2"
+  },
   "node_modules/@fontsource/inter/files/inter-cyrillic-300-normal.woff": {
     "file": "assets/inter-cyrillic-300-normal-LR1W_oT8.woff",
     "src": "node_modules/@fontsource/inter/files/inter-cyrillic-300-normal.woff"
@@ -18,6 +26,14 @@
   "node_modules/@fontsource/inter/files/inter-cyrillic-300-normal.woff2": {
     "file": "assets/inter-cyrillic-300-normal-BnqRxXuy.woff2",
     "src": "node_modules/@fontsource/inter/files/inter-cyrillic-300-normal.woff2"
+  },
+  "node_modules/@fontsource/inter/files/inter-cyrillic-400-italic.woff": {
+    "file": "assets/inter-cyrillic-400-italic-DsJ3McxZ.woff",
+    "src": "node_modules/@fontsource/inter/files/inter-cyrillic-400-italic.woff"
+  },
+  "node_modules/@fontsource/inter/files/inter-cyrillic-400-italic.woff2": {
+    "file": "assets/inter-cyrillic-400-italic-CIUtULAL.woff2",
+    "src": "node_modules/@fontsource/inter/files/inter-cyrillic-400-italic.woff2"
   },
   "node_modules/@fontsource/inter/files/inter-cyrillic-400-normal.woff": {
     "file": "assets/inter-cyrillic-400-normal-HOLc17fK.woff",
@@ -35,6 +51,14 @@
     "file": "assets/inter-cyrillic-700-normal-CjBOestx.woff2",
     "src": "node_modules/@fontsource/inter/files/inter-cyrillic-700-normal.woff2"
   },
+  "node_modules/@fontsource/inter/files/inter-cyrillic-ext-300-italic.woff": {
+    "file": "assets/inter-cyrillic-ext-300-italic-CRYX7psx.woff",
+    "src": "node_modules/@fontsource/inter/files/inter-cyrillic-ext-300-italic.woff"
+  },
+  "node_modules/@fontsource/inter/files/inter-cyrillic-ext-300-italic.woff2": {
+    "file": "assets/inter-cyrillic-ext-300-italic-BPUL5LE-.woff2",
+    "src": "node_modules/@fontsource/inter/files/inter-cyrillic-ext-300-italic.woff2"
+  },
   "node_modules/@fontsource/inter/files/inter-cyrillic-ext-300-normal.woff": {
     "file": "assets/inter-cyrillic-ext-300-normal-RId2JxDB.woff",
     "src": "node_modules/@fontsource/inter/files/inter-cyrillic-ext-300-normal.woff"
@@ -42,6 +66,14 @@
   "node_modules/@fontsource/inter/files/inter-cyrillic-ext-300-normal.woff2": {
     "file": "assets/inter-cyrillic-ext-300-normal-CgCALhwJ.woff2",
     "src": "node_modules/@fontsource/inter/files/inter-cyrillic-ext-300-normal.woff2"
+  },
+  "node_modules/@fontsource/inter/files/inter-cyrillic-ext-400-italic.woff": {
+    "file": "assets/inter-cyrillic-ext-400-italic-xTUDxVF8.woff",
+    "src": "node_modules/@fontsource/inter/files/inter-cyrillic-ext-400-italic.woff"
+  },
+  "node_modules/@fontsource/inter/files/inter-cyrillic-ext-400-italic.woff2": {
+    "file": "assets/inter-cyrillic-ext-400-italic-CsfrDhJx.woff2",
+    "src": "node_modules/@fontsource/inter/files/inter-cyrillic-ext-400-italic.woff2"
   },
   "node_modules/@fontsource/inter/files/inter-cyrillic-ext-400-normal.woff": {
     "file": "assets/inter-cyrillic-ext-400-normal-DQukG94-.woff",
@@ -59,6 +91,14 @@
     "file": "assets/inter-cyrillic-ext-700-normal-BjwYoWNd.woff2",
     "src": "node_modules/@fontsource/inter/files/inter-cyrillic-ext-700-normal.woff2"
   },
+  "node_modules/@fontsource/inter/files/inter-greek-300-italic.woff": {
+    "file": "assets/inter-greek-300-italic-B-wuQWit.woff",
+    "src": "node_modules/@fontsource/inter/files/inter-greek-300-italic.woff"
+  },
+  "node_modules/@fontsource/inter/files/inter-greek-300-italic.woff2": {
+    "file": "assets/inter-greek-300-italic-BFKfNJ2Y.woff2",
+    "src": "node_modules/@fontsource/inter/files/inter-greek-300-italic.woff2"
+  },
   "node_modules/@fontsource/inter/files/inter-greek-300-normal.woff": {
     "file": "assets/inter-greek-300-normal-BrhSP0vQ.woff",
     "src": "node_modules/@fontsource/inter/files/inter-greek-300-normal.woff"
@@ -66,6 +106,14 @@
   "node_modules/@fontsource/inter/files/inter-greek-300-normal.woff2": {
     "file": "assets/inter-greek-300-normal-DmGD3g_f.woff2",
     "src": "node_modules/@fontsource/inter/files/inter-greek-300-normal.woff2"
+  },
+  "node_modules/@fontsource/inter/files/inter-greek-400-italic.woff": {
+    "file": "assets/inter-greek-400-italic-C1OpWafJ.woff",
+    "src": "node_modules/@fontsource/inter/files/inter-greek-400-italic.woff"
+  },
+  "node_modules/@fontsource/inter/files/inter-greek-400-italic.woff2": {
+    "file": "assets/inter-greek-400-italic-SVIaMW7s.woff2",
+    "src": "node_modules/@fontsource/inter/files/inter-greek-400-italic.woff2"
   },
   "node_modules/@fontsource/inter/files/inter-greek-400-normal.woff": {
     "file": "assets/inter-greek-400-normal-q2sYcFCs.woff",
@@ -83,6 +131,14 @@
     "file": "assets/inter-greek-700-normal-C3JjAnD8.woff2",
     "src": "node_modules/@fontsource/inter/files/inter-greek-700-normal.woff2"
   },
+  "node_modules/@fontsource/inter/files/inter-greek-ext-300-italic.woff": {
+    "file": "assets/inter-greek-ext-300-italic-CAP--eLX.woff",
+    "src": "node_modules/@fontsource/inter/files/inter-greek-ext-300-italic.woff"
+  },
+  "node_modules/@fontsource/inter/files/inter-greek-ext-300-italic.woff2": {
+    "file": "assets/inter-greek-ext-300-italic-ClVX6tXA.woff2",
+    "src": "node_modules/@fontsource/inter/files/inter-greek-ext-300-italic.woff2"
+  },
   "node_modules/@fontsource/inter/files/inter-greek-ext-300-normal.woff": {
     "file": "assets/inter-greek-ext-300-normal-DLbbeei1.woff",
     "src": "node_modules/@fontsource/inter/files/inter-greek-ext-300-normal.woff"
@@ -90,6 +146,14 @@
   "node_modules/@fontsource/inter/files/inter-greek-ext-300-normal.woff2": {
     "file": "assets/inter-greek-ext-300-normal-l2DDyC6M.woff2",
     "src": "node_modules/@fontsource/inter/files/inter-greek-ext-300-normal.woff2"
+  },
+  "node_modules/@fontsource/inter/files/inter-greek-ext-400-italic.woff": {
+    "file": "assets/inter-greek-ext-400-italic-ByZcx49q.woff",
+    "src": "node_modules/@fontsource/inter/files/inter-greek-ext-400-italic.woff"
+  },
+  "node_modules/@fontsource/inter/files/inter-greek-ext-400-italic.woff2": {
+    "file": "assets/inter-greek-ext-400-italic-DgljI1UR.woff2",
+    "src": "node_modules/@fontsource/inter/files/inter-greek-ext-400-italic.woff2"
   },
   "node_modules/@fontsource/inter/files/inter-greek-ext-400-normal.woff": {
     "file": "assets/inter-greek-ext-400-normal-KugGGMne.woff",
@@ -107,6 +171,14 @@
     "file": "assets/inter-greek-ext-700-normal-qfdV9bQt.woff2",
     "src": "node_modules/@fontsource/inter/files/inter-greek-ext-700-normal.woff2"
   },
+  "node_modules/@fontsource/inter/files/inter-latin-300-italic.woff": {
+    "file": "assets/inter-latin-300-italic-TAV9b-l0.woff",
+    "src": "node_modules/@fontsource/inter/files/inter-latin-300-italic.woff"
+  },
+  "node_modules/@fontsource/inter/files/inter-latin-300-italic.woff2": {
+    "file": "assets/inter-latin-300-italic-Ca92ctlJ.woff2",
+    "src": "node_modules/@fontsource/inter/files/inter-latin-300-italic.woff2"
+  },
   "node_modules/@fontsource/inter/files/inter-latin-300-normal.woff": {
     "file": "assets/inter-latin-300-normal-i8F0SvXL.woff",
     "src": "node_modules/@fontsource/inter/files/inter-latin-300-normal.woff"
@@ -114,6 +186,14 @@
   "node_modules/@fontsource/inter/files/inter-latin-300-normal.woff2": {
     "file": "assets/inter-latin-300-normal-BVlfKGgI.woff2",
     "src": "node_modules/@fontsource/inter/files/inter-latin-300-normal.woff2"
+  },
+  "node_modules/@fontsource/inter/files/inter-latin-400-italic.woff": {
+    "file": "assets/inter-latin-400-italic-BmFrN47l.woff",
+    "src": "node_modules/@fontsource/inter/files/inter-latin-400-italic.woff"
+  },
+  "node_modules/@fontsource/inter/files/inter-latin-400-italic.woff2": {
+    "file": "assets/inter-latin-400-italic-D1l0FflY.woff2",
+    "src": "node_modules/@fontsource/inter/files/inter-latin-400-italic.woff2"
   },
   "node_modules/@fontsource/inter/files/inter-latin-400-normal.woff": {
     "file": "assets/inter-latin-400-normal-CyCys3Eg.woff",
@@ -131,6 +211,14 @@
     "file": "assets/inter-latin-700-normal-Yt3aPRUw.woff2",
     "src": "node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2"
   },
+  "node_modules/@fontsource/inter/files/inter-latin-ext-300-italic.woff": {
+    "file": "assets/inter-latin-ext-300-italic-CER62qqb.woff",
+    "src": "node_modules/@fontsource/inter/files/inter-latin-ext-300-italic.woff"
+  },
+  "node_modules/@fontsource/inter/files/inter-latin-ext-300-italic.woff2": {
+    "file": "assets/inter-latin-ext-300-italic-Bxsl5YCL.woff2",
+    "src": "node_modules/@fontsource/inter/files/inter-latin-ext-300-italic.woff2"
+  },
   "node_modules/@fontsource/inter/files/inter-latin-ext-300-normal.woff": {
     "file": "assets/inter-latin-ext-300-normal-Dp1L8vcn.woff",
     "src": "node_modules/@fontsource/inter/files/inter-latin-ext-300-normal.woff"
@@ -138,6 +226,14 @@
   "node_modules/@fontsource/inter/files/inter-latin-ext-300-normal.woff2": {
     "file": "assets/inter-latin-ext-300-normal-CPgO9Ksf.woff2",
     "src": "node_modules/@fontsource/inter/files/inter-latin-ext-300-normal.woff2"
+  },
+  "node_modules/@fontsource/inter/files/inter-latin-ext-400-italic.woff": {
+    "file": "assets/inter-latin-ext-400-italic-DpQ6ZOoA.woff",
+    "src": "node_modules/@fontsource/inter/files/inter-latin-ext-400-italic.woff"
+  },
+  "node_modules/@fontsource/inter/files/inter-latin-ext-400-italic.woff2": {
+    "file": "assets/inter-latin-ext-400-italic-CGFCRmTM.woff2",
+    "src": "node_modules/@fontsource/inter/files/inter-latin-ext-400-italic.woff2"
   },
   "node_modules/@fontsource/inter/files/inter-latin-ext-400-normal.woff": {
     "file": "assets/inter-latin-ext-400-normal-77YHD8bZ.woff",
@@ -155,6 +251,14 @@
     "file": "assets/inter-latin-ext-700-normal-Ca8adRJv.woff2",
     "src": "node_modules/@fontsource/inter/files/inter-latin-ext-700-normal.woff2"
   },
+  "node_modules/@fontsource/inter/files/inter-vietnamese-300-italic.woff": {
+    "file": "assets/inter-vietnamese-300-italic-D1oEJtAX.woff",
+    "src": "node_modules/@fontsource/inter/files/inter-vietnamese-300-italic.woff"
+  },
+  "node_modules/@fontsource/inter/files/inter-vietnamese-300-italic.woff2": {
+    "file": "assets/inter-vietnamese-300-italic-DEpvK2te.woff2",
+    "src": "node_modules/@fontsource/inter/files/inter-vietnamese-300-italic.woff2"
+  },
   "node_modules/@fontsource/inter/files/inter-vietnamese-300-normal.woff": {
     "file": "assets/inter-vietnamese-300-normal-DDGmYYdT.woff",
     "src": "node_modules/@fontsource/inter/files/inter-vietnamese-300-normal.woff"
@@ -162,6 +266,14 @@
   "node_modules/@fontsource/inter/files/inter-vietnamese-300-normal.woff2": {
     "file": "assets/inter-vietnamese-300-normal-Bdr24Bqb.woff2",
     "src": "node_modules/@fontsource/inter/files/inter-vietnamese-300-normal.woff2"
+  },
+  "node_modules/@fontsource/inter/files/inter-vietnamese-400-italic.woff": {
+    "file": "assets/inter-vietnamese-400-italic-E-DnQMHp.woff",
+    "src": "node_modules/@fontsource/inter/files/inter-vietnamese-400-italic.woff"
+  },
+  "node_modules/@fontsource/inter/files/inter-vietnamese-400-italic.woff2": {
+    "file": "assets/inter-vietnamese-400-italic-Ceaj4WUo.woff2",
+    "src": "node_modules/@fontsource/inter/files/inter-vietnamese-400-italic.woff2"
   },
   "node_modules/@fontsource/inter/files/inter-vietnamese-400-normal.woff": {
     "file": "assets/inter-vietnamese-400-normal-Bbgyi5SW.woff",
@@ -212,12 +324,12 @@
     "src": "src/fonts/open-sans-v44-latin-regular.woff2"
   },
   "src/js/app.js": {
-    "file": "assets/app-BZEBxq_d.js",
+    "file": "assets/app-D_WO1h9B.js",
     "name": "app",
     "src": "src/js/app.js",
     "isEntry": true,
     "css": [
-      "assets/app-BUKzSEim.css"
+      "assets/app-Cc1bkTmC.css"
     ],
     "assets": [
       "assets/inter-cyrillic-ext-300-normal-CgCALhwJ.woff2",
@@ -262,6 +374,34 @@
       "assets/inter-latin-ext-700-normal-TidjK2hL.woff",
       "assets/inter-latin-700-normal-Yt3aPRUw.woff2",
       "assets/inter-latin-700-normal-BLAVimhd.woff",
+      "assets/inter-cyrillic-ext-300-italic-BPUL5LE-.woff2",
+      "assets/inter-cyrillic-ext-300-italic-CRYX7psx.woff",
+      "assets/inter-cyrillic-300-italic-CEPNqMWc.woff2",
+      "assets/inter-cyrillic-300-italic-DXAlEVuE.woff",
+      "assets/inter-greek-ext-300-italic-ClVX6tXA.woff2",
+      "assets/inter-greek-ext-300-italic-CAP--eLX.woff",
+      "assets/inter-greek-300-italic-BFKfNJ2Y.woff2",
+      "assets/inter-greek-300-italic-B-wuQWit.woff",
+      "assets/inter-vietnamese-300-italic-DEpvK2te.woff2",
+      "assets/inter-vietnamese-300-italic-D1oEJtAX.woff",
+      "assets/inter-latin-ext-300-italic-Bxsl5YCL.woff2",
+      "assets/inter-latin-ext-300-italic-CER62qqb.woff",
+      "assets/inter-latin-300-italic-Ca92ctlJ.woff2",
+      "assets/inter-latin-300-italic-TAV9b-l0.woff",
+      "assets/inter-cyrillic-ext-400-italic-CsfrDhJx.woff2",
+      "assets/inter-cyrillic-ext-400-italic-xTUDxVF8.woff",
+      "assets/inter-cyrillic-400-italic-CIUtULAL.woff2",
+      "assets/inter-cyrillic-400-italic-DsJ3McxZ.woff",
+      "assets/inter-greek-ext-400-italic-DgljI1UR.woff2",
+      "assets/inter-greek-ext-400-italic-ByZcx49q.woff",
+      "assets/inter-greek-400-italic-SVIaMW7s.woff2",
+      "assets/inter-greek-400-italic-C1OpWafJ.woff",
+      "assets/inter-vietnamese-400-italic-Ceaj4WUo.woff2",
+      "assets/inter-vietnamese-400-italic-E-DnQMHp.woff",
+      "assets/inter-latin-ext-400-italic-CGFCRmTM.woff2",
+      "assets/inter-latin-ext-400-italic-DpQ6ZOoA.woff",
+      "assets/inter-latin-400-italic-D1l0FflY.woff2",
+      "assets/inter-latin-400-italic-BmFrN47l.woff",
       "assets/newsreader-vietnamese-opsz-normal-BjhtXyW2.woff2",
       "assets/newsreader-latin-ext-opsz-normal-BQn1nviT.woff2",
       "assets/newsreader-latin-opsz-normal-s-izfB6B.woff2",

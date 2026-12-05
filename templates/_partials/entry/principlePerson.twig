@@ -23,7 +23,7 @@
             </div>
             <p class="text-statement hyphens-auto">{{ entry.heading }}</p>
             {%- if entry.text %}
-                <div class="prose-plain [&_p]:m-0">{{ entry.text }}</div>
+                <div class="prose-plain">{{ entry.text }}</div>
             {%- endif %}
         </div>
 
@@ -50,7 +50,7 @@
                     </div>
                 </div>
                 {%- if entry.personText %}
-                    <div class="prose-plain flex flex-col gap-6 [&_p]:m-0">{{ entry.personText }}</div>
+                    <div class="prose-plain [--prose-gap:24px]">{{ entry.personText }}</div>
                 {%- endif %}
                 {%- if link and link.url %}
                     {%- include '_partials/redesign/text-link' with { link: link, utilities: 'mt-auto self-start' } only -%}

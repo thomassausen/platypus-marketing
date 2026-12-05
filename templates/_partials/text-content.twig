@@ -11,10 +11,10 @@
     <h2 class="text-h2 {{ vars.titleColorClass }}">{{ title }}</h2>
 {%- endif %}
 {%- if description ?? false %}
-    <div class="prose-plain content-styles mt-5 text-lead {{ vars.textColorClass }}">{{ description }}</div>
+    <div class="prose-plain mt-5 text-lead {{ vars.textColorClass }}">{{ description }}</div>
 {%- endif %}
 {%- if text ?? false %}
-    <div class="prose-plain content-styles mt-5 {{ vars.textColorClass }}">{{ text }}</div>
+    <div class="prose-plain mt-5 {{ vars.textColorClass }}">{{ text }}</div>
 {%- endif %}
 {%- if (button ?? null) and button.url %}
     <div class="mt-10">{{ ui.buttonPrimary(button, vars.buttonPrimary) }}</div>

@@ -161,7 +161,7 @@
                             <h2 class="text-h2">{{ section.heading }}</h2>
                         </div>
                         {%- if paragraphs %}
-                            <div class="prose-plain max-w-[420px] [&_p]:m-0">{{ section.text }}</div>
+                            <div class="prose-plain max-w-[420px]">{{ section.text }}</div>
                         {%- endif %}
                     </div>
                     {%- if items|length %}
@@ -188,7 +188,7 @@
                             <h2 class="text-zitat">{{ section.heading }}</h2>
                         </div>
                         {%- if paragraphs %}
-                            <div class="prose-plain flex min-w-0 flex-[1_1_420px] flex-col gap-3 [&_p]:m-0">{{ section.text }}</div>
+                            <div class="prose-plain min-w-0 flex-[1_1_420px] [--prose-gap:12px]">{{ section.text }}</div>
                         {%- endif %}
                     </div>
                     {%- if items|length %}
@@ -215,7 +215,7 @@
                     </div>
                     <div class="flex min-w-0 flex-[2_1_560px] flex-col gap-4 tablet:pt-3">
                         {%- if paragraphs %}
-                            <div class="prose-plain flex flex-col gap-4 text-body [&_p]:m-0">{{ section.text }}</div>
+                            <div class="prose-plain text-body">{{ section.text }}</div>
                         {%- endif %}
                         {%- if items|length %}
                             <ul class="mt-2 grid grid-cols-[repeat(auto-fit,minmax(min(240px,100%),1fr))] gap-3">

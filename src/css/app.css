@@ -2,6 +2,8 @@
 @import "@fontsource/inter/300.css";
 @import "@fontsource/inter/400.css";
 @import "@fontsource/inter/700.css";
+@import "@fontsource/inter/300-italic.css";
+@import "@fontsource/inter/400-italic.css";
 @import "@fontsource-variable/newsreader/opsz.css";
 
 /* =========================================================================
@@ -293,9 +295,75 @@
         --hero-accent: currentcolor;
     }
 
-    /* Rich text inside the new blocks: paragraphs spaced like the design (p + p: 16px) */
-    .prose-plain p + p {
-        margin-top: 16px;
+    /* Rich text (CKEditor fields text and blogContent outside the article).
+       The block spacing lives here: containers set --prose-gap instead of
+       flex gaps or margin resets. Preflight resets headings and lists, so
+       they are styled again here. */
+    .prose-plain {
+        --prose-gap: 16px;
+    }
+
+    .prose-plain > * {
+        margin-block: 0;
+    }
+
+    .prose-plain > * + * {
+        margin-top: var(--prose-gap);
+    }
+
+    /* H2 = CD h3 (28px Light), H3 = CD h3 mobile (22/30 Light); headings
+       get more space above than paragraphs. H4 (existing content) like H3. */
+    .prose-plain h2 {
+        font-size: var(--type-h3);
+        font-weight: 300;
+        line-height: var(--type-h3-line-height);
+        letter-spacing: var(--type-h3-tracking);
+    }
+
+    .prose-plain :is(h3, h4) {
+        font-size: 22px;
+        font-weight: 300;
+        line-height: 30px;
+    }
+
+    /* Mobile: H2 shrinks to 22/30 with the CD scale, so H3 steps down to
+       the lead size to stay distinguishable */
+    @media (width <= 45rem) {
+        .prose-plain :is(h3, h4) {
+            font-size: var(--type-lead);
+            line-height: var(--type-lead-line-height);
+        }
+    }
+
+    .prose-plain > * + h2 {
+        margin-top: 40px;
+    }
+
+    .prose-plain > * + :is(h3, h4) {
+        margin-top: 32px;
+    }
+
+    .prose-plain > :is(h2, h3, h4) + * {
+        margin-top: 12px;
+    }
+
+    .prose-plain :is(ul, ol) {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        padding-left: 22px;
+    }
+
+    .prose-plain ul {
+        list-style: disc;
+    }
+
+    .prose-plain ol {
+        list-style: decimal;
+    }
+
+    .prose-plain li::marker {
+        color: var(--color-petrol-ink);
     }
 
     .prose-plain a {
@@ -303,8 +371,63 @@
         text-underline-offset: 3px;
     }
 
-    .prose-plain strong {
+    .prose-plain :is(strong, b) {
         font-weight: 700;
+    }
+
+    .prose-plain :is(em, i) {
+        font-style: italic;
+    }
+
+    /* Style "Zitat" (blockquote button): CD zitat style, serif */
+    .prose-plain blockquote,
+    .article-text blockquote {
+        font-family: var(--font-display);
+        font-size: var(--type-zitat);
+        font-weight: 400;
+        line-height: var(--type-zitat-line-height);
+    }
+
+    .prose-plain > * + blockquote,
+    .prose-plain > blockquote + * {
+        margin-top: 32px;
+    }
+
+    .prose-plain blockquote > * + * {
+        margin-top: 12px;
+    }
+
+    /* Styles "Betonung Petrol / Koralle" (span, 2-6 words): the colours of
+       the sentence accent in headings. --accent-* is set per surface:
+       on surfaces where the colour stays under 4.5 : 1 it becomes
+       currentcolor, so the word keeps the text colour. */
+    .text-accent-petrol {
+        color: var(--accent-petrol, var(--color-petrol-ink));
+    }
+
+    .text-accent-coral {
+        color: var(--accent-coral, var(--color-coral-deep));
+    }
+
+    /* Accent colours per surface; the nearest surface wins by inheritance.
+       Light surfaces where both colours reach 4.5 : 1 (lowest: stone light
+       4.63) switch them on, every other surface switches them off. */
+    :where(.bg-white, .bg-ground, .bg-mist, .bg-sand, .bg-beige, .bg-stone-light,
+    .bg-stein-spur, .bg-petrol-trace, .bg-coral-trace, .bg-plum-trace,
+    .bg-gold-spur, .bg-ink-soft) {
+        --accent-petrol: var(--color-petrol-ink);
+        --accent-coral: var(--color-coral-deep);
+    }
+
+    :where(.bg-petrol-light, .bg-plum-mist, .bg-gold-light, .bg-stone, .bg-petrol,
+    .bg-coral-light, .bg-plum-light, .bg-navy, .bg-navy-deep, .bg-navy-field,
+    .bg-ink, .bg-slate, .bg-petrol-deep, .bg-petrol-ink, .bg-petrol-dark,
+    .bg-plum, .bg-plum-deep, .bg-coral, .bg-coral-deep, .bg-gold, .bg-gold-deep,
+    .bg-stein-tief, .bg-koralle-tief, .step-1, .step-2, .step-3,
+    .hero--section-profile, .hero--package-step1, .hero--package-step2,
+    .hero--package-step3) {
+        --accent-petrol: currentcolor;
+        --accent-coral: currentcolor;
     }
 
     /* Blog article body (CKEditor markup between the embedded elements) */
@@ -596,178 +719,4 @@
     --color-background-light: #fff;
     --shadow-soft: none;
     --shadow-elevated: none;
-}
-
-/* =========================================================================
-   Rich text (CKEditor) in content builder blocks
-   Headings follow the 2026 type scale: light weights, no bold.
-   ========================================================================= */
-
-.content-styles p {
-    margin-bottom: 1rem !important;
-}
-
-.content-styles p:last-child {
-    margin-bottom: 0 !important;
-}
-
-.content-styles span[style*="font-size"] {
-    line-height: 1.5 !important;
-}
-
-.content-styles .text-tiny {
-    font-size: var(--type-caption) !important;
-}
-
-.content-styles .text-small {
-    font-size: var(--type-small) !important;
-}
-
-.content-styles .text-big {
-    font-size: var(--type-lead) !important;
-}
-
-.content-styles .text-huge {
-    font-size: var(--type-h3) !important;
-}
-
-.content-styles h1,
-.content-styles h2 {
-    font-weight: 300 !important;
-    font-size: var(--type-h2) !important;
-    line-height: var(--type-h2-line-height) !important;
-    letter-spacing: var(--type-h2-tracking) !important;
-    color: inherit !important;
-    margin-top: 2.5rem !important;
-    margin-bottom: 1.25rem !important;
-}
-
-.content-styles h3 {
-    font-weight: 300 !important;
-    font-size: var(--type-h3) !important;
-    line-height: var(--type-h3-line-height) !important;
-    letter-spacing: var(--type-h3-tracking);
-    color: inherit !important;
-    margin-top: 2rem !important;
-    margin-bottom: 1rem !important;
-}
-
-.content-styles h4 {
-    font-weight: 400 !important;
-    font-size: var(--type-body) !important;
-    line-height: var(--type-body-line-height) !important;
-    color: inherit !important;
-    margin-top: 1.5rem !important;
-    margin-bottom: .75rem !important;
-}
-
-.content-styles h5,
-.content-styles h6 {
-    font-weight: 700 !important;
-    font-size: var(--type-label) !important;
-    line-height: var(--type-label-line-height) !important;
-    text-transform: uppercase;
-    letter-spacing: var(--type-label-tracking);
-    color: inherit !important;
-    margin-top: 1.5rem !important;
-    margin-bottom: .75rem !important;
-}
-
-.content-styles > :first-child {
-    margin-top: 0 !important;
-}
-
-.content-styles ul {
-    list-style-type: disc !important;
-    list-style-position: outside !important;
-    margin-left: 1.25rem !important;
-    margin-bottom: 1rem !important;
-}
-
-.content-styles ol {
-    list-style-type: decimal !important;
-    list-style-position: outside !important;
-    margin-left: 1.25rem !important;
-    margin-bottom: 1rem !important;
-}
-
-.content-styles li {
-    margin-bottom: .5rem !important;
-    display: list-item !important;
-}
-
-.content-styles li::marker {
-    color: var(--color-gold-deep);
-}
-
-.content-styles strong {
-    font-weight: 700;
-}
-
-.content-styles a {
-    color: inherit;
-    text-decoration: underline;
-    text-decoration-color: var(--color-gold);
-    text-decoration-thickness: 2px;
-    text-underline-offset: 3px;
-    transition: text-decoration-color .15s;
-}
-
-.content-styles a:hover {
-    text-decoration-color: currentcolor;
-}
-
-/* Blog Content - Kleinere Abstände für Sections und Blöcke */
-.blog-content section {
-    padding-top: 2rem !important;
-    padding-bottom: 2rem !important;
-}
-
-@media (width >= 1024px) {
-    .blog-content section {
-        padding-top: 3rem !important;
-        padding-bottom: 3rem !important;
-    }
-}
-
-.blog-content.content-styles h1 {
-    margin-top: 2.5rem !important;
-    margin-bottom: 1.5rem !important;
-}
-
-.blog-content.content-styles h2 {
-    margin-top: 2rem !important;
-    margin-bottom: 1.25rem !important;
-}
-
-.blog-content.content-styles h3 {
-    margin-top: 1.75rem !important;
-    margin-bottom: 1rem !important;
-}
-
-.blog-content.content-styles h4 {
-    margin-top: 1.25rem !important;
-    margin-bottom: 0.75rem !important;
-}
-
-.blog-content.content-styles h5,
-.blog-content.content-styles h6 {
-    margin-top: 1rem !important;
-    margin-bottom: 0.5rem !important;
-}
-
-.blog-content.content-styles p {
-    margin-bottom: 1rem !important;
-}
-
-.blog-content.content-styles ul,
-.blog-content.content-styles ol {
-    margin-bottom: 1rem !important;
-}
-
-.blog-content.content-styles hr {
-    border: 0 !important;
-    height: 3px !important;
-    background-color: var(--color-stone) !important;
-    margin: 2rem 0 !important;
 }

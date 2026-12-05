@@ -39,17 +39,17 @@
     {%- if (split ?? 'even') == 'wide' %}
         <div class="flex flex-wrap items-start gap-12 {{ utilities ?? '' }}">
             <div class="min-w-0 flex-[1_1_520px]">{{ title }}</div>
-            <div class="prose-plain flex min-w-0 flex-[1_1_420px] flex-col gap-4 tablet:pt-10 [&_p]:m-0">{{ text }}</div>
+            <div class="prose-plain min-w-0 flex-[1_1_420px] tablet:pt-10">{{ text }}</div>
         </div>
     {%- elseif (split ?? 'even') == 'narrow' %}
         <div class="flex flex-wrap gap-x-12 gap-y-6 {{ utilities ?? '' }}">
             <div class="min-w-0 flex-[1_1_480px]">{{ title }}</div>
-            <div class="prose-plain flex min-w-0 flex-[1_1_420px] flex-col gap-4 tablet:pt-8 [&_p]:m-0">{{ text }}</div>
+            <div class="prose-plain min-w-0 flex-[1_1_420px] tablet:pt-8">{{ text }}</div>
         </div>
     {%- else %}
         <div class="flex flex-wrap gap-x-16 gap-y-6 {{ utilities ?? '' }}">
             <div class="min-w-0 flex-[1_1_440px]">{{ title }}</div>
-            <div class="prose-plain flex min-w-0 flex-[1_1_440px] flex-col gap-4 tablet:pt-8 [&_p]:m-0">{{ text }}</div>
+            <div class="prose-plain min-w-0 flex-[1_1_440px] tablet:pt-8">{{ text }}</div>
         </div>
     {%- endif %}
 {%- else %}
