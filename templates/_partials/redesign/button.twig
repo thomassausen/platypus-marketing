@@ -1,13 +1,15 @@
 {# =========================================================================
    Button
    Link button of the 2026 design.
-   Props: text, url, variant (navy|white|outline-navy|gold|outline|outline-light),
+   Props: text, url, variant (navy|inverse|white|outline-navy|gold|outline|
+          outline-light; inverse = white with navy text for navy surfaces),
           size (default|small), arrow (bool), icon (icon name for the arrow,
           default 'arrow'), target, utilities (extra classes)
    ========================================================================= #}
 
 {%- set variants = {
     navy: 'border-transparent bg-navy text-white hover:bg-navy-deep hover:text-white',
+    inverse: 'border-white bg-white text-navy hover:border-ink-soft hover:bg-ink-soft hover:text-navy',
     white: 'border-ink-muted bg-white text-ink hover:border-ink hover:bg-ink hover:text-white',
     'outline-navy': 'border-navy text-navy hover:bg-navy hover:text-white',
     gold: 'border-transparent bg-gold text-ink hover:bg-gold-hover',
