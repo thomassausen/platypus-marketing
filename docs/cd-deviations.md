@@ -203,3 +203,33 @@ Die Heros laufen über die gemeinsame Komponente `templates/_components/hero.twi
 | Pflaume #8B667C | 4,14 : 1 | 4,57 : 1 | 4,90 : 1 |
 
 Der Akzent steht nur in h1 und h2, also in großer Schrift. Dort verlangt WCAG AA 3 : 1. Petrol, Koralle und Pflaume erfüllen das überall. Gold wäre als Akzent nur auf Weiß über 3 : 1 gekommen (2,68 auf der Bühne) und ist als Akzent entfallen.
+
+
+## Bereichsanker (Teil 3): Bereich = Farbe
+
+Jeder Bereich hat im ersten Bildschirm einen eigenen visuellen Anker. Die Farben folgen den CD-Bedeutungsfarben (Kap. 03): Petrol = gemessen, Pflaume = bewertet. Alle Flächen kommen über `--hero-surface` aus den `@theme`-Tokens (Entscheidung 05.12.2026).
+
+| Bereich | Anker | Umsetzung |
+|---|---|---|
+| Start | Graue Bühne, Navy-Karte | unverändert |
+| Angebot | Prozesslandkarte rechts im Hero | `_components/hero/processMap.twig`: Kreis = Auftakt, Quadrat = Input der Kundin, Sechseck = Analyse, Raute in Gold = Entscheidung, Dokument = Report (Doppelring = Workshop vorhanden, ohne Station). Linie je Phase in petrol, petrol-deep, petrol-ink. Gold nur an der Entscheidung. Stationen aus dem Block „Projektablauf“ derselben Seite, Form nach Position. Text und „Zu den Paketen“ stehen unter der Bühne, bündig zur Textkante. |
+| Pakete | Paketfläche in der Hell-Stufe, große Ziffer | aus Teil 2 |
+| Cases | Bühne in Petrol-Hell #D6E5E8 | `hero--section-cases` |
+| Case-Detail | Case-Farbe (`heroColor`) | unverändert |
+| News | Offener Kopf ohne Bühne, neuester Beitrag als Aufmacher | Aufmacher nur auf Seite 1 und pro Filter; die Liste lässt ihn aus, die Zählung läuft ab „Beitrag 2“ weiter; eine leere Liste entfällt. SVG-Grafiken stehen vollständig auf der Themenfläche, Fotos füllen das Feld. |
+| Warum Platypus | Bühne in Pflaume-Spur #EAE3E7 (`plum-mist`) | `hero--section-profile` |
+
+**Kopplung an den Blocktyp:** Die Flächenfarbe hängt am Hero-Block, nicht an der Seite: `statHero` setzt immer Petrol, `profileHero` immer Pflaume. Wird einer dieser Blöcke später auf einer anderen Seite eingesetzt, bekommt er dort dieselbe Fläche (abgestimmt 05.12.2026).
+
+**Kontraste:** Auf beiden Flächen bestehen alle Texte ohne Ausnahme.
+
+| Fläche | ink | ink-muted (Eyebrow, Rolle) | Akzent |
+|---|---|---|---|
+| Petrol-Hell #D6E5E8 | 12,36 : 1 | 4,74 : 1 | petrol-ink 4,32 : 1 (nur h1, große Schrift, Ziel 3 : 1) |
+| Pflaume-Spur #EAE3E7 | 12,67 : 1 | 4,86 : 1 | Pflaume 3,88 : 1 (nur h1, große Schrift, Ziel 3 : 1) |
+
+**Abgrenzung:** Petrol-Hell hebt sich mit 1,21 : 1 vom Seitengrund ab. Die Petrol-Spur #EEF5F6 wäre mit 1,03 : 1 praktisch unsichtbar und wurde deshalb nicht genommen. Cases und Origo teilen sich damit dieselbe Flächenfarbe. Die Petrol-Kachel der Cases grenzt sich auf Petrol-Hell mit 1,42 : 1 ab.
+
+**Prozesslandkarte, Barrierefreiheit:** Ab 720 px ist das SVG `role="img"` mit der Überschrift des Projektablaufs als Titel; die Stationen stehen zusätzlich als `<ol>` für Screenreader. Unter 720 px ist dieselbe Liste sichtbar, mit denselben Formen an einer senkrechten Linie. Die Phasenfarben der Linie tragen keine Information, die nicht auch im Text steht. Für sie gilt deshalb kein Mindestkontrast (petrol auf der Bühne 1,56 : 1).
+
+**Doppelung auf der Angebotsseite:** Die fünf Schritte stehen im Hero als Linie mit Formen und weiter unten im Block „Projektablauf“ als nummerierte Textkacheln mit Beschreibung. Die Darstellungen unterscheiden sich bereits, ein Umbau des Blocks ist nicht nötig.
