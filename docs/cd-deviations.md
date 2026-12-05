@@ -171,5 +171,35 @@ Die Schriftgrößen folgen seit `feature/typography-hero-variants` den Tokens au
 
 **Widerspruch:** Das Beispiel im CD setzt `statement-xl` (80 px) über eine Subline von 28 px, also 2,86 : 1. Für 1,85 : 1 bräuchte es 80 zu 43 px oder 52 zu 28 px.
 
-**Umsetzung (Entscheidung 04.12.2026):** wie im CD-Beispiel, `statement-xl` über einer Subline von 28 px Inter Light mit 64 px Abstand (Hero-Varianten Startseite und Angebot). Das Verhältnis 1,85 : 1 ist mit der Kundin zu klären.
+**Umsetzung:** Am 04.12.2026 zunächst wie im CD-Beispiel umgesetzt (Subline 28 px, 64 px Abstand). **Seit 05.12.2026 kein Typo-Dekor mehr in den Heros:** Der Text unter dem Statement auf Startseite und Angebot ist ein mehrzeiliger Lead, keine Subline. Er steht im Token `lead` (20/30 Light) mit 40 px Abstand. Das Typo-Dekor bleibt für echte Kapitelöffner und Formate mit kurzer Subline, das Verhältnis 1,85 : 1 dafür weiter mit der Kundin zu klären.
 
+
+## Heros (Teil 2): bewusste Abweichungen und offene Punkte
+
+Die Heros laufen über die gemeinsame Komponente `templates/_components/hero.twig`. Bühne, Paket-Kapitelfläche und Satz-Akzent folgen dem CD; Startseite und Angebot setzen Statement und Lead (siehe „Typo-Dekor“). Bestehende Radien, Kacheln und Serif-Elemente sind geblieben.
+
+| Stelle | CD-Regel | Umsetzung | Status |
+|---|---|---|---|
+| Paket-Hero: große Ziffer | höchstens ein Serif-Element pro Ansicht | Ziffer in Inter Light im Stil von `kennzahl` (96 px, mobil 64 px), `aria-hidden`. Serif bleibt nur der Claim. | gelöst (Entscheidung 05.12.2026) |
+| `packageAccent` | Bedeutungsfarben Petrol, Stein, Pflaume, Koralle | Nur Petrol, Stein und Koralle wählbar. Pflaume entfällt, weil Text und Navy-Button darauf nicht lesbar wären (Button ca. 2,1 : 1). | bewusst (Entscheidung 05.12.2026) |
+| Satz-Akzent in Petrol und Koralle | Petrol ab 40 px in #5F9AA4, Koralle ab 32 px in #D48873 | Akzent-Textfarben über `--hero-accent`: Petrol → `petrol-ink` #37707A, Koralle → `coral-deep` #9C5240. Beide erreichen auf allen hellen Gründen über 4,5 : 1, deshalb ohne Mindestgröße. Flächenfarben bleiben unverändert. | bewusste Abweichung für Barrierefreiheit (Entscheidung 05.12.2026) |
+| Satz-Akzent in Pflaume und Stein | Pflaume ab 24 px, Stein nur auf Navy | Pflaume nach CD (h1 ist auch mobil 36 px). Stein fällt im Hero immer auf die Satzfarbe zurück. | nach CD |
+| Satz-Akzent in Gold | Gold als Akzentfarbe ab 40 px in #B48A3C | Gold ist als Satz-Akzent nicht vorgesehen. Gold bleibt den Ergebnis-Elementen vorbehalten (CD: „Gold markiert ausschließlich das Ergebnis“). Die Hero-Akzentlogik kennt kein Gold. Hinweis: Die `*…*`-Hervorhebung in Inhaltsblöcken außerhalb der Heros (`_partials/redesign/highlight.twig`) nutzt als Standard weiterhin Gold. Im aktuellen Inhalt kommt das nicht vor. | bewusst (Entscheidung 05.12.2026) |
+| Reflow unter 360 px (WCAG 1.4.10) | – | Unter 360 px Silbentrennung und Umbruch langer Wörter im ganzen Text, 16 statt 24 px seitlicher Seitenrand, 16 px seitlicher Innenabstand der Hero-Bühne, kleine Buttons dürfen umbrechen. Schriftgrößen bleiben bei den Tokens. Kein Überlauf auf allen 14 Seiten bei 320 px. | umgesetzt (05.12.2026) |
+| Paketflächen (Origo, Compass, Nexus) | Kapitelfläche in der Bedeutungsfarbe | Alle drei in der Hell-Stufe: petrol-hell #D6E5E8, stein-hell #EFE9E0, koralle-hell #ECC9C0; die Chips „Mit Platypus“ in der Basis-Stufe. Stein-Hell hebt sich mit 1,13 : 1 vom Seitengrund etwas stärker ab als die graue Bühne (1,10 : 1). | umgesetzt (Entscheidung 05.12.2026) |
+| Kapitel-Ring im Paket-Hero | Kapitel-Ring oben rechts an Kapitelstarts | Entfällt. Die Paketnummer steht bereits groß als Ziffer und im Kicker („Paket 2“). | bewusst weggelassen (Entscheidung 05.12.2026) |
+| Start-Hero, erster Bildschirm | Bühne 48 px | Statement mit Lead (`lead`, 40 px Abstand) statt Typo-Dekor-Subline, Navy-Karte 360 statt 380 px mit Listentext `small`, Abstand Header → Bühne 32 statt 48 px (alle Heros). Bühnenhöhe 646 px ab 1200 px Breite; Buttons nebeneinander, Unterkante bei 782 px (1440×800 und 1728×837 im ersten Bildschirm). | umgesetzt (Entscheidung 05.12.2026) |
+| Satz-Akzent allgemein | Akzent über `*…*` in der Überschrift | In keiner Hero-Überschrift ist bisher ein Akzent markiert. Auf Startseite und Angebot (Serif-Statement) werden `*` ohne Farbe entfernt. | redaktionell |
+| Kennzahl-Kacheln Cases-Übersicht | Kennzahl 56 px | Werte über 5 Zeichen („0 → 350“) stehen in h2-Größe (40 px), damit sie in der Viertel-Spalte einzeilig bleiben. Bei 375 px bricht „0 → 350“ weiterhin um, wie vorher. | bewusst |
+| Porträt Warum Platypus | Bilder rechtwinklig, 4:5 | 4:5, 440 px statt 380 px, Radius 48 px bleibt (Prototyp-Element). | bewusst (Entscheidung 04.12.2026) |
+| Bühnen-Innenabstand | 48 px, Mobile 32 px | Alle Heros einheitlich 48 px, mobil 32 px oben/unten und 24 px seitlich. Vorher 40–64 px je Hero. | nach CD |
+
+**Kontrast der Akzent-Textfarben** (WCAG, gemessen 05.12.2026):
+
+| Akzent | auf Bühne #ECECEC | auf Grund #F7F7F7 | auf Weiß |
+|---|---|---|---|
+| Petrol → `petrol-ink` #37707A | 4,73 : 1 | 5,21 : 1 | 5,58 : 1 |
+| Koralle → `coral-deep` #9C5240 | 4,81 : 1 | 5,31 : 1 | 5,68 : 1 |
+| Pflaume #8B667C | 4,14 : 1 | 4,57 : 1 | 4,90 : 1 |
+
+Der Akzent steht nur in h1 und h2, also in großer Schrift. Dort verlangt WCAG AA 3 : 1. Petrol, Koralle und Pflaume erfüllen das überall. Gold wäre als Akzent nur auf Weiß über 3 : 1 gekommen (2,68 auf der Bühne) und ist als Akzent entfallen.
