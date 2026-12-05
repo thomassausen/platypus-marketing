@@ -6,7 +6,8 @@
    ========================================================================= #}
 
 {%- set packages = craft.entries.section('packages').all() -%}
-{%- set edges = ['border-petrol-light', 'border-petrol', 'border-petrol-deep'] -%}
+{#- Top edge in the petrol step of the package (step tokens, app.css) #}
+{%- set edges = ['border-step-1', 'border-step-2', 'border-step-3'] -%}
 
 <section class="container-wrap pt-16 tablet:pt-24">
     {%- include '_partials/redesign/section-head' with {

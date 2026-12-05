@@ -57,6 +57,16 @@
     --color-gold-spur: #F8F2E7;
     --color-gold-hell: #EDDCBE;
 
+    /* Package building blocks (CD v1.1 "Unterscheiden über Abstufung"):
+       categories of one meaning are told apart by the steps of one colour.
+       Result n of the method = petrol step n; a package takes the step of
+       its newest building block (Origo 1, Compass 2, Nexus 3). Every
+       package graphic reads these tokens (bg-step-n, border-step-n). */
+    --color-step-1: var(--color-petrol-light);
+    --color-step-2: var(--color-petrol);
+    --color-step-3: var(--color-petrol-deep);
+    --color-step-edge: var(--color-petrol-deep);
+
     /* Type scale of CD v1.1, chapter 04 (desktop values; ≤ 720 px see below).
        Consumed by the text-* utilities in the "Typography" section. */
     --type-statement-xl: 5rem;
@@ -193,41 +203,35 @@
     }
 
     /* Hero stage surface: grey stage by default; a site section can claim
-       its CD meaning colour (Cases = petrol, measured; Warum Platypus =
-       plum, judged). The modifier is set by the hero block type:
+       its CD colour (Cases = stone light, petrol is reserved for the
+       offer; Warum Platypus = plum, judged). The modifier is set by the hero block type:
        statHero = cases, profileHero = profile. */
     .hero {
         --hero-surface: var(--color-mist);
+        --hero-accent: currentcolor;
     }
 
     .hero--section-cases {
-        --hero-surface: var(--color-petrol-light);
+        --hero-surface: var(--color-stone-light);
     }
 
     .hero--section-profile {
         --hero-surface: var(--color-plum-mist);
     }
 
-    /* Hero package surfaces (CD v1.1, ch. 03): chapter surface in the
-       meaning colour with ink text, chips on the white card in the same
-       colour. Set by packageAccent, empty = position. Surfaces use the
-       light step (-hell), the chips on the white card the base step. */
-    .hero--package-petrol {
-        --hero-surface: var(--color-petrol-light);
-        --hero-chip: var(--color-petrol);
-        --hero-chip-edge: var(--color-petrol-deep);
+    /* Hero package surfaces: the petrol step of the package (packageAccent
+       light|base|deep, empty = position). Text stays ink; ink-muted fails
+       on the base and deep steps (3.33 and 1.94 : 1). */
+    .hero--package-light {
+        --hero-surface: var(--color-step-1);
     }
 
-    .hero--package-stein {
-        --hero-surface: var(--color-stone-light);
-        --hero-chip: var(--color-stone);
-        --hero-chip-edge: var(--color-stein-tief);
+    .hero--package-base {
+        --hero-surface: var(--color-step-2);
     }
 
-    .hero--package-koralle {
-        --hero-surface: var(--color-coral-light);
-        --hero-chip: var(--color-coral-light);
-        --hero-chip-edge: var(--color-koralle-tief);
+    .hero--package-deep {
+        --hero-surface: var(--color-step-3);
     }
 
     /* Sentence accent (CD v1.1, ch. 04): text colour of *…* in an Inter

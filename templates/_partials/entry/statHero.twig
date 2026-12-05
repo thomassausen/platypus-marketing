@@ -1,7 +1,9 @@
 {# =========================================================================
    Stat hero
-   Stage in petrol light (hero--section-cases: Cases = measured results).
-   Stage with label, Inter h1 (*…* = petrol sentence accent) and lead; the
+   Stage in stone light (hero--section-cases; petrol is reserved for the
+   offer). No sentence accent: stone is an accent on navy only, so *…*
+   markers are dropped.
+   Stage with label, Inter h1 and lead; the
    key figure tiles (navy, petrol, coral light, white, each with one
    rounded corner) run full width below the heading: 2 × 2 up to tablet,
    one row of four above. Values longer than 5 characters ("0 → 350") use
@@ -14,7 +16,6 @@
 {%- embed '_components/hero' with {
     variant: 'cases',
     section: 'cases',
-    accent: 'petrol',
     highlight: true,
     kicker: entry.subtitle,
     heading: entry.heading,

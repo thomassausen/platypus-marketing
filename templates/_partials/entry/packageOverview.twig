@@ -1,7 +1,13 @@
 {# =========================================================================
    Package overview
-   Section head, comparison graphic (result columns + one bar per package;
-   clicking a package highlights its row and card) and package cards.
+   Section head, comparison graphic and package cards. Building block n
+   (result n) is petrol step n (bg-step-n, see app.css), so the colour runs
+   down each column: filled column head, lightly tinted list, then the
+   package bars as segments in the same steps, their gaps under the column
+   gaps (subgrid). From desktop: grid with one bar row per package
+   (clicking a package highlights its row and card). Below: columns as
+   stacked cards, then per package a bar of four slots (three steps plus
+   the dashed "Danach").
    Data comes from the "packages" structure; the last column ("Danach")
    from the block fields.
    Fields: anchor, subtitle, heading (*…* = petrol), lead, graphicTitle,
@@ -10,7 +16,7 @@
 
 {%- set packages = craft.entries.section('packages').limit(3).all() -%}
 {%- set count = packages|length -%}
-{%- set edges = ['border-petrol-light', 'border-petrol', 'border-petrol-deep'] -%}
+{%- set steps = ['bg-step-1', 'bg-step-2', 'bg-step-3'] -%}
 
 <section{{ attr({ id: entry.anchor ?: false }) }} class="container-wrap scroll-mt-40 pt-16 tablet:pt-24" data-package-overview>
     <div class="mb-10 flex max-w-[760px] flex-col gap-4">
@@ -32,33 +38,49 @@
                     <span class="max-w-[620px] text-h3">{{ entry.graphicTitle }}</span>
                 {%- endif %}
                 <span class="flex flex-wrap gap-x-6 gap-y-2 text-label-s">
-                    <span class="inline-flex items-center gap-2"><span class="h-[14px] w-7 rounded-[2px] border-[1.5px] border-petrol-deep bg-petrol"></span>Erarbeiten wir mit Ihnen</span>
+                    <span class="inline-flex items-center gap-2"><span class="inline-flex gap-[2px]">{% for step in steps %}<span class="h-[14px] w-[14px] rounded-[2px] border-[1.5px] border-step-edge {{ step }}"></span>{% endfor %}</span>Erarbeiten wir mit Ihnen</span>
                     <span class="inline-flex items-center gap-2"><span class="h-[14px] w-7 rounded-[2px] border-[1.5px] border-dashed border-steel"></span>Übernimmt Ihr Team</span>
                     <span class="inline-flex items-center gap-2"><span class="size-[14px] rounded-full border-[1.5px] border-ink bg-gold"></span>Übergabe</span>
                 </span>
             </figcaption>
 
-            <div class="overflow-x-auto">
+            {#- Column content, shared by both layouts #}
+            {%- set columns = [] -%}
+            {%- for package in packages %}
+                {%- set columns = columns|merge([{
+                    number: loop.index,
+                    step: steps[min(loop.index, 3) - 1],
+                    name: package.stageName ?: package.title,
+                    summary: package.stageSummary,
+                    highlights: (package.stageHighlights ?? [])|filter(row => row.text ?? false),
+                }]) -%}
+            {%- endfor %}
+
+            {#- Desktop: columns and package bars on one grid #}
+            <div class="hidden overflow-x-auto desktop:block">
                 <div class="grid min-w-[940px] grid-cols-[140px_repeat(4,minmax(0,1fr))] gap-x-[10px] gap-y-3">
-                    {# Result columns #}
-                    {%- for package in packages %}
-                        {%- set highlights = (package.stageHighlights ?? [])|filter(row => row.text ?? false) -%}
-                        <div class="flex flex-col gap-[10px] border-t-[3px] bg-ground px-4 py-[18px] {{ edges[loop.index0] }}" style="grid-column: {{ loop.index + 1 }}; grid-row: 1">
-                            <span class="text-label-s text-ink-muted">Ergebnis {{ loop.index }}</span>
-                            <span class="text-lead">{{ package.stageName ?: package.title }}</span>
-                            {%- if package.stageSummary %}
-                                <span class="text-small text-ink-muted">{{ package.stageSummary }}</span>
-                            {%- endif %}
-                            {%- if highlights|length %}
-                                <ul class="flex flex-col gap-[6px]">
-                                    {%- for row in highlights %}
-                                        <li class="relative pl-4 text-small before:absolute before:top-[7px] before:left-0 before:size-[6px] before:rounded-full before:bg-petrol-deep before:content-['']">{{ row.text }}</li>
-                                    {%- endfor %}
-                                </ul>
-                            {%- endif %}
+                    {# Result columns: filled head in the step, tinted list #}
+                    {%- for column in columns %}
+                        <div class="row-span-2 grid grid-rows-subgrid gap-y-0" style="grid-column: {{ column.number + 1 }}; grid-row: 1 / span 2">
+                            <div class="flex flex-col gap-[6px] px-4 pt-[18px] pb-4 text-ink {{ column.step }}">
+                                <span class="text-label-s">Ergebnis {{ column.number }}</span>
+                                <span class="text-lead">{{ column.name }}</span>
+                                {%- if column.summary %}
+                                    <span class="text-small">{{ column.summary }}</span>
+                                {%- endif %}
+                            </div>
+                            <div class="bg-petrol-trace px-4 pt-4 pb-[18px]">
+                                {%- if column.highlights|length %}
+                                    <ul class="flex flex-col gap-[6px]">
+                                        {%- for row in column.highlights %}
+                                            <li class="relative pl-4 text-small before:absolute before:top-[7px] before:left-0 before:size-[6px] before:rounded-full before:bg-petrol-deep before:content-['']">{{ row.text }}</li>
+                                        {%- endfor %}
+                                    </ul>
+                                {%- endif %}
+                            </div>
                         </div>
                     {%- endfor %}
-                    <div class="flex flex-col gap-[10px] border-[1.5px] border-dashed border-steel px-4 py-[18px]" style="grid-column: {{ count + 2 }}; grid-row: 1">
+                    <div class="flex flex-col gap-[10px] border-[1.5px] border-dashed border-steel px-4 py-[18px]" style="grid-column: {{ count + 2 }}; grid-row: 1 / span 2">
                         <span class="text-label-s text-ink-muted">Danach</span>
                         {%- if entry.teamTitle %}
                             <span class="text-lead">{{ entry.teamTitle }}</span>
@@ -71,15 +93,18 @@
                         {%- endif %}
                     </div>
 
-                    {# One row per package #}
+                    {# One row per package: one segment per building block #}
                     {%- for package in packages %}
-                        {%- set row = loop.index + 1 -%}
+                        {%- set row = loop.index + 2 -%}
                         <button type="button" class="flex min-h-16 cursor-pointer flex-col justify-center gap-[2px] pr-3 text-left text-ink transition-opacity" style="grid-column: 1; grid-row: {{ row }}" aria-pressed="false" data-package-pick="{{ loop.index }}" data-package-row="{{ loop.index }}">
                             <span class="text-label-s text-ink-muted">Paket {{ loop.index }}</span>
                             <span class="text-lead tracking-[.04em]">{{ package.title }}</span>
                         </button>
-                        <div class="relative flex min-h-16 items-center rounded-[4px] border-[1.5px] border-petrol-deep bg-petrol pr-[30px] pl-4 text-small transition-opacity" style="grid-column: 2 / span {{ loop.index }}; grid-row: {{ row }}" data-package-row="{{ loop.index }}">
-                            {{ package.reach ?: package.stageName }}
+                        <div class="relative grid grid-cols-subgrid transition-opacity" style="grid-column: 2 / span {{ loop.index }}; grid-row: {{ row }}" data-package-row="{{ loop.index }}">
+                            {%- for column in columns|slice(0, loop.index) %}
+                                <span class="min-h-16 rounded-[4px] border-[1.5px] border-step-edge {{ column.step }}" aria-hidden="true"></span>
+                            {%- endfor %}
+                            <span class="absolute inset-y-0 left-0 flex items-center pr-[30px] pl-4 text-small text-ink">{{ package.reach ?: package.stageName }}</span>
                             <span class="absolute top-1/2 -right-[11px] -mt-[11px] size-[22px] rounded-full border-[1.5px] border-ink bg-white transition-colors" data-package-dot="{{ loop.index }}"></span>
                         </div>
                         {%- if package.teamPart %}
@@ -87,6 +112,61 @@
                         {%- endif %}
                     {%- endfor %}
                 </div>
+            </div>
+
+            {#- Below desktop: stacked columns, then one four-slot bar per package #}
+            <div class="flex flex-col gap-8 desktop:hidden">
+                <div class="grid grid-cols-[repeat(auto-fit,minmax(min(240px,100%),1fr))] gap-3">
+                    {%- for column in columns %}
+                        <div class="flex flex-col">
+                            <div class="flex flex-col gap-[6px] px-4 pt-[18px] pb-4 text-ink {{ column.step }}">
+                                <span class="text-label-s">Ergebnis {{ column.number }}</span>
+                                <span class="text-lead">{{ column.name }}</span>
+                                {%- if column.summary %}
+                                    <span class="text-small">{{ column.summary }}</span>
+                                {%- endif %}
+                            </div>
+                            {%- if column.highlights|length %}
+                                <ul class="flex flex-1 flex-col gap-[6px] bg-petrol-trace px-4 pt-4 pb-[18px]">
+                                    {%- for row in column.highlights %}
+                                        <li class="relative pl-4 text-small before:absolute before:top-[7px] before:left-0 before:size-[6px] before:rounded-full before:bg-petrol-deep before:content-['']">{{ row.text }}</li>
+                                    {%- endfor %}
+                                </ul>
+                            {%- endif %}
+                        </div>
+                    {%- endfor %}
+                    <div class="flex flex-col gap-[10px] border-[1.5px] border-dashed border-steel px-4 py-[18px]">
+                        <span class="text-label-s text-ink-muted">Danach</span>
+                        {%- if entry.teamTitle %}
+                            <span class="text-lead">{{ entry.teamTitle }}</span>
+                        {%- endif %}
+                        {%- if entry.teamSummary %}
+                            <span class="text-small text-ink-muted">{{ entry.teamSummary }}</span>
+                        {%- endif %}
+                        {%- if entry.teamText %}
+                            <p class="text-small">{{ entry.teamText }}</p>
+                        {%- endif %}
+                    </div>
+                </div>
+
+                <ul class="flex flex-col gap-5">
+                    {%- for package in packages %}
+                        {%- set number = loop.index -%}
+                        <li class="flex flex-col gap-2">
+                            <span class="flex flex-wrap items-baseline gap-x-3">
+                                <span class="text-label-s text-ink-muted">Paket {{ number }}</span>
+                                <span class="text-lead tracking-[.04em]">{{ package.title }}</span>
+                            </span>
+                            <span class="grid grid-cols-4 gap-[6px]" aria-hidden="true">
+                                {%- for column in columns %}
+                                    <span class="h-7 rounded-[4px] border-[1.5px] {{ column.number <= number ? 'border-step-edge ' ~ column.step : 'border-dashed border-steel' }}"></span>
+                                {%- endfor %}
+                                <span class="h-7 rounded-[4px] border-[1.5px] border-dashed border-steel"></span>
+                            </span>
+                            <span class="text-small">{{ package.reach ?: package.stageName }}{% if package.teamPart %} <span class="text-ink-muted">· {{ package.teamPart }}</span>{% endif %}</span>
+                        </li>
+                    {%- endfor %}
+                </ul>
             </div>
 
             {%- if entry.footnote %}
@@ -103,7 +183,7 @@
                         <span class="text-label-s">Paket {{ number }}{% if package.reach %} · {{ package.reach }}{% endif %}</span>
                         <span class="inline-flex gap-1" aria-hidden="true">
                             {%- for bar in 1..3 %}
-                                <span class="h-[6px] w-[14px] rounded-[1px] border border-petrol-deep {{ bar <= number ? 'bg-petrol-deep' }}"></span>
+                                <span class="h-[6px] w-[14px] rounded-[1px] border border-step-edge {{ bar <= number ? steps[bar - 1] }}"></span>
                             {%- endfor %}
                         </span>
                     </span>
