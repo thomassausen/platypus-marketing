@@ -1,7 +1,7 @@
 {# =========================================================================
    FAQ
-   Content builder block; renders the shared FAQ partial with the first
-   answer open.
+   Content builder block; renders the shared FAQ partial with all answers
+   closed.
    Fields: subtilte (label; field handle with a typo, kept for existing
            content), heading, text, faqItems (question, answer)
    The older fields textAlignment, backgroundColor and containerWidth are
@@ -14,6 +14,5 @@
     heading: entry.heading ?? entry.title,
     text: entry.text,
     items: entry.faqItems.all(),
-    openFirst: true,
     utilities: 'pt-16 pb-8 tablet:pt-24',
 } only -%}
