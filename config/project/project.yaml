@@ -1,4 +1,4 @@
-dateModified: 1795743943
+dateModified: 1796428211
 elementSources:
   craft\elements\Entry:
     -
@@ -427,6 +427,62 @@ fields:
             -
               - value
               - purple
+            -
+              - default
+              - false
+    translationKeyFormat: null
+    translationMethod: none
+    type: craft\fields\Dropdown
+  6f5c2588-63bb-415e-936a-91d5e7c08694: # Paket-Farbe
+    columnSuffix: null
+    handle: packageAccent
+    instructions: 'Bedeutungsfarbe der Hero-Fläche (CD Kap. 03). Leer: nach Position, 1 Petrol, 2 Stein, 3 Koralle.'
+    name: Paket-Farbe
+    searchable: false
+    settings:
+      customOptions: false
+      options:
+        -
+          __assoc__:
+            -
+              - label
+              - 'Automatisch (nach Position)'
+            -
+              - value
+              - ''
+            -
+              - default
+              - true
+        -
+          __assoc__:
+            -
+              - label
+              - Petrol
+            -
+              - value
+              - petrol
+            -
+              - default
+              - false
+        -
+          __assoc__:
+            -
+              - label
+              - Stein
+            -
+              - value
+              - stein
+            -
+              - default
+              - false
+        -
+          __assoc__:
+            -
+              - label
+              - Koralle
+            -
+              - value
+              - koralle
             -
               - default
               - false
@@ -2006,7 +2062,7 @@ fields:
           __assoc__:
             -
               - label
-              - 'Petrol dunkel'
+              - Petrol
             -
               - value
               - petrol
@@ -2348,6 +2404,7 @@ meta:
     5e42c44e-5e46-4680-9022-746e1d3b9040: Akzentfarbe # Akzentfarbe
     6c6e5e71-06b8-4899-858b-d45ae0b8af82: 'Karten mit Label' # Karten mit Label
     6c9288d8-5d14-4d35-b4be-c9cfe19a18bc: Hintergrundfarbe # Hintergrundfarbe
+    6f5c2588-63bb-415e-936a-91d5e7c08694: Paket-Farbe # Paket-Farbe
     7d5cf96b-6d4e-4c4b-b9c4-02591bfa3bbd: FAQ-Items # FAQ-Items
     8bb09a1f-dca2-460e-9595-5fe310bd2c64: FAQ # FAQ
     8d2a39ae-c04b-4fea-970e-1218a9173104: 'Drei Karten (Pflaume)' # Drei Karten (Pflaume)

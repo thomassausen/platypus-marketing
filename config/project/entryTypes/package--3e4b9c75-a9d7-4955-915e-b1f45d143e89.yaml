@@ -167,6 +167,22 @@ fieldLayouts:
             userCondition: null
             warning: null
             width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 6f5c2588-63bb-415e-936a-91d5e7c08694 # Paket-Farbe
+            handle: null
+            instructions: null
+            label: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 7a84c682-6615-4f94-baff-0dc67e1f5e90
+            userCondition: null
+            warning: null
+            width: 100
         name: Übersicht
         uid: c3a9f8ba-78e0-4ff9-b342-b399bc449a63
         userCondition: null
