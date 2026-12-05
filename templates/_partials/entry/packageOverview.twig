@@ -2,9 +2,11 @@
    Package overview
    Section head, comparison graphic and package cards. Building block n
    (result n) is petrol step n (bg-step-n, see app.css), so the colour runs
-   down each column: filled column head, lightly tinted list. Each
-   package bar is one continuous bar in the step of the package (its
-   newest building block: Origo 1, Compass 2, Nexus 3), label in ink.
+   down each column. Step colours carry only large numbers and shapes,
+   never reading text: column head = colour block with the result number,
+   label/title/summary below on petrol trace; each package bar is one
+   continuous bar in the package's step (Origo 1, Compass 2, Nexus 3)
+   without text (scope for screen readers only).
    From desktop: grid with one bar row per package (clicking a package
    highlights its row and card). Below: columns as stacked cards, then per
    package a four-slot bar (the package's step over its building blocks,
@@ -63,12 +65,16 @@
                     {# Result columns: filled head in the step, tinted list #}
                     {%- for column in columns %}
                         <div class="row-span-2 grid grid-rows-subgrid gap-y-0" style="grid-column: {{ column.number + 1 }}; grid-row: 1 / span 2">
-                            <div class="flex flex-col gap-[6px] px-4 pt-[18px] pb-4 text-ink {{ column.step }}">
-                                <span class="text-label-s">Ergebnis {{ column.number }}</span>
-                                <span class="text-lead">{{ column.name }}</span>
-                                {%- if column.summary %}
-                                    <span class="text-small">{{ column.summary }}</span>
-                                {%- endif %}
+                            <div class="flex flex-col border-b-2 border-white bg-petrol-trace">
+                                {#- Colour block in the step: only the large result number #}
+                                <span class="flex h-[88px] items-end px-4 pb-3 text-ink {{ column.step }}" aria-hidden="true"><span class="text-kennzahl">{{ column.number }}</span></span>
+                                <span class="flex flex-col gap-[6px] px-4 pt-4 pb-4 text-ink">
+                                    <span class="text-label-s text-ink-muted">Ergebnis {{ column.number }}</span>
+                                    <span class="text-lead">{{ column.name }}</span>
+                                    {%- if column.summary %}
+                                        <span class="text-small">{{ column.summary }}</span>
+                                    {%- endif %}
+                                </span>
                             </div>
                             <div class="bg-petrol-trace px-4 pt-4 pb-[18px]">
                                 {%- if column.highlights|length %}
@@ -95,15 +101,16 @@
                     </div>
 
                     {# One row per package: one continuous bar in the package's step
-                       (step of its newest building block), label in ink #}
+                       (step of its newest building block), without text #}
                     {%- for package in packages %}
                         {%- set row = loop.index + 2 -%}
                         <button type="button" class="flex min-h-16 cursor-pointer flex-col justify-center gap-[2px] pr-3 text-left text-ink transition-opacity" style="grid-column: 1; grid-row: {{ row }}" aria-pressed="false" data-package-pick="{{ loop.index }}" data-package-row="{{ loop.index }}">
                             <span class="text-label-s text-ink-muted">Paket {{ loop.index }}</span>
                             <span class="text-lead tracking-[.04em]">{{ package.title }}</span>
                         </button>
-                        <div class="relative flex min-h-16 items-center rounded-[4px] border-[1.5px] border-step-edge pr-[30px] pl-4 text-small text-ink transition-opacity {{ steps[min(loop.index, 3) - 1] }}" style="grid-column: 2 / span {{ loop.index }}; grid-row: {{ row }}" data-package-row="{{ loop.index }}">
-                            {{ package.reach ?: package.stageName }}
+                        <div class="relative min-h-16 rounded-[4px] border-[1.5px] border-step-edge transition-opacity {{ steps[min(loop.index, 3) - 1] }}" style="grid-column: 2 / span {{ loop.index }}; grid-row: {{ row }}" data-package-row="{{ loop.index }}">
+                            {#- No text on the step colour; the scope stays for screen readers #}
+                            <span class="sr-only">{{ package.reach ?: package.stageName }}</span>
                             <span class="absolute top-1/2 -right-[11px] -mt-[11px] size-[22px] rounded-full border-[1.5px] border-ink bg-white transition-colors" data-package-dot="{{ loop.index }}"></span>
                         </div>
                         {%- if package.teamPart %}
@@ -118,12 +125,16 @@
                 <div class="grid grid-cols-[repeat(auto-fit,minmax(min(240px,100%),1fr))] gap-3">
                     {%- for column in columns %}
                         <div class="flex flex-col">
-                            <div class="flex flex-col gap-[6px] px-4 pt-[18px] pb-4 text-ink {{ column.step }}">
-                                <span class="text-label-s">Ergebnis {{ column.number }}</span>
-                                <span class="text-lead">{{ column.name }}</span>
-                                {%- if column.summary %}
-                                    <span class="text-small">{{ column.summary }}</span>
-                                {%- endif %}
+                            <div class="flex flex-col border-b-2 border-white bg-petrol-trace">
+                                {#- Colour block in the step: only the large result number #}
+                                <span class="flex h-[88px] items-end px-4 pb-3 text-ink {{ column.step }}" aria-hidden="true"><span class="text-kennzahl">{{ column.number }}</span></span>
+                                <span class="flex flex-col gap-[6px] px-4 pt-4 pb-4 text-ink">
+                                    <span class="text-label-s text-ink-muted">Ergebnis {{ column.number }}</span>
+                                    <span class="text-lead">{{ column.name }}</span>
+                                    {%- if column.summary %}
+                                        <span class="text-small">{{ column.summary }}</span>
+                                    {%- endif %}
+                                </span>
                             </div>
                             {%- if column.highlights|length %}
                                 <ul class="flex flex-1 flex-col gap-[6px] bg-petrol-trace px-4 pt-4 pb-[18px]">

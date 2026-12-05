@@ -10,9 +10,10 @@
                   token) 40px below, same alignment edge.
      cases,       Inter h1 with a sentence accent (*…* in the heading).
      profile
-     package      Chapter surface in the petrol step of the package
-                  (step tokens, CD "Unterscheiden über Abstufung"), large number in Inter Light (kennzahl
-                  style).
+     package      Light stage; chapter block in the petrol step of the
+                  package (square top left or column on the left, prop
+                  chapter) carrying only the large number in Inter Light
+                  (kennzahl style).
      case         Coloured case surface (heroColor), serif h1.
 
    Props: variant, accent (sentence accent: petrol|koralle|pflaume|stein,
@@ -21,7 +22,8 @@
           hero--package-{packageColor}), section (site section colour:
           cases|profile, sets hero--section-{section}), kicker, kickerUrl, heading,
           subline, highlight (bool, render *…* as accent), number,
-          surface (classes of the stage, variant case), utilities.
+          chapter (package: square|column), surface (classes of the
+          stage, variant case), utilities.
    Blocks: before, decoration, kicker, statementAside (home/intro only:
            next to the h1 from desktop, below the lead before), body,
            aside, after
@@ -31,6 +33,7 @@
 {%- set accent = accent ?? null -%}
 {%- set packageColor = packageColor ?? null -%}
 {%- set section = section ?? null -%}
+{%- set chapter = chapter ?? 'square' -%}
 {%- set statement = variant in ['home', 'intro'] -%}
 
 {%- set stages = {
@@ -38,7 +41,7 @@
     intro: 'flex-wrap items-end bg-(--hero-surface)',
     cases: 'flex-col items-stretch bg-(--hero-surface)',
     profile: 'flex-wrap items-center bg-(--hero-surface)',
-    package: 'relative flex-wrap items-center overflow-hidden bg-(--hero-surface) text-ink',
+    package: 'relative flex-wrap items-center overflow-hidden bg-(--hero-surface) text-ink' ~ (chapter == 'column' ? ' phablet:pl-[216px]' : ''),
     case: 'relative flex-wrap items-end overflow-hidden ' ~ (surface ?? 'bg-navy text-white'),
 } -%}
 {%- set headings = {
@@ -56,9 +59,20 @@
     <div class="flex gap-12 px-6 py-8 max-[22.5rem]:px-4 phablet:p-12 {{ stages[variant] ?? stages.cases }}">
         {%- block decoration %}{% endblock -%}
 
-        <div class="relative flex min-w-0 flex-col {{ {cases: '', profile: 'flex-[1_1_440px]'}[variant] ?? 'flex-[1_1_560px]' }} {{ statement ? 'justify-center gap-7' : 'gap-6' }}">
-            {%- if (number ?? null) and variant == 'package' %}
-                <span class="block text-[64px] leading-[.8] font-light tracking-[-.02em] tablet:text-[96px]" aria-hidden="true">{{ '%02d'|format(number) }}</span>
+        {%- if (number ?? null) and variant == 'package' and chapter == 'column' %}
+            {#- Chapter block: column in the package step over the full hero
+                height on the left; a band on top below phablet #}
+            <span class="hero-chapter -mx-6 -mt-8 flex basis-[calc(100%+48px)] items-end px-6 py-5 max-[22.5rem]:-mx-4 max-[22.5rem]:basis-[calc(100%+32px)] max-[22.5rem]:px-4 phablet:absolute phablet:inset-y-0 phablet:left-0 phablet:m-0 phablet:w-[168px] phablet:items-start phablet:p-8" aria-hidden="true">
+                <span class="block text-[64px] leading-[.8] font-light tracking-[-.02em] tablet:text-[96px]">{{ '%02d'|format(number) }}</span>
+            </span>
+        {%- endif %}
+
+        <div class="relative flex min-w-0 flex-col {{ {cases: '', profile: 'flex-[1_1_440px]', package: chapter == 'column' ? 'flex-[1_1_400px]' : 'flex-[1_1_560px]'}[variant] ?? 'flex-[1_1_560px]' }} {{ statement ? 'justify-center gap-7' : 'gap-6' }}">
+            {%- if (number ?? null) and variant == 'package' and chapter == 'square' %}
+                {#- Chapter block: square in the package step, top left #}
+                <span class="hero-chapter flex size-[112px] items-end self-start p-3 tablet:size-[152px] tablet:p-4" aria-hidden="true">
+                    <span class="block text-[64px] leading-[.8] font-light tracking-[-.02em] tablet:text-[96px]">{{ '%02d'|format(number) }}</span>
+                </span>
             {%- endif %}
 
             {%- block kicker %}
