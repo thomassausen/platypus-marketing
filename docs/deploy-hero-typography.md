@@ -1,4 +1,4 @@
-# Deploy-Checkliste: Typografie und Heros (Teil 1 bis 4) auf die Demo
+# Deploy-Checkliste: Typografie, Heros und Editor (Teil 1 bis 5) auf die Demo
 
 Ziel: demo.platypus-marketing.de. Branch `feature/typography-hero-variants`, Stand `fd658f0` und später.
 
@@ -12,6 +12,7 @@ Die Demo ist der Content-Master. **Keine lokale DB und keine lokalen Assets auf 
 | 2 Heros | Gemeinsame Hero-Komponente, Varianten je Seite, Reflow unter 360 px, Start-Hero mit Lead | Feld `packageAccent`, Label der `heroColor`-Option `petrol` |
 | 3 Bereichsanker | Bühne Warum Platypus in Pflaume-Spur, Prozesslandkarte im Angebot-Hero, News-Aufmacher | **keine**, keine Migration |
 | 4 Pakete als Abstufung | Pakete in Petrol-Stufen (Hero, Chips, Paketübersicht, Paketkarten, Teaser), Cases-Bühne in Stein-Hell ohne Satz-Akzent | nur die Optionen von `packageAccent` (in derselben Migration wie Teil 2) |
+| 5 CKEditor | Rich Text im Frontend (Absätze, H2/H3, Listen, Zitat, echtes Kursiv), Stil-Menü mit Einleitung, Hinweis klein, Betonung Petrol/Koralle; keine freie Schriftgröße mehr | nur Einstellungen der Felder `text` und `blogContent` (Project Config), **keine Migration**, keine Inhaltsänderung |
 
 - **Templates, CSS, Build (`web/dist`):** alles aus der Tabelle. Keine neuen Abhängigkeiten.
 - **Project Config:**
@@ -60,12 +61,13 @@ Die Demo ist der Content-Master. **Keine lokale DB und keine lokalen Assets auf 
   - `templates/`, `src/`, `web/dist/` (der Build ist eingecheckt, ein Build auf dem Server ist nicht nötig)
   - `config/project/` (geändert: `project.yaml`, `entryTypes/package--3e4b9c75-….yaml`)
   - `migrations/m261204_233057_add_package_accent_field.php`
+  - Teil 5: `config/app.php` (Purifier-Regel für Listen), `config/ckeditor/editor-styles.css`, `config/htmlpurifier/RichText.json`, `web/ckeditor/` (Schriften für den Editor im CP)
 - [ ] Keine neuen Composer- oder npm-Abhängigkeiten. `composer install` ist nur nötig, wenn der Deploy-Ablauf es ohnehin ausführt.
 - [ ] Vor `craft up` prüfen, was eingespielt wird:
   ```bash
   php craft project-config/diff
   ```
-  Erwartet: nur das neue Feld `packageAccent` (mit den Optionen aus der Tabelle oben), das neue Element im Layout von `package` und das Label der `heroColor`-Option. Teil 1, 3 und 4 tauchen hier sonst nicht auf. Steht dort mehr, abbrechen.
+  Erwartet: nur das neue Feld `packageAccent` (mit den Optionen aus der Tabelle oben), das neue Element im Layout von `package`, das Label der `heroColor`-Option und die Einstellungen der Felder `text` und `blogContent` (Toolbar, Überschriften H2/H3, `options`, `cssFile: editor-styles.css`, `purifierConfig: RichText.json`; die Liste der Eintragstypen von `blogContent` steht im neuen Format mit `expanded: false`, inhaltlich unverändert). Teil 1, 3 und 4 tauchen hier sonst nicht auf. Steht dort mehr, abbrechen.
 
 ## 3. Einspielen
 
@@ -105,10 +107,14 @@ Jeweils am Desktop (ab 1280 px) und am Smartphone (375 px), sonst im Browser bei
 | Ein Case mit Navy oder Pflaume | Weiße Schrift wie bisher |
 | Warum Platypus `/warum-platypus` | Bühne in Pflaume-Spur; Porträt größer, 4:5, gerundet; Text daneben (ab ca. 1120 px) |
 | News `/blog` und ein Artikel | Neuester Beitrag als großer Aufmacher unter den Filtern, nicht noch einmal in der Liste; mit Filter der neueste Beitrag des Themas; Schriftgrößen größer, nichts läuft über |
+| FAQ auf Start oder Paketseite | Antworten mit Absatzabstand wie bisher (16 px) |
+| Startseite, Block „Grundsatz + Person“ | „Wir haben es selbst ausprobiert.“ erscheint als Unterüberschrift (22 px Light); danach im CP auf H3 umstellen (siehe `docs/editor-styles.md`) |
 | Eine unbekannte URL | 404-Seite erscheint |
 
 - [ ] Im CP ein Paket öffnen: Feld „Paket-Farbe“ steht am Ende von „Übersicht“, zeigt „Automatisch (nach Position)“ und bietet Stufe 1 (hell), Stufe 2 (mittel) und Stufe 3 (dunkel) an. Nicht speichern, wenn nichts geändert werden soll.
 - [ ] Im CP einen Case öffnen: Hero-Farbe zeigt die Option „Petrol“.
+- [ ] Im CP einen Textblock öffnen: Werkzeugleiste mit „Absatz“, „Stile“, Fett, Kursiv, Link, Listen und (im Menü ⋮) Zitat; „Stile“ bietet Einleitung, Hinweis klein, Betonung Petrol, Betonung Koralle; der Text erscheint in Inter, Stile farbig bzw. größer. Keine Schriftgröße mehr. Nicht speichern.
+- [ ] Einen Blog-Artikel mit eingebetteten Blöcken öffnen: Blöcke sind sichtbar. Nicht speichern, wenn nichts geändert werden soll.
 - [ ] Browser-Konsole ohne Fehler, CSS und Schriften laden (keine 404 auf `/dist/assets/…`).
 
 ## 5. Rückweg, falls etwas schiefgeht

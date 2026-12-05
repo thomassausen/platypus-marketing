@@ -276,3 +276,31 @@ ink-muted erreicht auf Petrol kein AA. Auf Stufe 1 und 2 steht deshalb ink.
 - **Hero-Farbe „Petrol“ auf Case-Detailseiten** bleibt wählbar (Entscheidung 05.12.2026). Sie entspricht optisch der Fläche des Pakets Compass (Petrol #A3C5CB).
 - **Petrol-Kachel in den Cases-Kennzahlen** bleibt (Kennzahl = gemessen, Entscheidung 05.12.2026).
 - **Band „So läuft Ihr Projekt ab.“ auf `/angebot`** (Block processSteps) ist seit Beginn des Branches Petrol #A3C5CB, die CORE.Intelligence-Grafik darüber beige #F0EDE6. Beide sind durch Teil 3 und 4 unverändert (geprüft 05.12.2026 an Ganzseiten-Screenshots: Branch-Beginn, vor Teil 3, heute).
+
+## Rich Text im CKEditor (Teil 5)
+
+**Ursachen (Diagnose 05.12.2026):** Tailwind Preflight setzt Überschriften und Listen zurück; `.prose-plain` stylte nur `p + p`, Links und Fett. Utilities `[&_p]:m-0` hoben den Absatzabstand auf (Personenkarte, Case-Abschnitt: 0 px). Der Schriftgrößen-Button schrieb Klassen, die nur unter dem Altblock `.content-styles` definiert waren. Inter war nur aufrecht geladen (Kursiv war unecht).
+
+**Umsetzung:**
+
+- `.prose-plain` ist die einzige Rich-Text-Basis. Abstand über `--prose-gap` (Standard 16 px; Container mit bisher 12, 20, 24 px setzen die Variable). Gemessen in allen 118 Rich-Text-Containern der Hauptseiten (1440/375): identisch, bis auf zwei gewollte Korrekturen (Personenkarte und Case-Abschnitt bekommen 16 px statt 0 px Absatzabstand; das H4 auf der Startseite erscheint als Unterüberschrift).
+- H2 = CD h3 (28/36 Light, mobil 22/30), 40 px Abstand oben. H3 = 22/30 Light, 32 px oben, H4 wie H3. **Abweichung:** H3 mobil 20/30 (lead), weil H2 mobil selbst 22/30 ist und beide sonst gleich wären.
+- Listen mit Punkt/Nummer, Marker Petrol-Ink; Links unterstrichen in Textfarbe; Fett 700; echtes Kursiv (Inter 300/400 Italic aus dem vorhandenen Fontsource-Paket).
+- `.content-styles` (Altblock mit `!important`, goldene Listenmarker und Link-Unterstreichung) entfällt; Bild + Text und FAQ nutzen `.prose-plain`. Gold bleibt damit den Ergebnissen vorbehalten.
+- Stile: Einleitung (`p.text-lead`), Hinweis klein (`p.text-small`), Zitat (Button `blockQuote`, CD-Zitat in Serif), Betonung Petrol (`span.text-accent-petrol`, #37707A) und Koralle (`span.text-accent-coral`, #9C5240), dieselben Farben wie der Satz-Akzent in Überschriften. Pflaume entfällt (Bühne 4,14 : 1). Zitat liegt als eigener Button vor, weil das Stil-Menü einen Absatz nicht in ein Zitat umwandeln kann.
+- Betonungen auf Flächen unter 4,5 : 1 (Petrol-Hell, Pflaume-Spur, Gold-Hell, Stein, Petrol, Koralle-Hell, Pflaume-Hell, alle dunklen Flächen) erscheinen in der Textfarbe (`--accent-*: currentcolor` je Fläche, die nächste Fläche gewinnt).
+
+**Kontraste der Textstile** (WCAG, gemessen per `getComputedStyle` gegen den tatsächlichen Hintergrund):
+
+| Stil | Weiß | Bühne #ECECEC | Grund #F7F7F7 | Beige | Navy |
+|---|---|---|---|---|---|
+| Fließtext, Einleitung, Hinweis klein, H2, H3, Zitat (ink bzw. Weiß) | 16,00 | 13,54 | 14,93 | 13,68 | 10,23 (Weiß) |
+| Betonung Petrol | 5,58 | 4,73 | 5,21 | 4,78 | Textfarbe 10,23 |
+| Betonung Koralle | 5,68 | 4,81 | 5,31 | 4,86 | Textfarbe 10,23 |
+
+Geprüft zusätzlich in allen Rich-Text-Containern von Start, Angebot, Origo, Cases, zwei Cases, Warum Platypus und einem Artikel: keine Betonung unter 4,5 : 1.
+
+**Editor:** Felder `text` und `blogContent` mit Toolbar Absatz/H2/H3, Stile, Fett, Kursiv, Link, Listen, Zitat, Formatierung entfernen (Blog zusätzlich „Eintrag einfügen“). Keine Schriftgröße, -farbe, -art. Überschriften-Titel deutsch. `config/ckeditor/editor-styles.css` zeigt die Stile im CP (Schriften aus `web/ckeditor/`; Werte von Hand mit `app.css` abgleichen).
+
+**Purifier** (`config/htmlpurifier/RichText.json` plus Regel in `config/app.php`): keine Inline-Styles (auch nicht an Listen), Klassen nur die vier Stil-Klassen. Erhalten bleiben `<craft-entry data-entry-id data-site-id>`, Links mit `href`, `target="_blank"` und `rel`. Lokal getestet am 05.12.2026: Artikel mit fünf eingebetteten Einträgen im CP geöffnet und gespeichert, alle Einträge erhalten, Frontend unverändert (danach Snapshot zurück).
+
