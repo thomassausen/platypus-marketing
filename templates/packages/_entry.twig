@@ -25,8 +25,8 @@
     {%- set services = entry.packageServices.all() -%}
 
     {# Hero: chapter surface in the petrol step of the package (packageAccent
-       light|base|deep, empty = by position: 1 light, 2 base, 3+ deep) #}
-    {%- set packageColors = ['light', 'base', 'deep'] -%}
+       step1|step2|step3, empty = by position: 1, 2, 3+ = step 3) #}
+    {%- set packageColors = ['step1', 'step2', 'step3'] -%}
     {%- set packageColor = entry.packageAccent.value ?? null -%}
     {%- set packageColor = packageColor in packageColors ? packageColor : packageColors[min(number, 3) - 1] -%}
     {%- embed '_components/hero' with {
@@ -52,7 +52,7 @@
             {%- include '_partials/redesign/button' with {
                 text: 'Erstgespräch vereinbaren',
                 url: contactUrl,
-                variant: packageColor == 'deep' ? 'inverse' : 'navy',
+                variant: packageColor == 'step3' ? 'inverse' : 'navy',
                 arrow: true,
                 utilities: 'self-start',
             } only -%}

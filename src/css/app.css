@@ -251,23 +251,23 @@
 
     /* The gold focus ring becomes white on step 3 (7.14 : 1; gold 3.24) */
     .step-3 :focus-visible,
-    .hero--package-deep :focus-visible {
+    .hero--package-step3 :focus-visible {
         outline-color: var(--color-white);
     }
 
     /* Hero package surfaces: the step of the package (packageAccent
-       light|base|deep, empty = position), text in the step's text colour */
-    .hero--package-light {
+       step1|step2|step3, empty = position), text in the step's text colour */
+    .hero--package-step1 {
         --hero-surface: var(--color-step-1);
         --hero-on-surface: var(--color-on-step-1);
     }
 
-    .hero--package-base {
+    .hero--package-step2 {
         --hero-surface: var(--color-step-2);
         --hero-on-surface: var(--color-on-step-2);
     }
 
-    .hero--package-deep {
+    .hero--package-step3 {
         --hero-surface: var(--color-step-3);
         --hero-on-surface: var(--color-on-step-3);
     }

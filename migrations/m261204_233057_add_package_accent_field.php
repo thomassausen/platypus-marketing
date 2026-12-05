@@ -8,8 +8,9 @@ use craft\fieldlayoutelements\CustomField;
 use craft\fields\Dropdown;
 
 /**
- * Adds the `packageAccent` dropdown (petrol step of a package hero, CD
- * "Unterscheiden über Abstufung": light, base, deep) and appends it to the
+ * Adds the `packageAccent` dropdown (step of a package hero, CD
+ * "Unterscheiden über Abstufung": step1, step2, step3; colour-neutral values,
+ * the colours live in app.css) and appends it to the
  * first tab of the `package` entry type.
  *
  * Idempotent: an existing field or layout element is left untouched, other
@@ -90,14 +91,14 @@ class m261204_233057_add_package_accent_field extends Migration
             'uid' => self::FIELD_UID,
             'name' => 'Paket-Farbe',
             'handle' => 'packageAccent',
-            'instructions' => 'Petrol-Stufe der Hero-Fläche (CD: Unterscheiden über Abstufung). Leer: nach Position, Paket 1 hell, Paket 2 Petrol, ab Paket 3 tief.',
+            'instructions' => 'Stufe der Hero-Fläche (CD: Unterscheiden über Abstufung). Leer: nach Position, Paket 1 Stufe 1, Paket 2 Stufe 2, ab Paket 3 Stufe 3.',
             'searchable' => false,
             'translationMethod' => 'none',
             'options' => [
                 ['label' => 'Automatisch (nach Position)', 'value' => '', 'default' => true],
-                ['label' => 'Petrol hell', 'value' => 'light', 'default' => false],
-                ['label' => 'Petrol', 'value' => 'base', 'default' => false],
-                ['label' => 'Petrol tief', 'value' => 'deep', 'default' => false],
+                ['label' => 'Stufe 1 (hell)', 'value' => 'step1', 'default' => false],
+                ['label' => 'Stufe 2 (mittel)', 'value' => 'step2', 'default' => false],
+                ['label' => 'Stufe 3 (dunkel)', 'value' => 'step3', 'default' => false],
             ],
         ]);
 

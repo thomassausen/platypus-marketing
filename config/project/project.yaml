@@ -1,4 +1,4 @@
-dateModified: 1796433384
+dateModified: 1796435798
 elementSources:
   craft\elements\Entry:
     -
@@ -436,7 +436,7 @@ fields:
   6f5c2588-63bb-415e-936a-91d5e7c08694: # Paket-Farbe
     columnSuffix: null
     handle: packageAccent
-    instructions: 'Petrol-Stufe der Hero-Fläche (CD: Unterscheiden über Abstufung). Leer: nach Position, Paket 1 hell, Paket 2 Petrol, ab Paket 3 tief.'
+    instructions: 'Stufe der Hero-Fläche (CD: Unterscheiden über Abstufung). Leer: nach Position, Paket 1 Stufe 1, Paket 2 Stufe 2, ab Paket 3 Stufe 3.'
     name: Paket-Farbe
     searchable: false
     settings:
@@ -457,10 +457,10 @@ fields:
           __assoc__:
             -
               - label
-              - 'Petrol hell'
+              - 'Stufe 1 (hell)'
             -
               - value
-              - light
+              - step1
             -
               - default
               - false
@@ -468,10 +468,10 @@ fields:
           __assoc__:
             -
               - label
-              - Petrol
+              - 'Stufe 2 (mittel)'
             -
               - value
-              - base
+              - step2
             -
               - default
               - false
@@ -479,10 +479,10 @@ fields:
           __assoc__:
             -
               - label
-              - 'Petrol tief'
+              - 'Stufe 3 (dunkel)'
             -
               - value
-              - deep
+              - step3
             -
               - default
               - false
