@@ -20,8 +20,33 @@
  * @link https://craftcms.com/docs/5.x/reference/config/app.html
  */
 
+use craft\ckeditor\events\ModifyPurifierConfigEvent;
+use craft\ckeditor\Field as CkeditorField;
 use craft\helpers\App;
+use yii\base\Event;
 
 return [
     'id' => App::env('CRAFT_APP_ID') ?: 'CraftCMS',
+    'bootstrap' => [
+        // Rich text: no inline styles at all. The CKEditor plugin allows a
+        // free-text style attribute on ul/ol for list properties (which are
+        // switched off in the field options); drop it again so the
+        // RichText.json rule "CSS.AllowedProperties: []" applies to lists too.
+        static function(): void {
+            Event::on(
+                CkeditorField::class,
+                CkeditorField::EVENT_MODIFY_PURIFIER_CONFIG,
+                static function(ModifyPurifierConfigEvent $event): void {
+                    $definition = $event->config?->getDefinition('HTML', true);
+                    $info = $definition?->getAnonymousModule()->info ?? [];
+
+                    foreach (['ul', 'ol'] as $element) {
+                        if (isset($info[$element])) {
+                            unset($info[$element]->attr['style']);
+                        }
+                    }
+                },
+            );
+        },
+    ],
 ];

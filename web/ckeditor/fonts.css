@@ -1,0 +1,53 @@
+/* =========================================================================
+   Fonts for the CKEditor fields in the control panel (Inter, Newsreader),
+   copied from @fontsource so the editor shows the site's typefaces.
+   Imported by config/ckeditor/editor-styles.css.
+   ========================================================================= */
+
+@font-face {
+    font-family: Inter;
+    font-style: normal;
+    font-weight: 300;
+    font-display: swap;
+    src: url("fonts/inter-latin-300-normal.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: Inter;
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("fonts/inter-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: Inter;
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url("fonts/inter-latin-700-normal.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: Inter;
+    font-style: italic;
+    font-weight: 300;
+    font-display: swap;
+    src: url("fonts/inter-latin-300-italic.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: Inter;
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+    src: url("fonts/inter-latin-400-italic.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Newsreader Variable";
+    font-style: normal;
+    font-weight: 200 800;
+    font-display: swap;
+    src: url("fonts/newsreader-latin-opsz-normal.woff2") format("woff2-variations");
+}

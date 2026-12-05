@@ -1,0 +1,108 @@
+/* =========================================================================
+   CKEditor content styles in the control panel (fields text, blogContent)
+   Mirrors .prose-plain in src/css/app.css so editors see the CD styles:
+   H2/H3, lists, links, Einleitung, Hinweis klein, Zitat, Betonung Petrol
+   and Koralle. The plugin nests this file in the field's ID selector;
+   @import is moved out. Values are the CD tokens (desktop stage).
+   Keep in sync with app.css when tokens change.
+   ========================================================================= */
+
+@import url("/ckeditor/fonts.css");
+
+.ck-content {
+    color: #18203D;
+    font-family: Inter, system-ui, sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 28px;
+}
+
+.ck-content > * {
+    margin-block: 0;
+}
+
+.ck-content > * + * {
+    margin-top: 16px;
+}
+
+.ck-content h2 {
+    font-size: 28px;
+    font-weight: 300;
+    letter-spacing: -.01em;
+    line-height: 36px;
+}
+
+.ck-content :is(h3, h4) {
+    font-size: 22px;
+    font-weight: 300;
+    line-height: 30px;
+}
+
+.ck-content > * + h2 {
+    margin-top: 40px;
+}
+
+.ck-content > * + :is(h3, h4) {
+    margin-top: 32px;
+}
+
+.ck-content > :is(h2, h3, h4) + * {
+    margin-top: 12px;
+}
+
+.ck-content :is(ul, ol) {
+    padding-left: 22px;
+}
+
+.ck-content li + li {
+    margin-top: 6px;
+}
+
+.ck-content li::marker {
+    color: #37707A;
+}
+
+.ck-content a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.ck-content strong {
+    font-weight: 700;
+}
+
+.ck-content blockquote {
+    border: 0;
+    font-style: normal;
+    margin-inline: 0;
+    padding: 0;
+}
+
+/* Styles: also shown in the previews of the style dropdown */
+p.text-lead {
+    font-size: 20px;
+    font-weight: 300;
+    line-height: 30px;
+}
+
+p.text-small {
+    font-size: 16px;
+    line-height: 26px;
+}
+
+blockquote,
+blockquote p {
+    font-family: "Newsreader Variable", georgia, serif;
+    font-size: 32px;
+    font-weight: 400;
+    line-height: 40px;
+}
+
+.text-accent-petrol {
+    color: #37707A;
+}
+
+.text-accent-coral {
+    color: #9C5240;
+}

@@ -1,0 +1,23 @@
+{
+  "Attr.AllowedFrameTargets": [
+    "_blank"
+  ],
+  "Attr.AllowedRel": [
+    "noopener",
+    "noreferrer",
+    "nofollow"
+  ],
+  "Attr.AllowedClasses": [
+    "text-lead",
+    "text-small",
+    "text-accent-petrol",
+    "text-accent-coral"
+  ],
+  "Attr.EnableID": true,
+  "CSS.AllowedProperties": [],
+  "HTML.AllowedComments": [
+    "pagebreak"
+  ],
+  "HTML.SafeIframe": true,
+  "URI.SafeIframeRegexp": "%^(https?:)?//(www\\.youtube\\.com/|youtu\\.be|player\\.vimeo\\.com/)%"
+}
