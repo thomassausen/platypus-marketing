@@ -518,26 +518,56 @@
         line-height: 70px;
     }
 
-    /* Logo wall (block logoWall): equal 3:2 cells, the logo height comes
-       from the template (--logo-h, equal area per aspect ratio).
-       Variant cards: white cards on the ground. Variant lines: hairlines
-       in "linie", drawn as collapsed cell borders (no fill, no shadow). */
-    .logo-wall--cards {
-        gap: 16px;
-    }
-
-    .logo-wall__cell {
+    /* Logo cells (partial redesign/logo-image), shared by the logo wall and
+       the footer: the logo height comes from the template (--logo-h, equal
+       area per aspect ratio), the image never exceeds 80% of the cell. */
+    .logo-cell {
         display: flex;
+        position: relative;
         flex: 1;
         align-items: center;
         justify-content: center;
-        aspect-ratio: 3 / 2;
-        padding: 16px;
         border: 1.5px solid transparent;
         transition: border-color .2s ease;
     }
 
-    .logo-wall--cards .logo-wall__cell {
+    .logo-cell img {
+        width: auto;
+        max-width: 80%;
+        height: var(--logo-h);
+        object-fit: contain;
+        transition: filter .2s ease;
+    }
+
+    .logo-cell--link:hover,
+    .logo-cell--link:focus-visible {
+        z-index: 1;
+        border-color: var(--color-ink);
+    }
+
+    .logo-cell--link:hover img,
+    .logo-cell--link:focus-visible img {
+        filter: none;
+    }
+
+    /* Logo wall (block logoWall): equal 3:2 cells, logos at 75% below
+       phablet. Variant cards: white cards on the ground. Variant lines:
+       hairlines in "linie", drawn as collapsed cell borders (no fill, no
+       shadow). */
+    .logo-wall--cards {
+        gap: 16px;
+    }
+
+    .logo-cell--wall {
+        aspect-ratio: 3 / 2;
+        padding: 16px;
+    }
+
+    .logo-cell--wall img {
+        height: calc(var(--logo-h) * .75);
+    }
+
+    .logo-wall--cards .logo-cell {
         border-color: var(--color-white);
         background-color: var(--color-white);
     }
@@ -546,17 +576,9 @@
         margin: 0 -1px -1px 0;
     }
 
-    .logo-wall--lines .logo-wall__cell {
+    .logo-wall--lines .logo-cell {
         border-width: 1px;
         border-color: var(--color-line);
-    }
-
-    .logo-wall__cell img {
-        width: auto;
-        max-width: 80%;
-        height: calc(var(--logo-h) * .75);
-        object-fit: contain;
-        transition: filter .2s ease;
     }
 
     /* Without a card, white logo backgrounds (JPG) melt into the ground */
@@ -568,27 +590,24 @@
         filter: grayscale(1);
     }
 
-    .logo-wall__cell--link:hover,
-    .logo-wall__cell--link:focus-visible {
-        position: relative;
-        z-index: 1;
-        border-color: var(--color-ink);
-    }
-
-    .logo-wall__cell--link:hover img,
-    .logo-wall__cell--link:focus-visible img {
-        filter: none;
+    /* Footer logos: small white rectangular tiles on navy, logos in their
+       own colours (also fits JPGs with a white background) */
+    .logo-cell--footer {
+        height: 84px;
+        padding: 12px;
+        border-color: var(--color-white);
+        background-color: var(--color-white);
     }
 
     @media (width >= 37.5625rem) {
-        .logo-wall__cell img {
+        .logo-cell--wall img {
             height: var(--logo-h);
         }
     }
 
     @media (prefers-reduced-motion: reduce) {
-        .logo-wall__cell,
-        .logo-wall__cell img {
+        .logo-cell,
+        .logo-cell img {
             transition: none;
         }
     }

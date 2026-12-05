@@ -1,7 +1,10 @@
 {# =========================================================================
    Footer
    Global "next step" CTA (petrol), data source strip, navy footer with
-   logo + claim, contact, pages, social, newsletter and legal line.
+   logo + claim, contact, pages, social, newsletter, partner logos (white
+   tiles, partial redesign/logo-image, linked if "Externer Link" is set)
+   and legal line. Logos without a valid asset are skipped, the row is
+   left out when none remain. No heading until the client supplies one.
    Data: footer single, mainNavigation structure.
    Set `hideNextStep = true` in a page template to omit the CTA.
    ========================================================================= #}
@@ -18,6 +21,7 @@
 {%- set sources = (footer.sources ?? [])|filter(row => row.text ?? false) -%}
 {%- set ctaButton = footer.ctaButton ?? null -%}
 {%- set newsletterAction = footer.newsletterAction ?? null -%}
+{%- set footerLogos = (footer ? footer.footerLogos.with(['logo']).all() : [])|filter(item => item.logo|length) -%}
 
 {#- Pages column: children of an item replace the item itself (e.g. "Angebot") -#}
 {%- set pageLinks = [] -%}
@@ -136,6 +140,21 @@
                     {%- endif %}
                 </div>
             </div>
+
+            {%- if footerLogos|length %}
+                <ul class="grid grid-cols-2 gap-3 border-t border-navy-border pt-10 phablet:flex phablet:flex-wrap">
+                    {%- for item in footerLogos %}
+                        <li class="flex phablet:w-40">
+                            {%- include '_partials/redesign/logo-image' with {
+                                image: item.logo|first,
+                                name: item.title,
+                                url: item.externalLink.url ?? null,
+                                variant: 'footer',
+                            } only -%}
+                        </li>
+                    {%- endfor %}
+                </ul>
+            {%- endif %}
 
             <div class="flex flex-wrap justify-between gap-x-8 gap-y-3 border-t border-navy-border pt-6 text-small text-ink-light">
                 <span>&copy; {{ now|date('Y') }} {{ footer.copyrightText ?? '' }}</span>

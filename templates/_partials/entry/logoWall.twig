@@ -4,11 +4,10 @@
    columns on mobile, 3 from phablet, 4 to 6 from desktop (the count that
    leaves the fewest empty cells in the last row, ties go to fewer
    columns; up to four logos keep four columns so cells stay the same size).
-   Each logo gets a height from its aspect ratio (equal area, 24 to 64px),
-   so wide and tall logos look the same size. Grey by default, in their own
+   The cells come from _partials/redesign/logo-image (equal-area logo
+   height, WebP transforms, optional link). Grey by default, in their own
    colours with logoOriginalColors. Linked logos open in a new tab and show
    their colour and an ink border on hover and focus.
-   Raster logos are served as WebP transforms (srcset), SVG as is.
    Fields: subtitle, heading (*…* = petrol), text, logos (logoItem:
            logoImage, logoName, logoUrl), logoOriginalColors
    ========================================================================= #}
@@ -38,10 +37,6 @@
     6: 'desktop:grid-cols-6',
 } -%}
 
-{#- Logo height from the aspect ratio: equal area of a 56px square,
-    clamped to 24–64px (scaled to 75% below phablet in app.css) #}
-{%- set area = 56 * 56 -%}
-
 {%- if count %}
     <section class="container-wrap pt-16 tablet:pt-24">
         {%- if entry.heading %}
@@ -62,45 +57,13 @@
             columnClasses[columns],
         ]|filter|join(' ') }}">
             {%- for logo in logos %}
-                {%- set image = logo.logoImage|first -%}
-                {%- set name = logo.logoName ?: image.title -%}
-                {%- set ratio = (image.width and image.height) ? image.width / image.height : 2 -%}
-                {%- set height = max(24, min(64, (area / ratio) ** 0.5))|round -%}
-                {%- set width = (height * ratio)|round -%}
-
-                {%- if image.extension|lower == 'svg' %}
-                    {%- set picture = tag('img', {
-                        src: image.url,
-                        alt: name,
-                        width: width,
-                        height: height,
-                        loading: 'lazy',
-                        decoding: 'async',
-                    }) -%}
-                {%- else %}
-                    {%- set sizes = [1, 2, 3]
-                        |map(factor => width * factor)
-                        |filter(size => size <= max(image.width, width)) -%}
-                    {%- set picture = tag('img', {
-                        src: image.getUrl({ width: sizes|last, format: 'webp', mode: 'fit', quality: 90 }),
-                        srcset: sizes|map(size => image.getUrl({ width: size, format: 'webp', mode: 'fit', quality: 90 }) ~ ' ' ~ size ~ 'w')|join(', '),
-                        sizes: width ~ 'px',
-                        alt: name,
-                        width: width,
-                        height: height,
-                        loading: 'lazy',
-                        decoding: 'async',
-                    }) -%}
-                {%- endif %}
-
                 <li class="flex">
-                    {%- if logo.logoUrl and logo.logoUrl.url %}
-                        <a href="{{ logo.logoUrl.url }}" target="_blank" rel="noopener noreferrer" class="logo-wall__cell logo-wall__cell--link" style="--logo-h: {{ height }}px">
-                            {{ picture|raw }}<span class="sr-only"> (öffnet in neuem Tab)</span>
-                        </a>
-                    {%- else %}
-                        <span class="logo-wall__cell" style="--logo-h: {{ height }}px">{{ picture|raw }}</span>
-                    {%- endif %}
+                    {%- include '_partials/redesign/logo-image' with {
+                        image: logo.logoImage|first,
+                        name: logo.logoName,
+                        url: logo.logoUrl.url ?? null,
+                        variant: 'wall',
+                    } only -%}
                 </li>
             {%- endfor %}
         </ul>

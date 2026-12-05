@@ -1,0 +1,57 @@
+{# =========================================================================
+   Logo image
+   One logo cell, shared by the logo wall and the footer logos. The logo
+   gets a height from its aspect ratio (equal area), so wide and tall logos
+   look the same size. SVG is used as is, raster logos are served as WebP
+   transforms with a srcset (1x to 3x of the shown width, never larger
+   than the original). With a URL the cell is a link that opens in a new
+   tab ("(öffnet in neuem Tab)" for screen readers), otherwise a span.
+   Props: image (asset, required), name (alt text, falls back to the asset
+          title), url, variant (wall|footer, size and cell style in app.css)
+   ========================================================================= #}
+
+{#- Equal area of a square with this edge, clamped to min–max height #}
+{%- set scales = {
+    wall: { edge: 56, min: 24, max: 64 },
+    footer: { edge: 44, min: 20, max: 52 },
+} -%}
+{%- set variant = (variant ?? 'wall') in scales|keys ? variant : 'wall' -%}
+{%- set scale = scales[variant] -%}
+
+{%- set name = (name ?? null) ?: image.title -%}
+{%- set ratio = (image.width and image.height) ? image.width / image.height : 2 -%}
+{%- set height = max(scale.min, min(scale.max, (scale.edge * scale.edge / ratio) ** 0.5))|round -%}
+{%- set width = (height * ratio)|round -%}
+
+{%- if image.extension|lower == 'svg' %}
+    {%- set picture = tag('img', {
+        src: image.url,
+        alt: name,
+        width: width,
+        height: height,
+        loading: 'lazy',
+        decoding: 'async',
+    }) -%}
+{%- else %}
+    {%- set sizes = [1, 2, 3]
+        |map(factor => width * factor)
+        |filter(size => size <= max(image.width, width)) -%}
+    {%- set picture = tag('img', {
+        src: image.getUrl({ width: sizes|last, format: 'webp', mode: 'fit', quality: 90 }),
+        srcset: sizes|map(size => image.getUrl({ width: size, format: 'webp', mode: 'fit', quality: 90 }) ~ ' ' ~ size ~ 'w')|join(', '),
+        sizes: width ~ 'px',
+        alt: name,
+        width: width,
+        height: height,
+        loading: 'lazy',
+        decoding: 'async',
+    }) -%}
+{%- endif %}
+
+{%- if url ?? false %}
+    <a href="{{ url }}" target="_blank" rel="noopener noreferrer" class="logo-cell logo-cell--{{ variant }} logo-cell--link" style="--logo-h: {{ height }}px">
+        {{- picture|raw }}<span class="sr-only"> (öffnet in neuem Tab)</span>
+    </a>
+{%- else %}
+    <span class="logo-cell logo-cell--{{ variant }}" style="--logo-h: {{ height }}px">{{ picture|raw }}</span>
+{%- endif %}
