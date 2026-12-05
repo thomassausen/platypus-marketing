@@ -28,6 +28,7 @@
     --color-petrol-trace: #EEF5F6;
     --color-petrol-deep: #5F9AA4;
     --color-petrol-ink: #37707A;
+    --color-petrol-dark: #2B5F68; /* text shade for step 3: white 7.14 : 1 */
     --color-stone: #DCCFB9;
     --color-stone-light: #EFE9E0;
     --color-beige: #F0EDE6;
@@ -59,12 +60,18 @@
 
     /* Package building blocks (CD v1.1 "Unterscheiden über Abstufung"):
        categories of one meaning are told apart by the steps of one colour.
-       Result n of the method = petrol step n; a package takes the step of
-       its newest building block (Origo 1, Compass 2, Nexus 3). Every
-       package graphic reads these tokens (bg-step-n, border-step-n). */
+       Result n of the method = step n; a package takes the step of its
+       newest building block (Origo 1, Compass 2, Nexus 3). Step 3 is petrol
+       dark with white text: ink on petrol deep read poorly (decision
+       05.12.2026). Every
+       package graphic uses the .step-n classes below (surface, text and
+       edge in one place) or these tokens. */
     --color-step-1: var(--color-petrol-light);
     --color-step-2: var(--color-petrol);
-    --color-step-3: var(--color-petrol-deep);
+    --color-step-3: var(--color-petrol-dark);
+    --color-on-step-1: var(--color-ink);
+    --color-on-step-2: var(--color-ink);
+    --color-on-step-3: var(--color-white);
     --color-step-edge: var(--color-petrol-deep);
 
     /* Type scale of CD v1.1, chapter 04 (desktop values; ≤ 720 px see below).
@@ -208,6 +215,7 @@
        statHero = cases, profileHero = profile. */
     .hero {
         --hero-surface: var(--color-mist);
+        --hero-on-surface: var(--color-ink);
         --hero-accent: currentcolor;
     }
 
@@ -219,19 +227,49 @@
         --hero-surface: var(--color-plum-mist);
     }
 
-    /* Hero package surfaces: the petrol step of the package (packageAccent
-       light|base|deep, empty = position). Text stays ink; ink-muted fails
-       on the base and deep steps (3.33 and 1.94 : 1). */
+    /* Step surfaces: surface, text colour and edge of building block /
+       package step n. Text is ink on steps 1 and 2 and white on step 3
+       (petrol dark); never ink-muted or opacity on a step surface. Do not add a
+       text-* or border-colour utility next to .step-n, it would win. */
+    .step-1 {
+        background-color: var(--color-step-1);
+        border-color: var(--color-step-edge);
+        color: var(--color-on-step-1);
+    }
+
+    .step-2 {
+        background-color: var(--color-step-2);
+        border-color: var(--color-step-edge);
+        color: var(--color-on-step-2);
+    }
+
+    .step-3 {
+        background-color: var(--color-step-3);
+        border-color: var(--color-step-3);
+        color: var(--color-on-step-3);
+    }
+
+    /* The gold focus ring becomes white on step 3 (7.14 : 1; gold 3.24) */
+    .step-3 :focus-visible,
+    .hero--package-deep :focus-visible {
+        outline-color: var(--color-white);
+    }
+
+    /* Hero package surfaces: the step of the package (packageAccent
+       light|base|deep, empty = position), text in the step's text colour */
     .hero--package-light {
         --hero-surface: var(--color-step-1);
+        --hero-on-surface: var(--color-on-step-1);
     }
 
     .hero--package-base {
         --hero-surface: var(--color-step-2);
+        --hero-on-surface: var(--color-on-step-2);
     }
 
     .hero--package-deep {
         --hero-surface: var(--color-step-3);
+        --hero-on-surface: var(--color-on-step-3);
     }
 
     /* Sentence accent (CD v1.1, ch. 04): text colour of *…* in an Inter
