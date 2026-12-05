@@ -8,8 +8,9 @@ use craft\fieldlayoutelements\CustomField;
 use craft\fields\Dropdown;
 
 /**
- * Adds the `packageAccent` dropdown (CD meaning colour of a package hero) and
- * appends it to the first tab of the `package` entry type.
+ * Adds the `packageAccent` dropdown (petrol step of a package hero, CD
+ * "Unterscheiden über Abstufung": light, base, deep) and appends it to the
+ * first tab of the `package` entry type.
  *
  * Idempotent: an existing field or layout element is left untouched, other
  * fields and tabs of the layout are kept, and no entry is resaved (the
@@ -89,14 +90,14 @@ class m261204_233057_add_package_accent_field extends Migration
             'uid' => self::FIELD_UID,
             'name' => 'Paket-Farbe',
             'handle' => 'packageAccent',
-            'instructions' => 'Bedeutungsfarbe der Hero-Fläche (CD Kap. 03). Leer: nach Position, 1 Petrol, 2 Stein, 3 Koralle.',
+            'instructions' => 'Petrol-Stufe der Hero-Fläche (CD: Unterscheiden über Abstufung). Leer: nach Position, Paket 1 hell, Paket 2 Petrol, ab Paket 3 tief.',
             'searchable' => false,
             'translationMethod' => 'none',
             'options' => [
                 ['label' => 'Automatisch (nach Position)', 'value' => '', 'default' => true],
-                ['label' => 'Petrol', 'value' => 'petrol', 'default' => false],
-                ['label' => 'Stein', 'value' => 'stein', 'default' => false],
-                ['label' => 'Koralle', 'value' => 'koralle', 'default' => false],
+                ['label' => 'Petrol hell', 'value' => 'light', 'default' => false],
+                ['label' => 'Petrol', 'value' => 'base', 'default' => false],
+                ['label' => 'Petrol tief', 'value' => 'deep', 'default' => false],
             ],
         ]);
 

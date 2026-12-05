@@ -1,4 +1,4 @@
-dateModified: 1796428211
+dateModified: 1796433384
 elementSources:
   craft\elements\Entry:
     -
@@ -436,7 +436,7 @@ fields:
   6f5c2588-63bb-415e-936a-91d5e7c08694: # Paket-Farbe
     columnSuffix: null
     handle: packageAccent
-    instructions: 'Bedeutungsfarbe der Hero-Fläche (CD Kap. 03). Leer: nach Position, 1 Petrol, 2 Stein, 3 Koralle.'
+    instructions: 'Petrol-Stufe der Hero-Fläche (CD: Unterscheiden über Abstufung). Leer: nach Position, Paket 1 hell, Paket 2 Petrol, ab Paket 3 tief.'
     name: Paket-Farbe
     searchable: false
     settings:
@@ -457,10 +457,21 @@ fields:
           __assoc__:
             -
               - label
+              - 'Petrol hell'
+            -
+              - value
+              - light
+            -
+              - default
+              - false
+        -
+          __assoc__:
+            -
+              - label
               - Petrol
             -
               - value
-              - petrol
+              - base
             -
               - default
               - false
@@ -468,21 +479,10 @@ fields:
           __assoc__:
             -
               - label
-              - Stein
+              - 'Petrol tief'
             -
               - value
-              - stein
-            -
-              - default
-              - false
-        -
-          __assoc__:
-            -
-              - label
-              - Koralle
-            -
-              - value
-              - koralle
+              - deep
             -
               - default
               - false
