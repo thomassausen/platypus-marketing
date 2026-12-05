@@ -22,7 +22,9 @@
           cases|profile, sets hero--section-{section}), kicker, kickerUrl, heading,
           subline, highlight (bool, render *…* as accent), number,
           surface (classes of the stage, variant case), utilities.
-   Blocks: before, decoration, kicker, body, aside, after
+   Blocks: before, decoration, kicker, statementAside (home/intro only:
+           next to the h1 from desktop, below the lead before), body,
+           aside, after
    ========================================================================= #}
 
 {%- set variant = variant ?? 'cases' -%}
@@ -83,10 +85,16 @@
             {%- if statement %}
                 {#- Statement with a multi-line lead below (lead token), 40px apart,
                     both on one edge #}
-                <div class="flex flex-col gap-8 phablet:gap-10">
+                {#- A statement aside (e.g. the process map) sits next to the h1,
+                    centred on its height, from desktop; below it follows the lead #}
+                {%- set statementAside = block('statementAside') is defined ? block('statementAside')|trim : '' -%}
+                <div class="{{ statementAside ? 'grid gap-y-8 phablet:gap-y-10 desktop:grid-cols-[minmax(0,1fr)_minmax(0,480px)] desktop:gap-x-12' : 'flex flex-col gap-8 phablet:gap-10' }}">
                     <h1 class="{{ headings[variant] }}">{{ title }}</h1>
                     {%- if subline ?? null %}
                         <p class="max-w-[640px] text-lead">{{ subline }}</p>
+                    {%- endif %}
+                    {%- if statementAside %}
+                        <div class="min-w-0 desktop:col-start-2 desktop:row-start-1 desktop:self-center">{{ statementAside|raw }}</div>
                     {%- endif %}
                 </div>
             {%- else %}

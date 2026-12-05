@@ -212,7 +212,7 @@ Jeder Bereich hat im ersten Bildschirm einen eigenen visuellen Anker. Die Farben
 | Bereich | Anker | Umsetzung |
 |---|---|---|
 | Start | Graue Bühne, Navy-Karte | unverändert |
-| Angebot | Prozesslandkarte rechts im Hero | `_components/hero/processMap.twig`: Kreis = Auftakt, Quadrat = Input der Kundin, Sechseck = Analyse, Raute in Gold = Entscheidung, Dokument = Report (Doppelring = Workshop vorhanden, ohne Station). Linie je Phase in petrol, petrol-deep, petrol-ink. Gold nur an der Entscheidung. Stationen aus dem Block „Projektablauf“ derselben Seite, Form nach Position. Text und „Zu den Paketen“ stehen unter der Bühne, bündig zur Textkante. |
+| Angebot | Prozesslandkarte neben dem Statement, 480 px breit und zur Höhe des Statements zentriert (unter 1101 px unter dem Lead) | `_components/hero/processMap.twig`, gezeichnet im Maßstab 1 : 1: Titel in `small` (16 px), Nummern in `label` (14 px), Linie 6 px, Formen etwa 1,7-mal so groß wie im ersten Entwurf. Die Beschriftungen stehen abwechselnd über und unter der Linie, „Ergebnis und Übergabe“ zweizeilig. Formen: Kreis = Auftakt, Quadrat = Input der Kundin, Sechseck = Analyse, Raute in Gold = Entscheidung, Dokument = Report (Doppelring = Workshop vorhanden, ohne Station). Linie je Phase in petrol, petrol-deep, petrol-ink. Gold nur an der Entscheidung. Stationen aus dem Block „Projektablauf“ derselben Seite, Form nach Position. Text und „Zu den Paketen“ stehen unter der Bühne, bündig zur Textkante. |
 | Pakete | Paketfläche in der Hell-Stufe, große Ziffer | aus Teil 2 |
 | Cases | Bühne in Petrol-Hell #D6E5E8 | `hero--section-cases` |
 | Case-Detail | Case-Farbe (`heroColor`) | unverändert |

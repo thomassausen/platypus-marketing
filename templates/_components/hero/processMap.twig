@@ -26,14 +26,14 @@
 {%- set strokes = { petrol: 'stroke-petrol', 'petrol-deep': 'stroke-petrol-deep', 'petrol-ink': 'stroke-petrol-ink' } -%}
 {%- set fills = { petrol: 'bg-petrol', 'petrol-deep': 'bg-petrol-deep', 'petrol-ink': 'bg-petrol-ink' } -%}
 
-{#- Shape markup around (0,0), about 36px wide #}
+{#- Shape markup around (0,0), about 56-66px wide #}
 {%- set shapes = {
-    start: '<circle r="16"/>',
-    input: '<rect x="-15" y="-15" width="30" height="30"/>',
-    analysis: '<polygon points="0,-18 15.6,-9 15.6,9 0,18 -15.6,9 -15.6,-9"/>',
-    decision: '<polygon points="0,-20 20,0 0,20 -20,0"/>',
-    workshop: '<circle r="17"/><circle r="10"/>',
-    report: '<path d="M-13-17h17l9 9v25h-26z M4-17v9h9"/>',
+    start: '<circle r="27"/>',
+    input: '<rect x="-24" y="-24" width="48" height="48"/>',
+    analysis: '<polygon points="0,-29 25.1,-14.5 25.1,14.5 0,29 -25.1,14.5 -25.1,-14.5"/>',
+    decision: '<polygon points="0,-33 33,0 0,33 -33,0"/>',
+    workshop: '<circle r="28"/><circle r="17"/>',
+    report: '<path d="M-20-26h26l14 14v38h-40z M6-26v14h14"/>',
 } -%}
 
 {%- set count = steps|length -%}
@@ -41,10 +41,15 @@
 {%- if count %}
     {%- set id = 'process-map-' ~ random() -%}
     <div class="{{ ['w-full', utilities ?? null]|filter|join(' ') }}">
-        {#- Line graphic, from 720px #}
-        {%- set width = 400 -%}
-        {%- set step = width / count -%}
-        <svg viewBox="0 0 {{ width }} 280" class="block h-auto w-full max-w-[440px] overflow-visible max-[45rem]:hidden" role="img" aria-labelledby="{{ id }}">
+        {#- Line graphic, from 720px. Drawn at 480px: at that width one SVG
+            unit is one pixel, so labels render in the small (16px) and
+            label (14px) tokens. #}
+        {%- set width = 480 -%}
+        {%- set height = 216 -%}
+        {%- set inset = 8 -%}
+        {%- set lineY = 106 -%}
+        {%- set step = (width - 2 * inset) / count -%}
+        <svg viewBox="0 0 {{ width }} {{ height }}" width="{{ width }}" height="{{ height }}" class="block h-auto w-full max-w-[480px] overflow-visible max-[45rem]:hidden" role="img" aria-labelledby="{{ id }}">
             <title id="{{ id }}">{{ heading ?? '' }}</title>
             {#- Phase bands: each phase runs from half a step before its first
                 station to half a step after its last one #}
@@ -52,24 +57,25 @@
                 {%- set indexes = [] -%}
                 {%- for index in 0..(count - 1) %}{% if (phases[index] ?? 3) == phase %}{% set indexes = indexes|merge([index]) %}{% endif %}{% endfor -%}
                 {%- if indexes|length %}
-                    <line x1="{{ indexes|first * step }}" x2="{{ (indexes|last + 1) * step }}" y1="140" y2="140" stroke-width="4" class="{{ strokes[phaseColors[phase]] }}"/>
+                    <line x1="{{ inset + indexes|first * step }}" x2="{{ inset + (indexes|last + 1) * step }}" y1="{{ lineY }}" y2="{{ lineY }}" stroke-width="6" class="{{ strokes[phaseColors[phase]] }}"/>
                 {%- endif %}
             {%- endfor %}
             {%- for item in steps %}
                 {%- set type = types[loop.index0] ?? 'start' -%}
-                {%- set x = (loop.index0 + 0.5) * step -%}
+                {%- set x = inset + (loop.index0 + 0.5) * step -%}
                 {%- set above = loop.index0 is even -%}
-                <g transform="translate({{ x }} 140)" stroke-width="2" class="stroke-ink {{ type == 'decision' ? 'fill-gold' : 'fill-white' }}">{{ shapes[type]|raw }}</g>
-                {#- Labels: up to two lines, alternating above / below #}
+                <g transform="translate({{ x }} {{ lineY }})" stroke-width="3" class="stroke-ink {{ type == 'decision' ? 'fill-gold' : 'fill-white' }}">{{ shapes[type]|raw }}</g>
+                {#- Labels: title (small) next to the line, number (label) beyond
+                    it; alternating above / below, long titles on two lines #}
                 {%- set words = item.title|split(' ') -%}
                 {%- set lines = words|length > 1 and item.title|length > 18 ? [words|slice(0, (words|length / 2)|round(0, 'ceil'))|join(' '), words|slice((words|length / 2)|round(0, 'ceil'))|join(' ')] : [item.title] -%}
-                <text x="{{ x }}" text-anchor="middle" class="fill-ink text-[14px] leading-none">
+                {%- set firstY = above ? lineY - 44 - (lines|length - 1) * 20 : lineY + 58 -%}
+                <text x="{{ x }}" text-anchor="middle" class="fill-ink text-small">
                     {%- for line in lines %}
-                        {%- set y = above ? 100 - (lines|length - loop.index) * 18 : 190 + loop.index0 * 18 -%}
-                        <tspan x="{{ x }}" y="{{ y }}">{{ line }}</tspan>
+                        <tspan x="{{ x }}" y="{{ firstY + loop.index0 * 20 }}">{{ line }}</tspan>
                     {%- endfor %}
                 </text>
-                <text x="{{ x }}" y="{{ above ? 100 - lines|length * 18 - 4 : 190 + lines|length * 18 + 8 }}" text-anchor="middle" class="fill-ink-muted text-[12px] font-bold tracking-[.12em]">{{ '%02d'|format(loop.index) }}</text>
+                <text x="{{ x }}" y="{{ above ? firstY - 24 : firstY + (lines|length - 1) * 20 + 24 }}" text-anchor="middle" class="fill-ink-muted text-label">{{ '%02d'|format(loop.index) }}</text>
             {%- endfor %}
         </svg>
 
