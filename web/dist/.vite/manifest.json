@@ -324,12 +324,12 @@
     "src": "src/fonts/open-sans-v44-latin-regular.woff2"
   },
   "src/js/app.js": {
-    "file": "assets/app-Dp_puoNW.js",
+    "file": "assets/app-rXrEcLqU.js",
     "name": "app",
     "src": "src/js/app.js",
     "isEntry": true,
     "css": [
-      "assets/app-BGL5l4Po.css"
+      "assets/app-9CgfsnT9.css"
     ],
     "assets": [
       "assets/inter-cyrillic-ext-300-normal-CgCALhwJ.woff2",

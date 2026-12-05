@@ -90,3 +90,32 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 });
 
+// Video lightbox: the play button opens the native dialog and starts the
+// video; Esc, the close button and a click on the backdrop close it. On
+// close the video pauses and focus returns to the play button.
+document.querySelectorAll('[data-video-open]').forEach((trigger) => {
+    const dialog = document.getElementById(trigger.dataset.videoOpen);
+    const video = dialog?.querySelector('video');
+
+    if (!dialog || !video || typeof dialog.showModal !== 'function') {
+        return;
+    }
+
+    trigger.addEventListener('click', () => {
+        dialog.showModal();
+        video.play().catch(() => {});
+    });
+
+    dialog.querySelector('[data-video-close]')?.addEventListener('click', () => dialog.close());
+
+    dialog.addEventListener('click', (event) => {
+        if (event.target === dialog) {
+            dialog.close();
+        }
+    });
+
+    dialog.addEventListener('close', () => {
+        video.pause();
+        trigger.focus();
+    });
+});

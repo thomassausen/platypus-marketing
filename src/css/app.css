@@ -620,6 +620,45 @@
         outline-offset: 2px;
     }
 
+    /* Video lightbox: native dialog without frame, close button above the
+       video; video at most 90vw wide and 90vh high (minus the close row) in
+       its own aspect ratio; dark navy backdrop; short fade when opening,
+       none with reduced motion. */
+    .video-dialog {
+        max-width: none;
+        max-height: none;
+        margin: auto;
+        padding: 0;
+        overflow: visible;
+        border: 0;
+        background: transparent;
+    }
+
+    .video-dialog video {
+        width: min(90vw, calc((90vh - 56px) * (var(--video-ratio))));
+        aspect-ratio: var(--video-ratio);
+    }
+
+    .video-dialog::backdrop {
+        background-color: rgb(24 32 61 / 90%);
+    }
+
+    .video-dialog[open] {
+        animation: video-dialog-in .2s ease-out;
+    }
+
+    @keyframes video-dialog-in {
+        from {
+            opacity: 0;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .video-dialog[open] {
+            animation: none;
+        }
+    }
+
     @media (width >= 37.5625rem) {
         .logo-cell--wall img,
         .logo-cell--footer img {

@@ -2,12 +2,16 @@
    Method teaser
    Grey box: label, heading, lead, round-arrow link; video (or image)
    next to a list with a petrol edge ("Danach wissen Sie, …").
-   Fields: subtitle, heading, lead, headLink, video, image, listTitle,
-           points (table: text)
+   Video: the page shows only the poster (image) as a play button; the
+   video sits in a native <dialog> (lightbox, app.js) and is not loaded
+   before it opens (preload none). Optional WebVTT subtitles.
+   Fields: subtitle, heading, lead, headLink, video, videoCaptions, image,
+           listTitle, points (table: text)
    ========================================================================= #}
 
 {%- set video = entry.video.one() ?? null -%}
 {%- set image = entry.image.one() ?? null -%}
+{%- set captions = (entry.videoCaptions ?? null) ? entry.videoCaptions.one() : null -%}
 {%- set points = (entry.points ?? [])|filter(row => row.text ?? false) -%}
 {%- set link = entry.headLink ?? null -%}
 {%- set mediaClass = 'block aspect-video w-full min-w-0 flex-[3_1_560px] rounded-[24px] bg-ground object-cover' -%}
@@ -39,9 +43,42 @@
         {%- if video or image or points|length %}
             <div class="flex flex-wrap items-center gap-8">
                 {%- if video %}
-                    <video controls preload="none" playsinline src="{{ video.url }}"
-                           {%- if image %} poster="{{ image.getUrl({ width: 1400, format: 'webp', quality: 82 }) }}"{% endif %}
-                           aria-label="{{ video.title }}" class="{{ mediaClass }}"></video>
+                    {%- set dialogId = 'video-' ~ entry.id -%}
+                    {%- set ratio = (video.width and video.height) ? video.width ~ ' / ' ~ video.height : '16 / 9' -%}
+                    {%- set poster = image ? image.getUrl({ width: 1600, format: 'webp', quality: 82 }) : null -%}
+                    <button type="button" class="group relative cursor-pointer overflow-hidden {{ mediaClass }}" data-video-open="{{ dialogId }}" aria-haspopup="dialog">
+                        {%- if image %}
+                            {{ tag('img', {
+                                src: poster,
+                                srcset: [800, 1200, 1600]|map(size => image.getUrl({ width: size, format: 'webp', quality: 82 }) ~ ' ' ~ size ~ 'w')|join(', '),
+                                sizes: '(width >= 56.3125rem) 60vw, 100vw',
+                                alt: '',
+                                width: 1600,
+                                height: 900,
+                                loading: 'lazy',
+                                class: 'absolute inset-0 size-full object-cover',
+                            }) }}
+                        {%- endif %}
+                        <span class="absolute top-1/2 left-1/2 flex size-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-navy text-white transition-colors phablet:size-20 duration-200 group-hover:bg-navy-deep motion-reduce:transition-none">
+                            {%- include '_partials/redesign/icon' with { name: 'play', utilities: 'size-6 translate-x-0.5 phablet:size-8' } only -%}
+                        </span>
+                        <span class="sr-only">Video abspielen: {{ video.title }}</span>
+                    </button>
+                    <dialog id="{{ dialogId }}" class="video-dialog" aria-label="{{ video.title }}" style="--video-ratio: {{ ratio }}">
+                        <div class="flex flex-col items-end gap-3">
+                            <button type="button" class="flex size-11 cursor-pointer items-center justify-center rounded-full bg-white text-ink hover:bg-ground" data-video-close autofocus>
+                                {%- include '_partials/redesign/icon' with { name: 'close' } only -%}
+                                <span class="sr-only">Video schließen</span>
+                            </button>
+                            <video controls playsinline preload="none" src="{{ video.url }}"
+                                   {%- if poster %} poster="{{ poster }}"{% endif %}
+                                   class="block bg-black">
+                                {%- if captions %}
+                                    <track kind="subtitles" src="{{ captions.url }}" srclang="de" label="Deutsch">
+                                {%- endif %}
+                            </video>
+                        </div>
+                    </dialog>
                 {%- elseif image %}
                     {{ tag('img', {
                         src: image.extension == 'svg' ? image.url : image.getUrl({ width: 1400, height: 788, mode: 'crop', format: 'webp', quality: 82 }),

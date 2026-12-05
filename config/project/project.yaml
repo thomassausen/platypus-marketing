@@ -1,4 +1,4 @@
-dateModified: 1796439765
+dateModified: 1796442621
 elementSources:
   craft\elements\Entry:
     -
@@ -1860,6 +1860,44 @@ fields:
     translationKeyFormat: null
     translationMethod: none
     type: craft\fields\Dropdown
+  a26cd083-3d0b-44be-bf20-e2bf6565761b: # Untertitel (WebVTT)
+    columnSuffix: null
+    handle: videoCaptions
+    instructions: 'Optional. Deutsche Untertitel als .vtt-Datei; im Player über „Untertitel“ einschaltbar.'
+    name: 'Untertitel (WebVTT)'
+    searchable: false
+    settings:
+      allowSelfRelations: false
+      allowSubfolders: false
+      allowUploads: true
+      allowedKinds:
+        - captionsSubtitles
+      branchLimit: null
+      defaultPlacement: end
+      defaultUploadLocationSource: 'volume:69e761d0-4b16-45a6-92c3-b605c43e4545' # Bilder
+      defaultUploadLocationSubpath: null
+      maintainHierarchy: false
+      maxRelations: 1
+      minRelations: null
+      previewMode: full
+      restrictFiles: true
+      restrictLocation: false
+      restrictedDefaultUploadSubpath: null
+      restrictedLocationSource: null
+      restrictedLocationSubpath: null
+      selectionLabel: 'Untertitel auswählen'
+      showSearchInput: true
+      showSiteMenu: false
+      showUnpermittedFiles: false
+      showUnpermittedVolumes: false
+      sources:
+        - 'volume:69e761d0-4b16-45a6-92c3-b605c43e4545' # Bilder
+      targetSiteId: null
+      validateRelatedElements: false
+      viewMode: list
+    translationKeyFormat: null
+    translationMethod: none
+    type: craft\fields\Assets
   b2b3b4b5-c6c7-4d8e-9f0a-1b2c3d4e5f6a: # Instagram
     columnSuffix: null
     handle: socialInstagram
@@ -2846,6 +2884,7 @@ meta:
     a3b4c5d6-e7f8-49a0-b1c2-d3e4f5a6b7c8: 'Blog Featured Image' # Blog Featured Image
     a3f58272-44c2-4243-ba06-e56a5d5678fd: Kartenfarbe # Kartenfarbe
     a7b8c9d0-e1f2-4345-a678-9abcdef01234: Footer # Footer
+    a26cd083-3d0b-44be-bf20-e2bf6565761b: 'Untertitel (WebVTT)' # Untertitel (WebVTT)
     a38b83cd-7ef0-45ae-9b83-00bd32d1d9ca: Platypus-Marketing # Platypus-Marketing
     a7821dce-ed24-419b-bae2-162a96bb6c90: 'Methode mit Video' # Methode mit Video
     aab96c5f-4250-4b65-aa7d-27e144ebb48d: Logowand # Logowand
