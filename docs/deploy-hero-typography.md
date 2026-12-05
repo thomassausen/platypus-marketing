@@ -8,7 +8,7 @@ Die Demo ist der Content-Master. **Keine lokale DB und keine lokalen Assets auf 
 
 - **Templates, CSS, Build (`web/dist`):** CD-v1.1-Schriftgrößen, gemeinsame Hero-Komponente, Hero-Varianten, Reflow unter 360 px. Teil 3: Bereichsflächen (Cases, Warum Platypus), Prozesslandkarte im Angebot, News-Aufmacher. Teil 3 braucht keine Datenbank- oder Project-Config-Änderung.
 - **Project Config:**
-  - Neues Feld `packageAccent` („Paket-Farbe“, Dropdown: Automatisch, Petrol, Stein, Koralle). UID `6f5c2588-63bb-415e-936a-91d5e7c08694`.
+  - Neues Feld `packageAccent` („Paket-Farbe“, Dropdown: Automatisch, Petrol hell, Petrol, Petrol tief). UID `6f5c2588-63bb-415e-936a-91d5e7c08694`.
   - Das Feld wird an den Tab „Übersicht“ des Entry Types `package` angehängt (Layout-Element `7a84c682-6615-4f94-baff-0dc67e1f5e90`). Andere Entry Types bleiben unberührt.
   - Option `petrol` des Felds `heroColor` heißt „Petrol“ statt „Petrol dunkel“. Der gespeicherte Wert `petrol` bleibt.
 - **Migration** `m261204_233057_add_package_accent_field`: Sie legt dasselbe an, falls die Project Config es nicht schon getan hat. Weil `craft up` die Project Config zuerst einspielt, überspringt sie sich auf der Demo.
@@ -76,9 +76,9 @@ Jeweils am Desktop (ab 1280 px) und am Smartphone (375 px), sonst im Browser bei
 | Seite | Worauf achten |
 |---|---|
 | Startseite `/` | Statement in Serif, darunter der Lead (20 px Light) mit Abstand; Navy-Karte rechts; Buttons bei 1440×800 ohne Scrollen sichtbar; Topbar einzeilig |
-| Angebot `/angebot` | Statement „Zahlen, Daten & Erfahrung.“ mit Lead darunter; rechts die Prozesslandkarte (fünf Formen auf einer Linie, nur die Raute in Gold); Text und „Zu den Paketen“ unter der Bühne. Bei 375 px: Stationen als senkrechte Liste |
-| Origo, Compass, Nexus `/angebot/…` | Fläche in Petrol-Hell, Stein-Hell, Koralle-Hell; große Ziffer 01/02/03 in Inter Light; Chips „Mit Platypus“ in der kräftigeren Paketfarbe |
-| Cases `/cases` | Bühne in hellem Petrol; vier Kennzahl-Kacheln über die volle Breite unter der Überschrift |
+| Angebot `/angebot` | „Was Sie mit Platypus bekommen“: Spaltenköpfe in drei Petrol-Stufen, Paketbalken in denselben Stufen darunter; mobil Spalten untereinander. Statement „Zahlen, Daten & Erfahrung.“ mit Lead darunter; rechts die Prozesslandkarte (fünf Formen auf einer Linie, nur die Raute in Gold); Text und „Zu den Paketen“ unter der Bühne. Bei 375 px: Stationen als senkrechte Liste |
+| Origo, Compass, Nexus `/angebot/…` | Fläche in Petrol-Hell, Petrol und Petrol-Tief; große Ziffer 01/02/03 in Inter Light; Chips „Mit Platypus“ je Baustein in dessen Petrol-Stufe |
+| Cases `/cases` | Bühne in hellem Stein, kein farbiger Satz-Akzent; vier Kennzahl-Kacheln über die volle Breite unter der Überschrift |
 | Case mit Hero-Farbe Petrol („Wenn die Kanzlei besser ist als ihr Ruf“) | Helles Petrol mit dunkler Schrift |
 | Ein Case mit Navy oder Pflaume | Weiße Schrift wie bisher |
 | Warum Platypus `/warum-platypus` | Bühne in Pflaume-Spur; Porträt größer, 4:5, gerundet; Text daneben (ab ca. 1120 px) |

@@ -181,12 +181,12 @@ Die Heros laufen über die gemeinsame Komponente `templates/_components/hero.twi
 | Stelle | CD-Regel | Umsetzung | Status |
 |---|---|---|---|
 | Paket-Hero: große Ziffer | höchstens ein Serif-Element pro Ansicht | Ziffer in Inter Light im Stil von `kennzahl` (96 px, mobil 64 px), `aria-hidden`. Serif bleibt nur der Claim. | gelöst (Entscheidung 05.12.2026) |
-| `packageAccent` | Bedeutungsfarben Petrol, Stein, Pflaume, Koralle | Nur Petrol, Stein und Koralle wählbar. Pflaume entfällt, weil Text und Navy-Button darauf nicht lesbar wären (Button ca. 2,1 : 1). | bewusst (Entscheidung 05.12.2026) |
+| `packageAccent` | Paketfarbe | Seit Teil 4 nur Petrol-Stufen: Automatisch (nach Position), Petrol hell, Petrol, Petrol tief (Werte `light`, `base`, `deep`). Die frühere Auswahl Petrol/Stein/Koralle entfällt. | CD-konform (05.12.2026) |
 | Satz-Akzent in Petrol und Koralle | Petrol ab 40 px in #5F9AA4, Koralle ab 32 px in #D48873 | Akzent-Textfarben über `--hero-accent`: Petrol → `petrol-ink` #37707A, Koralle → `coral-deep` #9C5240. Beide erreichen auf allen hellen Gründen über 4,5 : 1, deshalb ohne Mindestgröße. Flächenfarben bleiben unverändert. | bewusste Abweichung für Barrierefreiheit (Entscheidung 05.12.2026) |
 | Satz-Akzent in Pflaume und Stein | Pflaume ab 24 px, Stein nur auf Navy | Pflaume nach CD (h1 ist auch mobil 36 px). Stein fällt im Hero immer auf die Satzfarbe zurück. | nach CD |
 | Satz-Akzent in Gold | Gold als Akzentfarbe ab 40 px in #B48A3C | Gold ist als Satz-Akzent nicht vorgesehen. Gold bleibt den Ergebnis-Elementen vorbehalten (CD: „Gold markiert ausschließlich das Ergebnis“). Die Hero-Akzentlogik kennt kein Gold. Hinweis: Die `*…*`-Hervorhebung in Inhaltsblöcken außerhalb der Heros (`_partials/redesign/highlight.twig`) nutzt als Standard weiterhin Gold. Im aktuellen Inhalt kommt das nicht vor. | bewusst (Entscheidung 05.12.2026) |
 | Reflow unter 360 px (WCAG 1.4.10) | – | Unter 360 px Silbentrennung und Umbruch langer Wörter im ganzen Text, 16 statt 24 px seitlicher Seitenrand, 16 px seitlicher Innenabstand der Hero-Bühne, kleine Buttons dürfen umbrechen. Schriftgrößen bleiben bei den Tokens. Kein Überlauf auf allen 14 Seiten bei 320 px. | umgesetzt (05.12.2026) |
-| Paketflächen (Origo, Compass, Nexus) | Kapitelfläche in der Bedeutungsfarbe | Alle drei in der Hell-Stufe: petrol-hell #D6E5E8, stein-hell #EFE9E0, koralle-hell #ECC9C0; die Chips „Mit Platypus“ in der Basis-Stufe. Stein-Hell hebt sich mit 1,13 : 1 vom Seitengrund etwas stärker ab als die graue Bühne (1,10 : 1). | umgesetzt (Entscheidung 05.12.2026) |
+| Paketflächen (Origo, Compass, Nexus) | Unterscheiden über Abstufung | ~~Drei Bedeutungsfarben (Petrol, Stein, Koralle)~~ entfällt. Jetzt CD-konform als Stufen einer Farbe, siehe „Pakete als Abstufung (Teil 4)“. | CD-konform (05.12.2026) |
 | Kapitel-Ring im Paket-Hero | Kapitel-Ring oben rechts an Kapitelstarts | Entfällt. Die Paketnummer steht bereits groß als Ziffer und im Kicker („Paket 2“). | bewusst weggelassen (Entscheidung 05.12.2026) |
 | Start-Hero, erster Bildschirm | Bühne 48 px | Statement mit Lead (`lead`, 40 px Abstand) statt Typo-Dekor-Subline, Navy-Karte 360 statt 380 px mit Listentext `small`, Abstand Header → Bühne 32 statt 48 px (alle Heros). Bühnenhöhe 646 px ab 1200 px Breite; Buttons nebeneinander, Unterkante bei 782 px (1440×800 und 1728×837 im ersten Bildschirm). | umgesetzt (Entscheidung 05.12.2026) |
 | Satz-Akzent allgemein | Akzent über `*…*` in der Überschrift | In keiner Hero-Überschrift ist bisher ein Akzent markiert. Auf Startseite und Angebot (Serif-Statement) werden `*` ohne Farbe entfernt. | redaktionell |
@@ -213,8 +213,8 @@ Jeder Bereich hat im ersten Bildschirm einen eigenen visuellen Anker. Die Farben
 |---|---|---|
 | Start | Graue Bühne, Navy-Karte | unverändert |
 | Angebot | Prozesslandkarte neben dem Statement, 480 px breit und zur Höhe des Statements zentriert (unter 1101 px unter dem Lead) | `_components/hero/processMap.twig`, gezeichnet im Maßstab 1 : 1: Titel in `small` (16 px), Nummern in `label` (14 px), Linie 6 px, Formen etwa 1,7-mal so groß wie im ersten Entwurf. Die Beschriftungen stehen abwechselnd über und unter der Linie, „Ergebnis und Übergabe“ zweizeilig. Formen: Kreis = Auftakt, Quadrat = Input der Kundin, Sechseck = Analyse, Raute in Gold = Entscheidung, Dokument = Report (Doppelring = Workshop vorhanden, ohne Station). Linie je Phase in petrol, petrol-deep, petrol-ink. Gold nur an der Entscheidung. Stationen aus dem Block „Projektablauf“ derselben Seite, Form nach Position. Text und „Zu den Paketen“ stehen unter der Bühne, bündig zur Textkante. |
-| Pakete | Paketfläche in der Hell-Stufe, große Ziffer | aus Teil 2 |
-| Cases | Bühne in Petrol-Hell #D6E5E8 | `hero--section-cases` |
+| Pakete | Paketfläche in der Petrol-Stufe des Pakets, große Ziffer | Teil 4 |
+| Cases | Bühne in Stein-Hell #EFE9E0, kein Satz-Akzent | `hero--section-cases`; Petrol ist seit Teil 4 dem Angebot vorbehalten |
 | Case-Detail | Case-Farbe (`heroColor`) | unverändert |
 | News | Offener Kopf ohne Bühne, neuester Beitrag als Aufmacher | Aufmacher nur auf Seite 1 und pro Filter; die Liste lässt ihn aus, die Zählung läuft ab „Beitrag 2“ weiter; eine leere Liste entfällt. SVG-Grafiken stehen vollständig auf der Themenfläche, Fotos füllen das Feld. |
 | Warum Platypus | Bühne in Pflaume-Spur #EAE3E7 (`plum-mist`) | `hero--section-profile` |
@@ -225,11 +225,41 @@ Jeder Bereich hat im ersten Bildschirm einen eigenen visuellen Anker. Die Farben
 
 | Fläche | ink | ink-muted (Eyebrow, Rolle) | Akzent |
 |---|---|---|---|
-| Petrol-Hell #D6E5E8 | 12,36 : 1 | 4,74 : 1 | petrol-ink 4,32 : 1 (nur h1, große Schrift, Ziel 3 : 1) |
+| Stein-Hell #EFE9E0 (Cases) | 13,26 : 1 | 5,09 : 1 | kein Akzent |
 | Pflaume-Spur #EAE3E7 | 12,67 : 1 | 4,86 : 1 | Pflaume 3,88 : 1 (nur h1, große Schrift, Ziel 3 : 1) |
 
-**Abgrenzung:** Petrol-Hell hebt sich mit 1,21 : 1 vom Seitengrund ab. Die Petrol-Spur #EEF5F6 wäre mit 1,03 : 1 praktisch unsichtbar und wurde deshalb nicht genommen. Cases und Origo teilen sich damit dieselbe Flächenfarbe. Die Petrol-Kachel der Cases grenzt sich auf Petrol-Hell mit 1,42 : 1 ab.
+**Abgrenzung (Cases):** Stein-Hell hebt sich mit 1,13 : 1 vom Seitengrund ab. Die Stein-Spur #F9F6F2 liegt mit 1,006 : 1 praktisch auf dem Seitengrund und wurde deshalb nicht genommen (Screenshot-Vergleich 05.12.2026). Die Kacheln grenzen sich ab: Petrol 1,53 : 1, Koralle hell 1,27 : 1, Weiß 1,21 : 1. **Offen:** Die Petrol-Kachel der Cases ist noch Petrol, obwohl Petrol dem Angebot vorbehalten sein soll.
 
 **Prozesslandkarte, Barrierefreiheit:** Ab 720 px ist das SVG `role="img"` mit der Überschrift des Projektablaufs als Titel; die Stationen stehen zusätzlich als `<ol>` für Screenreader. Unter 720 px ist dieselbe Liste sichtbar, mit denselben Formen an einer senkrechten Linie. Die Phasenfarben der Linie tragen keine Information, die nicht auch im Text steht. Für sie gilt deshalb kein Mindestkontrast (petrol auf der Bühne 1,56 : 1).
 
 **Doppelung auf der Angebotsseite:** Die fünf Schritte stehen im Hero als Linie mit Formen und weiter unten im Block „Projektablauf“ als nummerierte Textkacheln mit Beschreibung. Die Darstellungen unterscheiden sich bereits, ein Umbau des Blocks ist nicht nötig.
+
+
+## Pakete als Abstufung einer Farbe (Teil 4)
+
+**CD-Regel:** Kategorien derselben Bedeutung werden über die Stufen einer Farbe unterschieden, nie über zusätzliche Buntfarben. Die Kundin hat sich ausdrücklich darauf bezogen. Die Drei-Farben-Lösung aus Teil 2 (Petrol, Stein, Koralle) entfällt. Die Pakete sind jetzt CD-konform (Entscheidung 05.12.2026).
+
+**Prinzip „Baustein = Stufe“:** Ergebnis 1 Klarheit = Petrol-Hell #D6E5E8, Ergebnis 2 Leitplanken = Petrol #A3C5CB, Ergebnis 3 Roadmap = Petrol-Tief #5F9AA4. Jedes Paket hat die Stufe seines neuesten Bausteins: Origo hell, Compass Petrol, Nexus tief.
+
+**Zentrale Zuordnung:** In `src/css/app.css` stehen die Tokens `--color-step-1`, `--color-step-2` und `--color-step-3` sowie `--color-step-edge` (Kontur, Petrol-Tief). Alle Paketgrafiken nutzen nur diese Tokens: Hero (`hero--package-light|base|deep`), Chips, Paketübersicht, Paketkarten und die Paket-Teaser auf der Startseite.
+
+| Stelle | Umsetzung |
+|---|---|
+| Paket-Heros | Fläche in der Stufe des Pakets, alle Texte in ink |
+| Chips „Mit Platypus“ | Baustein n in Stufe n mit Kontur in Petrol-Tief. Sie liegen auf der weißen Karte, nicht auf der Fläche; Chip und Fläche stoßen also nie aneinander. |
+| „Was Sie mit Platypus bekommen“, Spalten | Kopf (Ergebnis n, Titel, Unterzeile) vollflächig in Stufe n, Text in ink. Listen darunter in Petrol-Spur #EEF5F6 (ink 14,49 : 1). „Danach“ bleibt gestrichelt ohne Fläche. |
+| „Was Sie mit Platypus bekommen“, Paketbalken | Ein Segment je Baustein in dessen Stufe. Die Segmente liegen im Subgrid der Spalten, ihre Lücken also exakt unter den Spaltenlücken; die Farbe läuft senkrecht von Kopf bis Balken durch. Gold-Übergabepunkt und Legende (drei Stufen-Kästchen) bleiben. |
+| Mobil (unter 1101 px) | Statt seitlich zu scrollen stehen die Spalten als Karten untereinander, Kopf-Fläche bleibt. Darunter je Paket ein Balken aus vier gleich breiten Feldern: die Stufen der enthaltenen Bausteine, der Rest und „Danach“ gestrichelt; der Umfang als Text darunter. |
+| Paketkarten | Fortschrittsstriche in den Stufen 1–3, offene Striche nur als Kontur |
+
+**Kontraste auf den Stufen:**
+
+| Stufe | ink | ink-muted | Navy-Button (Fläche) |
+|---|---|---|---|
+| Petrol-Hell #D6E5E8 | 12,36 : 1 | 4,74 : 1 | 7,91 : 1 |
+| Petrol #A3C5CB | 8,69 : 1 | 3,33 : 1 (zu wenig) | 5,56 : 1 |
+| Petrol-Tief #5F9AA4 | 5,06 : 1 | 1,94 : 1 (zu wenig) | 3,24 : 1 |
+
+ink-muted erreicht auf Petrol und Petrol-Tief kein AA. Auf allen Stufen-Flächen steht deshalb ink (Paket-Hero, Spaltenköpfe). Der Navy-Button erfüllt auf Petrol-Tief die 3 : 1 für Bedienelemente.
+
+**Feld `packageAccent`:** Optionen Automatisch (nach Position), Petrol hell, Petrol, Petrol tief. Das Feld war noch nicht ausgerollt. Migration und Project Config sind deshalb neu erzeugt, mit derselben Feld- und Layout-UID. Demo-Ablauf erneut lokal getestet: Elemente, Element-Sites, Einträge und Queue unverändert, nur das Paket-Layout bekommt das Feld.
