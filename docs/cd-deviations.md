@@ -248,8 +248,8 @@ Jeder Bereich hat im ersten Bildschirm einen eigenen visuellen Anker. Die Farben
 | Paket-Heros | Fläche in der Stufe des Pakets, alle Texte in ink |
 | Chips „Mit Platypus“ | Baustein n in Stufe n mit Kontur in Petrol-Tief. Sie liegen auf der weißen Karte, nicht auf der Fläche; Chip und Fläche stoßen also nie aneinander. |
 | „Was Sie mit Platypus bekommen“, Spalten | Kopf (Ergebnis n, Titel, Unterzeile) vollflächig in Stufe n, Text in ink. Listen darunter in Petrol-Spur #EEF5F6 (ink 14,49 : 1). „Danach“ bleibt gestrichelt ohne Fläche. |
-| „Was Sie mit Platypus bekommen“, Paketbalken | Ein Segment je Baustein in dessen Stufe. Die Segmente liegen im Subgrid der Spalten, ihre Lücken also exakt unter den Spaltenlücken; die Farbe läuft senkrecht von Kopf bis Balken durch. Gold-Übergabepunkt und Legende (drei Stufen-Kästchen) bleiben. |
-| Mobil (unter 1101 px) | Statt seitlich zu scrollen stehen die Spalten als Karten untereinander, Kopf-Fläche bleibt. Darunter je Paket ein Balken aus vier gleich breiten Feldern: die Stufen der enthaltenen Bausteine, der Rest und „Danach“ gestrichelt; der Umfang als Text darunter. |
+| „Was Sie mit Platypus bekommen“, Paketbalken | Ein durchgehender Balken je Paket in **einer** Farbe: der Stufe des Pakets (Origo step-1, Compass step-2, Nexus step-3), Beschriftung in ink. Länge, Gold-Übergabepunkt und der gestrichelte Teil „übernimmt Ihr Team“ wie vor Teil 4. Legende (drei Stufen-Kästchen) bleibt. (Segmente je Baustein verworfen, 05.12.2026.) |
+| Mobil (unter 1101 px) | Statt seitlich zu scrollen stehen die Spalten als Karten untereinander, Kopf-Fläche bleibt. Darunter je Paket ein Balken aus vier gleich breiten Feldern: ein einfarbiger Balken in der Stufe des Pakets über die enthaltenen Bausteine, der Rest gestrichelt; der Umfang als Text darunter. |
 | Paketkarten | Fortschrittsstriche in den Stufen 1–3, offene Striche nur als Kontur |
 
 **Kontraste auf den Stufen:**
@@ -262,4 +262,13 @@ Jeder Bereich hat im ersten Bildschirm einen eigenen visuellen Anker. Die Farben
 
 ink-muted erreicht auf Petrol und Petrol-Tief kein AA. Auf allen Stufen-Flächen steht deshalb ink (Paket-Hero, Spaltenköpfe). Der Navy-Button erfüllt auf Petrol-Tief die 3 : 1 für Bedienelemente.
 
+**Regel für alle Stufen-Flächen** (Spaltenköpfe, Paketbalken, Chips, Paket-Heros): jeder Text in ink, kein ink-muted, kein Weiß, keine Opacity. Gemessen am 05.12.2026 per `getComputedStyle` (Vordergrund gegen den tatsächlichen Hintergrund), 113 Texte auf Startseite, Angebot und den drei Paketseiten bei 1440 und 375 px: alle ink, Opacity 1, kleinster Wert 5,06 : 1 (Petrol-Tief), also über 4,5 : 1. Dass „Roadmap“ im Spaltenkopf hell wirkt, liegt am Schnitt Inter Light (300) auf dem Mittelton, nicht an der Farbe.
+
 **Feld `packageAccent`:** Optionen Automatisch (nach Position), Petrol hell, Petrol, Petrol tief. Das Feld war noch nicht ausgerollt. Migration und Project Config sind deshalb neu erzeugt, mit derselben Feld- und Layout-UID. Demo-Ablauf erneut lokal getestet: Elemente, Element-Sites, Einträge und Queue unverändert, nur das Paket-Layout bekommt das Feld.
+
+
+### Redaktionshinweise
+
+- **Hero-Farbe „Petrol“ auf Case-Detailseiten** bleibt wählbar (Entscheidung 05.12.2026). Sie entspricht optisch der Fläche des Pakets Compass (Petrol #A3C5CB).
+- **Petrol-Kachel in den Cases-Kennzahlen** bleibt (Kennzahl = gemessen, Entscheidung 05.12.2026).
+- **Band „So läuft Ihr Projekt ab.“ auf `/angebot`** (Block processSteps) ist seit Beginn des Branches Petrol #A3C5CB, die CORE.Intelligence-Grafik darüber beige #F0EDE6. Beide sind durch Teil 3 und 4 unverändert (geprüft 05.12.2026 an Ganzseiten-Screenshots: Branch-Beginn, vor Teil 3, heute).

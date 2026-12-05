@@ -1,22 +1,44 @@
-# Deploy-Checkliste: Typografie (Teil 1) und Heros (Teil 2) auf die Demo
+# Deploy-Checkliste: Typografie und Heros (Teil 1 bis 4) auf die Demo
 
-Ziel: demo.platypus-marketing.de. Branch `feature/typography-hero-variants`.
+Ziel: demo.platypus-marketing.de. Branch `feature/typography-hero-variants`, Stand `fd658f0` und später.
 
-Die Demo ist der Content-Master. **Keine lokale DB und keine lokalen Assets auf die Demo übertragen.** Das neue Feld kommt ausschließlich über Project Config und Migration (`craft up`).
+Die Demo ist der Content-Master. **Keine lokale DB und keine lokalen Assets auf die Demo übertragen.** Das einzige neue Feld kommt ausschließlich über Project Config und Migration (`craft up`).
 
 ## Was der Deploy ändert
 
-- **Templates, CSS, Build (`web/dist`):** CD-v1.1-Schriftgrößen, gemeinsame Hero-Komponente, Hero-Varianten, Reflow unter 360 px. Teil 3: Bereichsflächen (Cases, Warum Platypus), Prozesslandkarte im Angebot, News-Aufmacher. Teil 3 braucht keine Datenbank- oder Project-Config-Änderung.
+| Teil | Inhalt | Datenbank / Project Config |
+|---|---|---|
+| 1 Typografie | CD-v1.1-Schriftgrößen über Tokens in allen Templates | keine |
+| 2 Heros | Gemeinsame Hero-Komponente, Varianten je Seite, Reflow unter 360 px, Start-Hero mit Lead | Feld `packageAccent`, Label der `heroColor`-Option `petrol` |
+| 3 Bereichsanker | Bühne Warum Platypus in Pflaume-Spur, Prozesslandkarte im Angebot-Hero, News-Aufmacher | **keine**, keine Migration |
+| 4 Pakete als Abstufung | Pakete in Petrol-Stufen (Hero, Chips, Paketübersicht, Paketkarten, Teaser), Cases-Bühne in Stein-Hell ohne Satz-Akzent | nur die Optionen von `packageAccent` (in derselben Migration wie Teil 2) |
+
+- **Templates, CSS, Build (`web/dist`):** alles aus der Tabelle. Keine neuen Abhängigkeiten.
 - **Project Config:**
-  - Neues Feld `packageAccent` („Paket-Farbe“, Dropdown: Automatisch, Petrol hell, Petrol, Petrol tief). UID `6f5c2588-63bb-415e-936a-91d5e7c08694`.
+  - Neues Feld `packageAccent` („Paket-Farbe“, Dropdown). UID `6f5c2588-63bb-415e-936a-91d5e7c08694`. Optionen:
+
+    | Label | Wert | Wirkung |
+    |---|---|---|
+    | Automatisch (nach Position) | leer (Standard) | Paket 1 Petrol-Hell, Paket 2 Petrol, ab Paket 3 Petrol-Tief |
+    | Petrol hell | `light` | Fläche Petrol-Hell #D6E5E8 |
+    | Petrol | `base` | Fläche Petrol #A3C5CB |
+    | Petrol tief | `deep` | Fläche Petrol-Tief #5F9AA4 |
+
+    Die früheren Entwurfs-Optionen Petrol/Stein/Koralle gibt es nicht mehr. Sie waren nie auf der Demo.
   - Das Feld wird an den Tab „Übersicht“ des Entry Types `package` angehängt (Layout-Element `7a84c682-6615-4f94-baff-0dc67e1f5e90`). Andere Entry Types bleiben unberührt.
   - Option `petrol` des Felds `heroColor` heißt „Petrol“ statt „Petrol dunkel“. Der gespeicherte Wert `petrol` bleibt.
-- **Migration** `m261204_233057_add_package_accent_field`: Sie legt dasselbe an, falls die Project Config es nicht schon getan hat. Weil `craft up` die Project Config zuerst einspielt, überspringt sie sich auf der Demo.
-- **Inhalte: keine Änderung.** Lokal getestet am 05.12.2026 auf dem importierten Demo-Stand vom 04.12.:
+- **Migration** `m261204_233057_add_package_accent_field` (die einzige des Branches): Sie legt dasselbe an, falls die Project Config es nicht schon getan hat. Weil `craft up` die Project Config zuerst einspielt, überspringt sie sich auf der Demo.
+- **Inhalte: keine Änderung.** Lokal getestet am 05.12.2026 auf dem importierten Demo-Stand vom 04.12., zuletzt nach Teil 4 mit den endgültigen Optionen:
   - `dateUpdated` aller 1786 Elemente und Element-Sites ist vorher und nachher gleich.
   - Die Queue bleibt leer, es werden also keine Einträge neu gespeichert.
   - Von 75 Field Layouts ändert sich nur das von `package`, und zwar nur um das eine neue Element.
 - **Sichtbare Folge im CP:** Pakete haben ein neues Feld „Paket-Farbe“, Standard „Automatisch“. Case-Seiten mit Hero-Farbe Petrol zeigen jetzt helles CD-Petrol mit dunkler Schrift.
+
+### Redaktionshinweis
+
+- **Hero-Farbe „Petrol“ bei Cases** bleibt wählbar. Sie entspricht optisch der Fläche von Compass (Petrol #A3C5CB). Wer einen Case in Petrol anlegt, sollte wissen, dass er dann wie das Angebot wirkt.
+- **„Paket-Farbe“** nur setzen, wenn die Stufe bewusst von der Position abweichen soll. Normalerweise auf „Automatisch“ lassen.
+- **Kennzahl-Kachel in Petrol auf `/cases`** ist beabsichtigt (Kennzahl = gemessen).
 
 ## 1. Vorher auf der Demo
 
@@ -43,7 +65,7 @@ Die Demo ist der Content-Master. **Keine lokale DB und keine lokalen Assets auf 
   ```bash
   php craft project-config/diff
   ```
-  Erwartet: nur das neue Feld `packageAccent`, das neue Element im Layout von `package` und das Label der `heroColor`-Option. Steht dort mehr, abbrechen.
+  Erwartet: nur das neue Feld `packageAccent` (mit den Optionen aus der Tabelle oben), das neue Element im Layout von `package` und das Label der `heroColor`-Option. Teil 1, 3 und 4 tauchen hier sonst nicht auf. Steht dort mehr, abbrechen.
 
 ## 3. Einspielen
 
@@ -75,17 +97,17 @@ Jeweils am Desktop (ab 1280 px) und am Smartphone (375 px), sonst im Browser bei
 
 | Seite | Worauf achten |
 |---|---|
-| Startseite `/` | Statement in Serif, darunter der Lead (20 px Light) mit Abstand; Navy-Karte rechts; Buttons bei 1440×800 ohne Scrollen sichtbar; Topbar einzeilig |
-| Angebot `/angebot` | „Was Sie mit Platypus bekommen“: Spaltenköpfe in drei Petrol-Stufen, Paketbalken in denselben Stufen darunter; mobil Spalten untereinander. Statement „Zahlen, Daten & Erfahrung.“ mit Lead darunter; rechts die Prozesslandkarte (fünf Formen auf einer Linie, nur die Raute in Gold); Text und „Zu den Paketen“ unter der Bühne. Bei 375 px: Stationen als senkrechte Liste |
+| Startseite `/` | Statement in Serif, darunter der Lead (20 px Light) mit Abstand; Navy-Karte rechts; Buttons bei 1440×800 ohne Scrollen sichtbar; Topbar einzeilig; Paket-Teaser mit Oberkante in den drei Petrol-Stufen |
+| Angebot `/angebot` | Hero: Statement „Zahlen, Daten & Erfahrung.“ mit Lead darunter; rechts die Prozesslandkarte, 480 px breit, mittig zur Höhe des Statements (fünf Formen auf einer Linie, nur die Raute in Gold); Text und „Zu den Paketen“ unter der Bühne. Bei 375 px: Stationen als senkrechte Liste. Weiter unten: CORE.Intelligence-Grafik beige, Band „So läuft Ihr Projekt ab.“ in Petrol (beides unverändert). „Was Sie mit Platypus bekommen“: Spaltenköpfe in drei Petrol-Stufen, Paketbalken in denselben Stufen direkt darunter; mobil Spalten untereinander und je Paket ein Balken aus vier Feldern |
 | Origo, Compass, Nexus `/angebot/…` | Fläche in Petrol-Hell, Petrol und Petrol-Tief; große Ziffer 01/02/03 in Inter Light; Chips „Mit Platypus“ je Baustein in dessen Petrol-Stufe |
-| Cases `/cases` | Bühne in hellem Stein, kein farbiger Satz-Akzent; vier Kennzahl-Kacheln über die volle Breite unter der Überschrift |
-| Case mit Hero-Farbe Petrol („Wenn die Kanzlei besser ist als ihr Ruf“) | Helles Petrol mit dunkler Schrift |
+| Cases `/cases` | Bühne in hellem Stein, kein farbiger Satz-Akzent; vier Kennzahl-Kacheln (Navy, Petrol, Koralle hell, Weiß) über die volle Breite unter der Überschrift |
+| Case mit Hero-Farbe Petrol („Wenn die Kanzlei besser ist als ihr Ruf“) | Petrol #A3C5CB mit dunkler Schrift (wie die Compass-Fläche, siehe Redaktionshinweis) |
 | Ein Case mit Navy oder Pflaume | Weiße Schrift wie bisher |
 | Warum Platypus `/warum-platypus` | Bühne in Pflaume-Spur; Porträt größer, 4:5, gerundet; Text daneben (ab ca. 1120 px) |
 | News `/blog` und ein Artikel | Neuester Beitrag als großer Aufmacher unter den Filtern, nicht noch einmal in der Liste; mit Filter der neueste Beitrag des Themas; Schriftgrößen größer, nichts läuft über |
 | Eine unbekannte URL | 404-Seite erscheint |
 
-- [ ] Im CP ein Paket öffnen: Feld „Paket-Farbe“ steht am Ende von „Übersicht“ und zeigt „Automatisch (nach Position)“. Nicht speichern, wenn nichts geändert werden soll.
+- [ ] Im CP ein Paket öffnen: Feld „Paket-Farbe“ steht am Ende von „Übersicht“, zeigt „Automatisch (nach Position)“ und bietet Petrol hell, Petrol und Petrol tief an. Nicht speichern, wenn nichts geändert werden soll.
 - [ ] Im CP einen Case öffnen: Hero-Farbe zeigt die Option „Petrol“.
 - [ ] Browser-Konsole ohne Fehler, CSS und Schriften laden (keine 404 auf `/dist/assets/…`).
 
