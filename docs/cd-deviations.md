@@ -245,10 +245,10 @@ Jeder Bereich hat im ersten Bildschirm einen eigenen visuellen Anker. Die Farben
 
 | Stelle | Umsetzung |
 |---|---|
-| Paket-Heros | Fläche in der Stufe des Pakets, alle Texte in ink |
-| Chips „Mit Platypus“ | Baustein n in Stufe n mit Kontur in Petrol-Tief. Sie liegen auf der weißen Karte, nicht auf der Fläche; Chip und Fläche stoßen also nie aneinander. |
-| „Was Sie mit Platypus bekommen“, Spalten | Kopf (Ergebnis n, Titel, Unterzeile) vollflächig in Stufe n, Text in ink. Listen darunter in Petrol-Spur #EEF5F6 (ink 14,49 : 1). „Danach“ bleibt gestrichelt ohne Fläche. |
-| „Was Sie mit Platypus bekommen“, Paketbalken | Ein durchgehender Balken je Paket in **einer** Farbe: der Stufe des Pakets (Origo step-1, Compass step-2, Nexus step-3), Beschriftung in ink. Länge, Gold-Übergabepunkt und der gestrichelte Teil „übernimmt Ihr Team“ wie vor Teil 4. Legende (drei Stufen-Kästchen) bleibt. (Segmente je Baustein verworfen, 05.12.2026.) |
+| Paket-Heros | Helle Bühne (Bühne-Grau). Kapitelblock in der Stufe des Pakets, nur mit der großen Ziffer 01/02/03 in ink. Kicker, Titel, Claim, Fließtext und Button auf der Bühne. |
+| Chips „Mit Platypus“ | Weißer Chip mit Kontur in Petrol-Tief; die Stufe des Bausteins nur als 8-px-Streifen links. Text auf Weiß. |
+| „Was Sie mit Platypus bekommen“, Spalten | Kopf = Farbblock in Stufe n mit der großen Ergebnisnummer (Kennzahl-Stil, ink), darunter Label, Titel und Unterzeile auf Petrol-Spur #EEF5F6. Listen ebenfalls auf Petrol-Spur. „Danach“ bleibt gestrichelt ohne Fläche. |
+| „Was Sie mit Platypus bekommen“, Paketbalken | Ein durchgehender Balken je Paket in **einer** Farbe: der Stufe des Pakets (Origo step-1, Compass step-2, Nexus step-3), **ohne Text** (Umfang nur für Screenreader). Länge, Gold-Übergabepunkt und der gestrichelte Teil „übernimmt Ihr Team“ mit seinem Text auf Weiß wie bisher. Legende (drei Stufen-Kästchen) bleibt. (Segmente je Baustein verworfen, 05.12.2026.) |
 | Mobil (unter 1101 px) | Statt seitlich zu scrollen stehen die Spalten als Karten untereinander, Kopf-Fläche bleibt. Darunter je Paket ein Balken aus vier gleich breiten Feldern: ein einfarbiger Balken in der Stufe des Pakets über die enthaltenen Bausteine, der Rest gestrichelt; der Umfang als Text darunter. |
 | Paketkarten | Fortschrittsstriche in den Stufen 1–3, offene Striche nur als Kontur |
 
@@ -260,11 +260,13 @@ Jeder Bereich hat im ersten Bildschirm einen eigenen visuellen Anker. Die Farben
 | Petrol #A3C5CB | 8,69 : 1 | 3,33 : 1 (zu wenig) | 5,56 : 1 |
 | Petrol-Tief #5F9AA4 | 5,06 : 1 | 1,94 : 1 (zu wenig) | 3,24 : 1 |
 
-ink-muted erreicht auf Petrol und Petrol-Tief kein AA. Auf allen Stufen-Flächen steht deshalb ink (Paket-Hero, Spaltenköpfe). Der Navy-Button erfüllt auf Petrol-Tief die 3 : 1 für Bedienelemente.
+**Prinzip (Entscheidung 05.12.2026, ersetzt die frühere Regel „Text in ink auf Stufen-Flächen“):** Die Stufenfarbe trägt nur große Ziffern und Formen, **nie Lesetext**. Lesetext steht immer auf heller Fläche (Bühne, Weiß, Petrol-Spur, Petrol-Hell). Grund: ink auf Petrol-Tief erfüllt mit 5,06 : 1 zwar AA, war aber kaum lesbar. Eine Umstellung von Stufe 3 auf Navy wurde verworfen: Navy ist Markenfarbe, Mengenverhältnis laut CD 5–10 %.
 
-**Regel für alle Stufen-Flächen** (Spaltenköpfe, Paketbalken, Chips, Paket-Heros): jeder Text in ink, kein ink-muted, kein Weiß, keine Opacity. Gemessen am 05.12.2026 per `getComputedStyle` (Vordergrund gegen den tatsächlichen Hintergrund), 113 Texte auf Startseite, Angebot und den drei Paketseiten bei 1440 und 375 px: alle ink, Opacity 1, kleinster Wert 5,06 : 1 (Petrol-Tief), also über 4,5 : 1. Dass „Roadmap“ im Spaltenkopf hell wirkt, liegt am Schnitt Inter Light (300) auf dem Mittelton, nicht an der Farbe.
+**Messung** (05.12.2026, `getComputedStyle`, Vordergrund gegen den tatsächlichen Hintergrund; Startseite, Angebot, drei Paketseiten, Cases, Warum Platypus, News; 1440 und 375 px): Auf Stufen-Flächen stehen nur noch die Ziffern 1/2/3 (Spaltenköpfe, 56 bzw. 44 px Light) und 01/02/03 (Kapitelblock, 96 bzw. 64 px Light), alle ink, kleinster Wert 5,06 : 1. Lesetext daneben: ink-muted auf Petrol-Spur 5,56 : 1, auf Weiß 6,14 : 1, auf Bühne-Grau 5,73 : 1; ink ab 13,54 : 1.
 
-**Feld `packageAccent`:** Optionen Automatisch (nach Position), Petrol hell, Petrol, Petrol tief. Das Feld war noch nicht ausgerollt. Migration und Project Config sind deshalb neu erzeugt, mit derselben Feld- und Layout-UID. Demo-Ablauf erneut lokal getestet: Elemente, Element-Sites, Einträge und Queue unverändert, nur das Paket-Layout bekommt das Feld.
+**Kapitelblock, zwei Varianten** (Prop `chapter` der Hero-Komponente, gesetzt in `templates/packages/_entry.twig`): `square` (Quadrat 152 px links oben, mobil 112 px; Standard) oder `column` (Spalte 168 px über die volle Hero-Höhe links, mobil ein Band oben). Bühne Bühne-Grau; Petrol-Spur wäre eine Zeile in `app.css` (`--hero-surface` in `.hero--package-*`). **Offen:** Entscheidung der Kundin zu Variante und Bühne.
+
+**Feld `packageAccent`:** steuert jetzt nur die Farbe des Kapitelblocks. Optionen Automatisch (nach Position), Petrol hell, Petrol, Petrol tief. Das Feld war noch nicht ausgerollt. Migration und Project Config sind deshalb neu erzeugt, mit derselben Feld- und Layout-UID. Demo-Ablauf erneut lokal getestet: Elemente, Element-Sites, Einträge und Queue unverändert, nur das Paket-Layout bekommt das Feld.
 
 
 ### Redaktionshinweise

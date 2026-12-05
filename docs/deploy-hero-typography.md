@@ -20,9 +20,9 @@ Die Demo ist der Content-Master. **Keine lokale DB und keine lokalen Assets auf 
     | Label | Wert | Wirkung |
     |---|---|---|
     | Automatisch (nach Position) | leer (Standard) | Paket 1 Petrol-Hell, Paket 2 Petrol, ab Paket 3 Petrol-Tief |
-    | Petrol hell | `light` | Fläche Petrol-Hell #D6E5E8 |
-    | Petrol | `base` | Fläche Petrol #A3C5CB |
-    | Petrol tief | `deep` | Fläche Petrol-Tief #5F9AA4 |
+    | Petrol hell | `light` | Kapitelblock Petrol-Hell #D6E5E8 |
+    | Petrol | `base` | Kapitelblock Petrol #A3C5CB |
+    | Petrol tief | `deep` | Kapitelblock Petrol-Tief #5F9AA4 |
 
     Die früheren Entwurfs-Optionen Petrol/Stein/Koralle gibt es nicht mehr. Sie waren nie auf der Demo.
   - Das Feld wird an den Tab „Übersicht“ des Entry Types `package` angehängt (Layout-Element `7a84c682-6615-4f94-baff-0dc67e1f5e90`). Andere Entry Types bleiben unberührt.
@@ -98,8 +98,8 @@ Jeweils am Desktop (ab 1280 px) und am Smartphone (375 px), sonst im Browser bei
 | Seite | Worauf achten |
 |---|---|
 | Startseite `/` | Statement in Serif, darunter der Lead (20 px Light) mit Abstand; Navy-Karte rechts; Buttons bei 1440×800 ohne Scrollen sichtbar; Topbar einzeilig; Paket-Teaser mit Oberkante in den drei Petrol-Stufen |
-| Angebot `/angebot` | Hero: Statement „Zahlen, Daten & Erfahrung.“ mit Lead darunter; rechts die Prozesslandkarte, 480 px breit, mittig zur Höhe des Statements (fünf Formen auf einer Linie, nur die Raute in Gold); Text und „Zu den Paketen“ unter der Bühne. Bei 375 px: Stationen als senkrechte Liste. Weiter unten: CORE.Intelligence-Grafik beige, Band „So läuft Ihr Projekt ab.“ in Petrol (beides unverändert). „Was Sie mit Platypus bekommen“: Spaltenköpfe in drei Petrol-Stufen, Paketbalken in denselben Stufen direkt darunter; mobil Spalten untereinander und je Paket ein Balken aus vier Feldern |
-| Origo, Compass, Nexus `/angebot/…` | Fläche in Petrol-Hell, Petrol und Petrol-Tief; große Ziffer 01/02/03 in Inter Light; Chips „Mit Platypus“ je Baustein in dessen Petrol-Stufe |
+| Angebot `/angebot` | Hero: Statement „Zahlen, Daten & Erfahrung.“ mit Lead darunter; rechts die Prozesslandkarte, 480 px breit, mittig zur Höhe des Statements (fünf Formen auf einer Linie, nur die Raute in Gold); Text und „Zu den Paketen“ unter der Bühne. Bei 375 px: Stationen als senkrechte Liste. Weiter unten: CORE.Intelligence-Grafik beige, Band „So läuft Ihr Projekt ab.“ in Petrol (beides unverändert). „Was Sie mit Platypus bekommen“: Spaltenköpfe mit Farbblock in drei Petrol-Stufen (nur die Ziffer), Text darunter hell; je Paket ein einfarbiger Balken ohne Text, „übernimmt Ihr Team“ gestrichelt mit Text; mobil Spalten untereinander und je Paket ein Balken aus vier Feldern |
+| Origo, Compass, Nexus `/angebot/…` | Helle Bühne; Kapitelblock links oben in Petrol-Hell, Petrol bzw. Petrol-Tief mit der großen Ziffer 01/02/03; Text und Button auf der Bühne; Chips weiß mit schmalem Stufen-Streifen links |
 | Cases `/cases` | Bühne in hellem Stein, kein farbiger Satz-Akzent; vier Kennzahl-Kacheln (Navy, Petrol, Koralle hell, Weiß) über die volle Breite unter der Überschrift |
 | Case mit Hero-Farbe Petrol („Wenn die Kanzlei besser ist als ihr Ruf“) | Petrol #A3C5CB mit dunkler Schrift (wie die Compass-Fläche, siehe Redaktionshinweis) |
 | Ein Case mit Navy oder Pflaume | Weiße Schrift wie bisher |
