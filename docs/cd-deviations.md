@@ -239,16 +239,16 @@ Jeder Bereich hat im ersten Bildschirm einen eigenen visuellen Anker. Die Farben
 
 **CD-Regel:** Kategorien derselben Bedeutung werden über die Stufen einer Farbe unterschieden, nie über zusätzliche Buntfarben. Die Kundin hat sich ausdrücklich darauf bezogen. Die Drei-Farben-Lösung aus Teil 2 (Petrol, Stein, Koralle) entfällt. Die Pakete sind jetzt CD-konform (Entscheidung 05.12.2026).
 
-**Prinzip „Baustein = Stufe“:** Ergebnis 1 Klarheit = Petrol-Hell #D6E5E8, Ergebnis 2 Leitplanken = Petrol #A3C5CB, Ergebnis 3 Roadmap = Petrol-Tief #5F9AA4. Jedes Paket hat die Stufe seines neuesten Bausteins: Origo hell, Compass Petrol, Nexus tief.
+**Prinzip „Baustein = Stufe“:** Ergebnis 1 Klarheit = Petrol-Hell #D6E5E8, Ergebnis 2 Leitplanken = Petrol #A3C5CB, Ergebnis 3 Roadmap = Petrol-Dunkel #2B5F68 (Textfassung, siehe unten). Jedes Paket hat die Stufe seines neuesten Bausteins: Origo hell, Compass Petrol, Nexus dunkel.
 
-**Zentrale Zuordnung:** In `src/css/app.css` stehen die Tokens `--color-step-1`, `--color-step-2` und `--color-step-3` sowie `--color-step-edge` (Kontur, Petrol-Tief). Alle Paketgrafiken nutzen nur diese Tokens: Hero (`hero--package-light|base|deep`), Chips, Paketübersicht, Paketkarten und die Paket-Teaser auf der Startseite.
+**Zentrale Zuordnung:** In `src/css/app.css` stehen die Tokens `--color-step-1`, `--color-step-2` und `--color-step-3` sowie `--color-on-step-1|2|3` (Textfarbe: ink, ink, Weiß) und `--color-step-edge` (Kontur, Petrol-Tief). Die Klassen `.step-1|2|3` setzen Fläche, Textfarbe und Kontur in einem. Alle Paketgrafiken nutzen nur diese Klassen und Tokens: Hero (`hero--package-light|base|deep`), Chips, Paketübersicht, Paketkarten und die Paket-Teaser auf der Startseite.
 
 | Stelle | Umsetzung |
 |---|---|
-| Paket-Heros | Fläche in der Stufe des Pakets, alle Texte in ink |
-| Chips „Mit Platypus“ | Baustein n in Stufe n mit Kontur in Petrol-Tief. Sie liegen auf der weißen Karte, nicht auf der Fläche; Chip und Fläche stoßen also nie aneinander. |
-| „Was Sie mit Platypus bekommen“, Spalten | Kopf (Ergebnis n, Titel, Unterzeile) vollflächig in Stufe n, Text in ink. Listen darunter in Petrol-Spur #EEF5F6 (ink 14,49 : 1). „Danach“ bleibt gestrichelt ohne Fläche. |
-| „Was Sie mit Platypus bekommen“, Paketbalken | Ein durchgehender Balken je Paket in **einer** Farbe: der Stufe des Pakets (Origo step-1, Compass step-2, Nexus step-3), Beschriftung in ink. Länge, Gold-Übergabepunkt und der gestrichelte Teil „übernimmt Ihr Team“ wie vor Teil 4. Legende (drei Stufen-Kästchen) bleibt. (Segmente je Baustein verworfen, 05.12.2026.) |
+| Paket-Heros | Fläche in der Stufe des Pakets, Texte in ink; bei Nexus alle Texte weiß, Button invers (weiß mit Navy-Text), Fokusring weiß |
+| Chips „Mit Platypus“ | Baustein n in Stufe n mit Kontur in Petrol-Tief (Stufe 3: Kontur in der Fläche, Text weiß). Sie liegen auf der weißen Karte, nicht auf der Fläche; Chip und Fläche stoßen also nie aneinander. |
+| „Was Sie mit Platypus bekommen“, Spalten | Kopf (Ergebnis n, Titel, Unterzeile) vollflächig in Stufe n, Text in ink, bei Ergebnis 3 weiß. Listen darunter in Petrol-Spur #EEF5F6 (ink 14,49 : 1). „Danach“ bleibt gestrichelt ohne Fläche. |
+| „Was Sie mit Platypus bekommen“, Paketbalken | Ein durchgehender Balken je Paket in **einer** Farbe: der Stufe des Pakets (Origo step-1 „Klarheit“, Compass step-2 „Klarheit + Leitplanken“, Nexus step-3 „Bis zur Roadmap“), Beschriftung in ink, bei Nexus weiß. Der weiße Übergabepunkt bleibt auf Petrol-Dunkel sichtbar (Weiß 7,14 : 1); ausgewählt Gold auf Petrol-Dunkel 3,24 : 1. Länge, Gold-Übergabepunkt und der gestrichelte Teil „übernimmt Ihr Team“ wie vor Teil 4. Legende (drei Stufen-Kästchen) bleibt. (Segmente je Baustein verworfen, 05.12.2026.) |
 | Mobil (unter 1101 px) | Statt seitlich zu scrollen stehen die Spalten als Karten untereinander, Kopf-Fläche bleibt. Darunter je Paket ein Balken aus vier gleich breiten Feldern: ein einfarbiger Balken in der Stufe des Pakets über die enthaltenen Bausteine, der Rest gestrichelt; der Umfang als Text darunter. |
 | Paketkarten | Fortschrittsstriche in den Stufen 1–3, offene Striche nur als Kontur |
 
@@ -258,13 +258,17 @@ Jeder Bereich hat im ersten Bildschirm einen eigenen visuellen Anker. Die Farben
 |---|---|---|---|
 | Petrol-Hell #D6E5E8 | 12,36 : 1 | 4,74 : 1 | 7,91 : 1 |
 | Petrol #A3C5CB | 8,69 : 1 | 3,33 : 1 (zu wenig) | 5,56 : 1 |
-| Petrol-Tief #5F9AA4 | 5,06 : 1 | 1,94 : 1 (zu wenig) | 3,24 : 1 |
+| Petrol-Dunkel #2B5F68 (Stufe 3) | Weiß 7,14 : 1 | – (nicht verwendet) | invers: weißer Button |
 
-ink-muted erreicht auf Petrol und Petrol-Tief kein AA. Auf allen Stufen-Flächen steht deshalb ink (Paket-Hero, Spaltenköpfe). Der Navy-Button erfüllt auf Petrol-Tief die 3 : 1 für Bedienelemente.
+ink-muted erreicht auf Petrol kein AA. Auf Stufe 1 und 2 steht deshalb ink.
 
-**Regel für alle Stufen-Flächen** (Spaltenköpfe, Paketbalken, Chips, Paket-Heros): jeder Text in ink, kein ink-muted, kein Weiß, keine Opacity. Gemessen am 05.12.2026 per `getComputedStyle` (Vordergrund gegen den tatsächlichen Hintergrund), 113 Texte auf Startseite, Angebot und den drei Paketseiten bei 1440 und 375 px: alle ink, Opacity 1, kleinster Wert 5,06 : 1 (Petrol-Tief), also über 4,5 : 1. Dass „Roadmap“ im Spaltenkopf hell wirkt, liegt am Schnitt Inter Light (300) auf dem Mittelton, nicht an der Farbe.
+**Petrol-Dunkel #2B5F68 als Textfassung für Stufe 3**, analog zu den CD-Textfassungen für Gold und Petrol (Entscheidung 05.12.2026). Vorher war Stufe 3 Petrol-Tief #5F9AA4 mit ink (5,06 : 1, AA, aber kaum lesbar). Navy wurde verworfen (Markenfarbe, Mengenverhältnis 5–10 %), ebenso ein Umbau ohne Text auf den Stufen. Token `--color-petrol-dark`; `--color-step-3` zeigt darauf. Petrol-Tief bleibt Kontur der Stufen 1 und 2 und Punktfarbe der Listen.
 
-**Feld `packageAccent`:** Optionen Automatisch (nach Position), Petrol hell, Petrol, Petrol tief. Das Feld war noch nicht ausgerollt. Migration und Project Config sind deshalb neu erzeugt, mit derselben Feld- und Layout-UID. Demo-Ablauf erneut lokal getestet: Elemente, Element-Sites, Einträge und Queue unverändert, nur das Paket-Layout bekommt das Feld.
+**Regel für alle Stufen-Flächen** (Spaltenköpfe, Paketbalken, Chips, Paket-Heros): Stufe 1 und 2 Text in ink, Stufe 3 Text in Weiß; kein ink-muted, keine Opacity. Fokusring auf Stufe 3 weiß statt gold (7,14 : 1; Gold hätte 3,24 : 1).
+
+**Messung** (05.12.2026, `getComputedStyle`, Vordergrund gegen den tatsächlichen Hintergrund; Startseite, Angebot, drei Paketseiten; 1440 und 375 px): 75 Texte, alle Opacity 1. Stufe 1: ink 12,36 : 1. Stufe 2: ink 8,69 : 1. Stufe 3: Weiß 7,14 : 1 (Hero-Ziffer, Kicker, Titel, Claim, Fließtext, Spaltenkopf Ergebnis 3, Balken „Bis zur Roadmap“, Chip „Roadmap · Mit Platypus“). Fokusring per Tastatur geprüft: im Nexus-Hero weiß, sonst gold.
+
+**Feld `packageAccent`:** Optionen Automatisch (nach Position), Petrol hell, Petrol, Petrol tief (ergibt jetzt Petrol-Dunkel #2B5F68; das Label ist unverändert, eine Umbenennung bräuchte Migration und Project Config). Das Feld war noch nicht ausgerollt. Migration und Project Config sind deshalb neu erzeugt, mit derselben Feld- und Layout-UID. Demo-Ablauf erneut lokal getestet: Elemente, Element-Sites, Einträge und Queue unverändert, nur das Paket-Layout bekommt das Feld.
 
 
 ### Redaktionshinweise
