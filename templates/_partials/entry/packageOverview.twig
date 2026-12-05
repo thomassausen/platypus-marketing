@@ -2,12 +2,13 @@
    Package overview
    Section head, comparison graphic and package cards. Building block n
    (result n) is petrol step n (bg-step-n, see app.css), so the colour runs
-   down each column: filled column head, lightly tinted list, then the
-   package bars as segments in the same steps, their gaps under the column
-   gaps (subgrid). From desktop: grid with one bar row per package
-   (clicking a package highlights its row and card). Below: columns as
-   stacked cards, then per package a bar of four slots (three steps plus
-   the dashed "Danach").
+   down each column: filled column head, lightly tinted list. Each
+   package bar is one continuous bar in the step of the package (its
+   newest building block: Origo 1, Compass 2, Nexus 3), label in ink.
+   From desktop: grid with one bar row per package (clicking a package
+   highlights its row and card). Below: columns as stacked cards, then per
+   package a four-slot bar (the package's step over its building blocks,
+   the rest dashed).
    Data comes from the "packages" structure; the last column ("Danach")
    from the block fields.
    Fields: anchor, subtitle, heading (*…* = petrol), lead, graphicTitle,
@@ -93,18 +94,16 @@
                         {%- endif %}
                     </div>
 
-                    {# One row per package: one segment per building block #}
+                    {# One row per package: one continuous bar in the package's step
+                       (step of its newest building block), label in ink #}
                     {%- for package in packages %}
                         {%- set row = loop.index + 2 -%}
                         <button type="button" class="flex min-h-16 cursor-pointer flex-col justify-center gap-[2px] pr-3 text-left text-ink transition-opacity" style="grid-column: 1; grid-row: {{ row }}" aria-pressed="false" data-package-pick="{{ loop.index }}" data-package-row="{{ loop.index }}">
                             <span class="text-label-s text-ink-muted">Paket {{ loop.index }}</span>
                             <span class="text-lead tracking-[.04em]">{{ package.title }}</span>
                         </button>
-                        <div class="relative grid grid-cols-subgrid transition-opacity" style="grid-column: 2 / span {{ loop.index }}; grid-row: {{ row }}" data-package-row="{{ loop.index }}">
-                            {%- for column in columns|slice(0, loop.index) %}
-                                <span class="min-h-16 rounded-[4px] border-[1.5px] border-step-edge {{ column.step }}" aria-hidden="true"></span>
-                            {%- endfor %}
-                            <span class="absolute inset-y-0 left-0 flex items-center pr-[30px] pl-4 text-small text-ink">{{ package.reach ?: package.stageName }}</span>
+                        <div class="relative flex min-h-16 items-center rounded-[4px] border-[1.5px] border-step-edge pr-[30px] pl-4 text-small text-ink transition-opacity {{ steps[min(loop.index, 3) - 1] }}" style="grid-column: 2 / span {{ loop.index }}; grid-row: {{ row }}" data-package-row="{{ loop.index }}">
+                            {{ package.reach ?: package.stageName }}
                             <span class="absolute top-1/2 -right-[11px] -mt-[11px] size-[22px] rounded-full border-[1.5px] border-ink bg-white transition-colors" data-package-dot="{{ loop.index }}"></span>
                         </div>
                         {%- if package.teamPart %}
@@ -158,10 +157,10 @@
                                 <span class="text-lead tracking-[.04em]">{{ package.title }}</span>
                             </span>
                             <span class="grid grid-cols-4 gap-[6px]" aria-hidden="true">
-                                {%- for column in columns %}
-                                    <span class="h-7 rounded-[4px] border-[1.5px] {{ column.number <= number ? 'border-step-edge ' ~ column.step : 'border-dashed border-steel' }}"></span>
+                                <span class="h-7 rounded-[4px] border-[1.5px] border-step-edge {{ steps[min(number, 3) - 1] }}" style="grid-column: span {{ min(number, 3) }}"></span>
+                                {%- for slot in (min(number, 3) + 1)..4 %}
+                                    <span class="h-7 rounded-[4px] border-[1.5px] border-dashed border-steel"></span>
                                 {%- endfor %}
-                                <span class="h-7 rounded-[4px] border-[1.5px] border-dashed border-steel"></span>
                             </span>
                             <span class="text-small">{{ package.reach ?: package.stageName }}{% if package.teamPart %} <span class="text-ink-muted">· {{ package.teamPart }}</span>{% endif %}</span>
                         </li>
