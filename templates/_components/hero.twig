@@ -18,7 +18,8 @@
    Props: variant, accent (sentence accent: petrol|koralle|pflaume|stein,
           sets hero--accent-{accent}; no gold, gold marks results only),
           packageColor (petrol|stein|koralle, sets
-          hero--package-{packageColor}), kicker, kickerUrl, heading,
+          hero--package-{packageColor}), section (site section colour:
+          cases|profile, sets hero--section-{section}), kicker, kickerUrl, heading,
           subline, highlight (bool, render *…* as accent), number,
           surface (classes of the stage, variant case), utilities.
    Blocks: before, decoration, kicker, body, aside, after
@@ -27,13 +28,14 @@
 {%- set variant = variant ?? 'cases' -%}
 {%- set accent = accent ?? null -%}
 {%- set packageColor = packageColor ?? null -%}
+{%- set section = section ?? null -%}
 {%- set statement = variant in ['home', 'intro'] -%}
 
 {%- set stages = {
-    home: 'flex-wrap items-stretch bg-mist',
-    intro: 'flex-wrap items-end bg-mist',
-    cases: 'flex-col items-stretch bg-mist',
-    profile: 'flex-wrap items-center bg-mist',
+    home: 'flex-wrap items-stretch bg-(--hero-surface)',
+    intro: 'flex-wrap items-end bg-(--hero-surface)',
+    cases: 'flex-col items-stretch bg-(--hero-surface)',
+    profile: 'flex-wrap items-center bg-(--hero-surface)',
     package: 'relative flex-wrap items-center overflow-hidden bg-(--hero-surface) text-ink',
     case: 'relative flex-wrap items-end overflow-hidden ' ~ (surface ?? 'bg-navy text-white'),
 } -%}
@@ -46,7 +48,7 @@
     case: 'max-w-[760px] text-statement',
 } -%}
 
-<section class="{{ ['hero', 'hero--' ~ variant, accent ? 'hero--accent-' ~ accent, packageColor ? 'hero--package-' ~ packageColor, 'container-wrap pt-6 tablet:pt-8', utilities ?? null]|filter|join(' ') }}">
+<section class="{{ ['hero', 'hero--' ~ variant, accent ? 'hero--accent-' ~ accent, packageColor ? 'hero--package-' ~ packageColor, section ? 'hero--section-' ~ section, 'container-wrap pt-6 tablet:pt-8', utilities ?? null]|filter|join(' ') }}">
     {%- block before %}{% endblock -%}
 
     <div class="flex gap-12 px-6 py-8 max-[22.5rem]:px-4 phablet:p-12 {{ stages[variant] ?? stages.cases }}">

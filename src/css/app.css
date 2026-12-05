@@ -192,6 +192,22 @@
         }
     }
 
+    /* Hero stage surface: grey stage by default; a site section can claim
+       its CD meaning colour (Cases = petrol, measured; Warum Platypus =
+       plum, judged). The modifier is set by the hero block type:
+       statHero = cases, profileHero = profile. */
+    .hero {
+        --hero-surface: var(--color-mist);
+    }
+
+    .hero--section-cases {
+        --hero-surface: var(--color-petrol-light);
+    }
+
+    .hero--section-profile {
+        --hero-surface: var(--color-plum-mist);
+    }
+
     /* Hero package surfaces (CD v1.1, ch. 03): chapter surface in the
        meaning colour with ink text, chips on the white card in the same
        colour. Set by packageAccent, empty = position. Surfaces use the
