@@ -1,8 +1,8 @@
-# Deploy-Checkliste: Typografie, Heros und Editor (Teil 1 bis 5) auf die Demo
+# Deploy-Checkliste: Typografie, Heros, Editor und Logowand (Teil 1 bis 6) auf die Demo
 
 Ziel: demo.platypus-marketing.de. Branch `feature/typography-hero-variants`, Stand `fd658f0` und später.
 
-Die Demo ist der Content-Master. **Keine lokale DB und keine lokalen Assets auf die Demo übertragen.** Das einzige neue Feld kommt ausschließlich über Project Config und Migration (`craft up`).
+Die Demo ist der Content-Master. **Keine lokale DB und keine lokalen Assets auf die Demo übertragen.** Neue Felder und Blocktypen kommen ausschließlich über Project Config und Migration (`craft up`).
 
 ## Was der Deploy ändert
 
@@ -13,6 +13,7 @@ Die Demo ist der Content-Master. **Keine lokale DB und keine lokalen Assets auf 
 | 3 Bereichsanker | Bühne Warum Platypus in Pflaume-Spur, Prozesslandkarte im Angebot-Hero, News-Aufmacher | **keine**, keine Migration |
 | 4 Pakete als Abstufung | Pakete in Petrol-Stufen (Hero, Chips, Paketübersicht, Paketkarten, Teaser), Cases-Bühne in Stein-Hell ohne Satz-Akzent | nur die Optionen von `packageAccent` (in derselben Migration wie Teil 2) |
 | 5 CKEditor | Rich Text im Frontend (Absätze, H2/H3, Listen, Zitat, echtes Kursiv), Stil-Menü mit Einleitung, Hinweis klein, Betonung Petrol/Koralle; keine freie Schriftgröße mehr | nur Einstellungen der Felder `text` und `blogContent` (Project Config), **keine Migration**, keine Inhaltsänderung |
+| 6 Logowand | Neuer Content-Builder-Block „Logowand“ (Gruppe Medien): Logos im Raster, Graustufen oder Originalfarben, optional verlinkt | Felder `logoImage`, `logos`, `logoOriginalColors`, Blocktypen `logoWall` und `logoItem`, Blockliste des Content Builders; Migration `m261205_120000_add_logo_wall_block` |
 
 - **Templates, CSS, Build (`web/dist`):** alles aus der Tabelle. Keine neuen Abhängigkeiten.
 - **Project Config:**
@@ -61,13 +62,14 @@ Die Demo ist der Content-Master. **Keine lokale DB und keine lokalen Assets auf 
   - `templates/`, `src/`, `web/dist/` (der Build ist eingecheckt, ein Build auf dem Server ist nicht nötig)
   - `config/project/` (geändert: `project.yaml`, `entryTypes/package--3e4b9c75-….yaml`)
   - `migrations/m261204_233057_add_package_accent_field.php`
+  - Teil 6: `migrations/m261205_120000_add_logo_wall_block.php`, `templates/_partials/entry/logoWall.twig`, `config/project/entryTypes/logoWall--aab96c5f-….yaml` und `logoItem--5e370288-….yaml`
   - Teil 5: `config/app.php` (Purifier-Regel für Listen), `config/ckeditor/editor-styles.css`, `config/htmlpurifier/RichText.json`, `web/ckeditor/` (Schriften für den Editor im CP)
 - [ ] Keine neuen Composer- oder npm-Abhängigkeiten. `composer install` ist nur nötig, wenn der Deploy-Ablauf es ohnehin ausführt.
 - [ ] Vor `craft up` prüfen, was eingespielt wird:
   ```bash
   php craft project-config/diff
   ```
-  Erwartet: nur das neue Feld `packageAccent` (mit den Optionen aus der Tabelle oben), das neue Element im Layout von `package`, das Label der `heroColor`-Option und die Einstellungen der Felder `text` und `blogContent` (Toolbar, Überschriften H2/H3, `options`, `cssFile: editor-styles.css`, `purifierConfig: RichText.json`; die Liste der Eintragstypen von `blogContent` steht im neuen Format mit `expanded: false`, inhaltlich unverändert). Teil 1, 3 und 4 tauchen hier sonst nicht auf. Steht dort mehr, abbrechen.
+  Erwartet: nur das neue Feld `packageAccent` (mit den Optionen aus der Tabelle oben), das neue Element im Layout von `package`, das Label der `heroColor`-Option und die Einstellungen der Felder `text` und `blogContent` (Toolbar, Überschriften H2/H3, `options`, `cssFile: editor-styles.css`, `purifierConfig: RichText.json`; die Liste der Eintragstypen von `blogContent` steht im neuen Format mit `expanded: false`, inhaltlich unverändert) sowie für Teil 6 die Felder `logoImage`, `logos`, `logoOriginalColors`, die Blocktypen `logoWall` und `logoItem` und der Zusatz `logoWall` (Gruppe „Medien“) am Ende der Blockliste von `contentBuilder`. Andere Blocktypen des Content Builders dürfen dort nicht als geändert erscheinen. Teil 1, 3 und 4 tauchen hier sonst nicht auf. Steht dort mehr, abbrechen.
 
 ## 3. Einspielen
 
@@ -81,6 +83,13 @@ Die Demo ist der Content-Master. **Keine lokale DB und keine lokalen Assets auf 
       > field packageAccent exists, skipped
       > package layout already has packageAccent, skipped
       > heroColor option petrol already renamed, skipped
+  *** applying m261205_120000_add_logo_wall_block
+      > field logoImage exists, skipped
+      > field logoOriginalColors exists, skipped
+      > entry type logoItem exists, skipped
+      > field logos exists, skipped
+      > entry type logoWall exists, skipped
+      > content builder already has logoWall, skipped
   ```
   Steht dort stattdessen „field packageAccent created“, hat die Project Config das Feld nicht angelegt. Dann `php craft project-config/diff` erneut ausführen und das Ergebnis prüfen.
 - [ ] ```bash
@@ -114,6 +123,7 @@ Jeweils am Desktop (ab 1280 px) und am Smartphone (375 px), sonst im Browser bei
 - [ ] Im CP ein Paket öffnen: Feld „Paket-Farbe“ steht am Ende von „Übersicht“, zeigt „Automatisch (nach Position)“ und bietet Stufe 1 (hell), Stufe 2 (mittel) und Stufe 3 (dunkel) an. Nicht speichern, wenn nichts geändert werden soll.
 - [ ] Im CP einen Case öffnen: Hero-Farbe zeigt die Option „Petrol“.
 - [ ] Im CP einen Textblock öffnen: Werkzeugleiste mit „Absatz“, „Stile“, Fett, Kursiv, Link, Listen und (im Menü ⋮) Zitat; „Stile“ bietet Einleitung, Hinweis klein, Betonung Petrol, Betonung Koralle; der Text erscheint in Inter, Stile farbig bzw. größer. Keine Schriftgröße mehr. Nicht speichern.
+- [ ] Im CP eine Seite öffnen, „+ Medien“ im Content Builder: „Logowand“ wird angeboten. Nicht anlegen und nicht speichern, solange die Kundin keine Logos geliefert hat. Der Ordner „Logos“ unter „Bilder“ entsteht erst beim ersten Upload.
 - [ ] Einen Blog-Artikel mit eingebetteten Blöcken öffnen: Blöcke sind sichtbar. Nicht speichern, wenn nichts geändert werden soll.
 - [ ] Browser-Konsole ohne Fehler, CSS und Schriften laden (keine 404 auf `/dist/assets/…`).
 

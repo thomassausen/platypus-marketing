@@ -41,3 +41,25 @@ Beim Einfügen werden Schriftarten, Farben und Größen aus Word entfernt. Es bl
 ## Einmalige Umstellung nach dem Update
 
 Auf der **Startseite**, Block „Grundsatz + Person“, beginnt der Personentext mit der Überschrift „Wir haben es selbst ausprobiert.“ Sie ist noch als H4 gespeichert, eine Ebene, die es im Editor nicht mehr gibt. Sie wird nach dem Update einmalig im CMS auf H3 umgestellt (übernimmt Thomas Sausen). Bis dahin erscheint sie auf der Website bereits wie eine H3.
+
+## Logowand: Kundenlogos einpflegen
+
+Der Block „Logowand“ steht im Content Builder unter „Medien“. Label, Überschrift und Intro sind optional und funktionieren wie bei den anderen Blöcken. Ohne Überschrift erscheinen nur die Logos.
+
+**Logos anlegen:** Unter „Logos“ auf „Logo hinzufügen“ klicken. Pro Logo:
+
+| Feld | Hinweis |
+|---|---|
+| **Logo** (Pflicht) | Eine Datei hochladen oder aus „Bilder“ auswählen. Neue Logos landen automatisch im Ordner „Logos“. |
+| **Name** (Pflicht) | Name des Unternehmens. Screenreader lesen ihn statt des Bildes vor. |
+| **URL** (optional) | Website des Unternehmens. Das Logo wird dann klickbar und öffnet die Seite in einem neuen Tab. |
+
+Die Reihenfolge ändern Sie per Drag & Drop an den Karten.
+
+**Dateien:**
+
+- **Format:** am besten SVG, sonst PNG oder WebP mit transparentem Hintergrund. JPG geht auch, zeigt aber einen weißen Kasten um das Logo, wenn es nicht auf einer weißen Fläche steht.
+- **Größe:** Rasterbilder mindestens 480 px breit (bei hohen Logos mindestens 200 px hoch). Größere Dateien sind kein Problem, die Website verkleinert sie automatisch.
+- **Zuschnitt:** möglichst ohne breiten Leerraum um das Logo, sonst wirkt es kleiner als die anderen.
+
+**Darstellung:** Alle Logos erscheinen gleich groß in einem Raster: auf dem Smartphone zwei pro Zeile, auf dem Tablet drei, auf dem Desktop vier bis sechs, je nach Anzahl. Standardmäßig sind sie einheitlich grau, damit bunte Logos die Seite nicht unruhig machen. Mit dem Schalter „Originalfarben anzeigen“ erscheinen sie in ihren eigenen Farben. Verlinkte Logos zeigen ihre Farbe, wenn man mit der Maus darauf zeigt.
