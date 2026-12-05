@@ -13,7 +13,7 @@
 {#- Equal area of a square with this edge, clamped to min–max height #}
 {%- set scales = {
     wall: { edge: 56, min: 24, max: 64 },
-    footer: { edge: 44, min: 20, max: 52 },
+    footer: { edge: 60, min: 24, max: 67 },
 } -%}
 {%- set variant = (variant ?? 'wall') in scales|keys ? variant : 'wall' -%}
 {%- set scale = scales[variant] -%}

@@ -590,18 +590,44 @@
         filter: grayscale(1);
     }
 
-    /* Footer logos: small white rectangular tiles on navy, logos in their
-       own colours (also fits JPGs with a white background) */
+    /* Footer logos: small rectangular tiles in a light tint on navy (80px,
+       96px from phablet), the logo fills up to 70% of the tile. Multiply
+       lets white JPG backgrounds take the tile colour. Hover on linked
+       logos: white 2px contour, no shadow, no movement; the focus ring
+       stays the global one. */
     .logo-cell--footer {
-        height: 84px;
-        padding: 12px;
-        border-color: var(--color-white);
-        background-color: var(--color-white);
+        height: 80px;
+        padding: 8px;
+        border-width: 0;
+    }
+
+    .logo-cell--footer img {
+        max-width: 70%;
+        height: calc(var(--logo-h) * 80 / 96);
+        mix-blend-mode: multiply;
+    }
+
+    .footer-logos--ground .logo-cell--footer {
+        background-color: var(--color-ground);
+    }
+
+    .footer-logos--petrol-trace .logo-cell--footer {
+        background-color: var(--color-petrol-trace);
+    }
+
+    .logo-cell--footer.logo-cell--link:hover:not(:focus-visible) {
+        outline: 2px solid var(--color-white);
+        outline-offset: 2px;
     }
 
     @media (width >= 37.5625rem) {
-        .logo-cell--wall img {
+        .logo-cell--wall img,
+        .logo-cell--footer img {
             height: var(--logo-h);
+        }
+
+        .logo-cell--footer {
+            height: 96px;
         }
     }
 
