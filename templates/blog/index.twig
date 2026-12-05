@@ -1,7 +1,10 @@
 {# =========================================================================
    News (blog index)
-   Intro, topic filter (?thema=<slug>), one wide card per post (topic
-   panel left, meta/title/summary right), pagination, newsletter box.
+   Open head (no stage): intro and topic filter (?thema=<slug>). On page 1
+   the newest post of the current filter opens as a large lead story
+   (topic panel or featured image, h2, summary, date, reading time); the
+   list below leaves it out, numbering continues ("Beitrag 2" ff.) and an
+   empty list is dropped. Pagination, newsletter box.
    ========================================================================= #}
 
 {% extends "_layouts/default" %}
@@ -14,9 +17,14 @@
     {%- set topics = craft.entries.section('topics').all() -%}
     {%- set activeSlug = craft.app.request.getQueryParam('thema') -%}
     {%- set activeTopic = activeSlug ? topics|filter(topic => topic.slug == activeSlug)|first : null -%}
-    {%- set query = craft.entries().section('blog').orderBy('postDate DESC').with(['topic']).limit(8) -%}
+    {%- set query = craft.entries().section('blog').orderBy('postDate DESC').with(['topic', 'blogFeaturedImage']) -%}
     {%- if activeTopic %}{% do query.relatedTo({ targetElement: activeTopic, field: 'topic' }) %}{% endif -%}
+    {#- Lead story: newest post of the filter, excluded from the list #}
+    {%- set leadPost = query.one() -%}
+    {%- if leadPost %}{% do query.id(['not', leadPost.id]) %}{% endif -%}
+    {%- do query.limit(8) -%}
     {%- paginate query as pageInfo, posts -%}
+    {%- set showLead = leadPost and pageInfo.currentPage == 1 -%}
     {%- set filterClass = 'inline-flex min-h-11 items-center rounded-[4px] border px-4 text-label no-underline transition-colors' -%}
 
     {# Intro + filter #}
@@ -38,13 +46,69 @@
         {%- endif %}
     </section>
 
+    {# Lead story #}
+    {%- if showLead %}
+        {%- set topic = leadPost.topic|first -%}
+        {%- set image = leadPost.blogFeaturedImage|first -%}
+        <section aria-label="Neuester Beitrag" class="container-wrap pt-8">
+            <article class="group relative flex flex-wrap bg-white">
+                {%- if image and image.extension == 'svg' %}
+                    {#- Graphics stay whole: centred on the topic panel #}
+                    <div class="flex min-w-[min(280px,100%)] flex-[1_1_440px] items-center justify-center p-8 phablet:p-12 {{ theme.topicClass(topic, 'chip') }}">
+                        {{ tag('img', {
+                            src: image.url,
+                            alt: image.alt ?? '',
+                            width: image.width,
+                            height: image.height,
+                            class: 'block h-auto max-h-[360px] w-full object-contain',
+                        }) }}
+                    </div>
+                {%- elseif image %}
+                    {{ tag('img', {
+                        src: image.getUrl({ width: 1120, height: 840, mode: 'crop', format: 'webp', quality: 82 }),
+                        alt: image.alt ?? '',
+                        width: 560,
+                        height: 420,
+                        class: 'block aspect-[4/3] w-full min-w-[min(280px,100%)] flex-[1_1_440px] object-cover tablet:w-auto',
+                    }) }}
+                {%- else %}
+                    <div class="flex min-h-[220px] min-w-[min(280px,100%)] flex-[1_1_440px] flex-col justify-between gap-10 p-8 phablet:p-12 tablet:min-h-[360px] {{ theme.topicClass(topic, 'panel') }}">
+                        <span class="text-label-s">Beitrag 1</span>
+                        {%- if topic %}
+                            <p class="text-h2">{{ topic.title }}</p>
+                        {%- endif %}
+                    </div>
+                {%- endif %}
+                <div class="flex min-w-0 flex-[1_1_480px] flex-col gap-5 p-8 phablet:p-12">
+                    <p class="text-caption text-ink-muted">
+                        {%- if image and topic %}{{ topic.title }} · {% endif -%}
+                        <time datetime="{{ leadPost.postDate|date('Y-m-d') }}">{{ leadPost.postDate|date('d. F Y') }}</time> · {{ theme.readingTime(leadPost) }} Min. Lesezeit
+                    </p>
+                    <h2 class="text-h2">
+                        <a href="{{ leadPost.url }}" class="text-ink no-underline after:absolute after:inset-0 after:content-[''] hover:text-ink group-hover:underline">{{ leadPost.title }}</a>
+                    </h2>
+                    {%- if leadPost.blogSummary %}
+                        <p class="max-w-[640px] text-lead">{{ leadPost.blogSummary }}</p>
+                    {%- endif %}
+                    <span class="mt-auto inline-flex items-center gap-3 self-start pt-2 text-label" aria-hidden="true">
+                        Weiterlesen
+                        <span class="inline-flex size-11 items-center justify-center rounded-full bg-navy text-white">
+                            {%- include '_partials/redesign/icon' with { name: 'arrow', utilities: 'size-[18px]' } only -%}
+                        </span>
+                    </span>
+                </div>
+            </article>
+        </section>
+    {%- endif %}
+
     {# Posts #}
+    {%- if posts|length or not showLead %}
     <section aria-label="Beiträge" class="container-wrap pt-8">
         {%- if posts|length %}
             <div class="flex flex-col gap-4">
                 {%- for post in posts %}
                     {%- set topic = post.topic|first -%}
-                    {%- set number = (pageInfo.currentPage - 1) * 8 + loop.index -%}
+                    {%- set number = (pageInfo.currentPage - 1) * 8 + loop.index + (leadPost ? 1 : 0) -%}
                     <article class="group relative flex flex-wrap bg-white">
                         <div class="flex min-h-[200px] min-w-[min(240px,100%)] flex-[0_1_300px] flex-col justify-between gap-8 p-8 tablet:min-h-[240px] {{ theme.topicClass(topic, 'panel') }}">
                             <span class="text-label-s">Beitrag {{ number }}</span>
@@ -100,6 +164,7 @@
             <p class="text-lead text-ink-muted">{{ activeTopic ? 'Zu diesem Thema gibt es noch keine Beiträge.' : 'Noch keine Beiträge veröffentlicht.' }}</p>
         {%- endif %}
     </section>
+    {%- endif %}
 
     {%- include '_partials/redesign/newsletter-box' with { id: 'news-email' } only -%}
 {% endblock %}
