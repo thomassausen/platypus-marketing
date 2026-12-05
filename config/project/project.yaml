@@ -1,4 +1,4 @@
-dateModified: 1796442621
+dateModified: 1796445373
 elementSources:
   craft\elements\Entry:
     -
@@ -47,6 +47,30 @@ elementSources:
       type: native
     -
       defaultSort:
+        - structure
+        - asc
+      defaultViewMode: ''
+      disabled: false
+      key: 'section:513ca6c6-9ef3-4652-92bb-873ce19c55de' # Pakete
+      page: Inhalte
+      tableAttributes:
+        - status
+        - link
+      type: native
+    -
+      defaultSort:
+        - structure
+        - asc
+      defaultViewMode: ''
+      disabled: false
+      key: 'section:423667c7-6712-4eea-b96a-5b968e6d2db0' # Fallbeispiele
+      page: Inhalte
+      tableAttributes:
+        - status
+        - link
+      type: native
+    -
+      defaultSort:
         - postDate
         - desc
       defaultViewMode: ''
@@ -56,6 +80,18 @@ elementSources:
       tableAttributes:
         - status
         - postDate
+        - link
+      type: native
+    -
+      defaultSort:
+        - structure
+        - asc
+      defaultViewMode: ''
+      disabled: false
+      key: 'section:b4a38998-f0dc-4e32-b676-d099fb9374bc' # Themen
+      page: Inhalte
+      tableAttributes:
+        - status
         - link
       type: native
     -
